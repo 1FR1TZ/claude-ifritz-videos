@@ -184,4 +184,4 @@ Todo o resto — tempo, batidas, ritmo, conferências, som, render, entrega — 
 | `referencias/` | análises dos canais e repositórios estudados |
 | `assets/` | kits 3D Kenney (CC0) e fontes (OFL) |
 | `skills-gratuitas/` | skills de terceiros com licença livre que usamos |
-| Releases do GitHub | os MP4 finais (arquivos grandes demais para as pastas) |
+| `videos-finais/` | os MP4 finais |
