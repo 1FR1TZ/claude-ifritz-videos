@@ -1,0 +1,278 @@
+{
+ "duration": 67.09,
+ "frames": 2013,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Um caderno de anime fez escolas inteiras entrarem em pânico.",
+   "start": 0.0,
+   "end": 3.279,
+   "f0": 0,
+   "f1": 98
+  },
+  {
+   "i": 1,
+   "text": "E a culpa foi dos alunos.",
+   "start": 3.648,
+   "end": 4.918,
+   "f0": 109,
+   "f1": 148
+  },
+  {
+   "i": 2,
+   "text": "O mangá é Death Note.",
+   "start": 5.556,
+   "end": 6.896,
+   "f0": 167,
+   "f1": 207
+  },
+  {
+   "i": 3,
+   "text": "Na história,",
+   "start": 7.254,
+   "end": 7.804,
+   "f0": 218,
+   "f1": 234
+  },
+  {
+   "i": 4,
+   "text": "um caderno mata qualquer pessoa que tiver o nome escrito nas páginas.",
+   "start": 7.804,
+   "end": 10.964,
+   "f0": 234,
+   "f1": 329
+  },
+  {
+   "i": 5,
+   "text": "Sinistro,",
+   "start": 11.32,
+   "end": 11.905,
+   "f0": 340,
+   "f1": 357
+  },
+  {
+   "i": 6,
+   "text": "mas é só ficção,",
+   "start": 11.905,
+   "end": 12.88,
+   "f0": 357,
+   "f1": 386
+  },
+  {
+   "i": 7,
+   "text": "né?",
+   "start": 12.88,
+   "end": 13.075,
+   "f0": 386,
+   "f1": 392
+  },
+  {
+   "i": 8,
+   "text": "Só que em dois mil e cinco,",
+   "start": 13.501,
+   "end": 14.812,
+   "f0": 405,
+   "f1": 444
+  },
+  {
+   "i": 9,
+   "text": "na cidade de Shenyang,",
+   "start": 14.812,
+   "end": 15.959,
+   "f0": 444,
+   "f1": 479
+  },
+  {
+   "i": 10,
+   "text": "na China,",
+   "start": 15.959,
+   "end": 16.451,
+   "f0": 479,
+   "f1": 494
+  },
+  {
+   "i": 11,
+   "text": "a ficção saiu do papel.",
+   "start": 16.638,
+   "end": 17.929,
+   "f0": 499,
+   "f1": 538
+  },
+  {
+   "i": 12,
+   "text": "Alunos começaram a comprar cadernos pretos imitando o da história.",
+   "start": 18.353,
+   "end": 21.418,
+   "f0": 551,
+   "f1": 643
+  },
+  {
+   "i": 13,
+   "text": "E o que eles escreviam?",
+   "start": 21.799,
+   "end": 22.626,
+   "f0": 654,
+   "f1": 679
+  },
+  {
+   "i": 14,
+   "text": "O nome dos professores de quem não gostavam.",
+   "start": 23.014,
+   "end": 25.394,
+   "f0": 690,
+   "f1": 762
+  },
+  {
+   "i": 15,
+   "text": "Um aluno contou pro jornal que fazia isso quando cansava de estudar.",
+   "start": 25.863,
+   "end": 28.958,
+   "f0": 776,
+   "f1": 869
+  },
+  {
+   "i": 16,
+   "text": "Resultado:",
+   "start": 29.355,
+   "end": 29.806,
+   "f0": 881,
+   "f1": 894
+  },
+  {
+   "i": 17,
+   "text": "escolas proibiram o mangá e até os cadernos.",
+   "start": 30.138,
+   "end": 32.862,
+   "f0": 904,
+   "f1": 986
+  },
+  {
+   "i": 18,
+   "text": "Um jornal chamou Death Note de veneno que cria corações maus.",
+   "start": 33.21,
+   "end": 36.842,
+   "f0": 996,
+   "f1": 1105
+  },
+  {
+   "i": 19,
+   "text": "Dois anos depois,",
+   "start": 37.403,
+   "end": 38.171,
+   "f0": 1122,
+   "f1": 1145
+  },
+  {
+   "i": 20,
+   "text": "Pequim foi além e mandou tirar as histórias de Death Note de perto das escolas.",
+   "start": 38.171,
+   "end": 42.012,
+   "f0": 1145,
+   "f1": 1260
+  },
+  {
+   "i": 21,
+   "text": "E não parou na China.",
+   "start": 42.508,
+   "end": 43.335,
+   "f0": 1275,
+   "f1": 1300
+  },
+  {
+   "i": 22,
+   "text": "Nos Estados Unidos,",
+   "start": 43.642,
+   "end": 44.671,
+   "f0": 1309,
+   "f1": 1340
+  },
+  {
+   "i": 23,
+   "text": "vários alunos foram suspensos por causa de listas inspiradas no caderno.",
+   "start": 44.671,
+   "end": 48.201,
+   "f0": 1340,
+   "f1": 1446
+  },
+  {
+   "i": 24,
+   "text": "Mas aí vem a parte mais curiosa.",
+   "start": 48.645,
+   "end": 50.018,
+   "f0": 1459,
+   "f1": 1501
+  },
+  {
+   "i": 25,
+   "text": "A editora japonesa disse que os exemplares proibidos na China eram piratas.",
+   "start": 50.309,
+   "end": 54.024,
+   "f0": 1509,
+   "f1": 1621
+  },
+  {
+   "i": 26,
+   "text": "Ou seja:",
+   "start": 54.232,
+   "end": 54.582,
+   "f0": 1627,
+   "f1": 1637
+  },
+  {
+   "i": 27,
+   "text": "baniram um mangá que nem era vendido oficialmente lá.",
+   "start": 54.943,
+   "end": 57.549,
+   "f0": 1648,
+   "f1": 1726
+  },
+  {
+   "i": 28,
+   "text": "E quando uma mãe americana pediu pra proibir o mangá em todas as escolas da cidade,",
+   "start": 58.023,
+   "end": 61.925,
+   "f0": 1741,
+   "f1": 1858
+  },
+  {
+   "i": 29,
+   "text": "o comitê votou contra.",
+   "start": 61.925,
+   "end": 62.966,
+   "f0": 1858,
+   "f1": 1889
+  },
+  {
+   "i": 30,
+   "text": "Por unanimidade.",
+   "start": 63.256,
+   "end": 64.096,
+   "f0": 1898,
+   "f1": 1923
+  },
+  {
+   "i": 31,
+   "text": "E você,",
+   "start": 64.587,
+   "end": 65.039,
+   "f0": 1938,
+   "f1": 1951
+  },
+  {
+   "i": 32,
+   "text": "acha que proibir resolve?",
+   "start": 65.039,
+   "end": 66.246,
+   "f0": 1951,
+   "f1": 1987
+  },
+  {
+   "i": 33,
+   "text": "Comenta aí.",
+   "start": 66.647,
+   "end": 66.987,
+   "f0": 1999,
+   "f1": 2010
+  }
+ ]
+}

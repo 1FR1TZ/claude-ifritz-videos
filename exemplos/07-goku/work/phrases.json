@@ -1,0 +1,334 @@
+{
+ "duration": 82.645208,
+ "frames": 2479,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Você sabia que o Goku não nasceu no Japão?",
+   "start": 0.0,
+   "end": 1.996,
+   "f0": 0,
+   "f1": 60
+  },
+  {
+   "i": 1,
+   "text": "Ele foi tirado de um livro chinês de mais de quatrocentos anos.",
+   "start": 2.469,
+   "end": 6.363,
+   "f0": 74,
+   "f1": 191
+  },
+  {
+   "i": 2,
+   "text": "O livro se chama Jornada ao Oeste.",
+   "start": 6.846,
+   "end": 9.354,
+   "f0": 205,
+   "f1": 281
+  },
+  {
+   "i": 3,
+   "text": "E o protagonista é um macaco rei chamado Sun Wukong.",
+   "start": 9.815,
+   "end": 13.215,
+   "f0": 294,
+   "f1": 396
+  },
+  {
+   "i": 4,
+   "text": "Agora lê esse nome em japonês:",
+   "start": 13.883,
+   "end": 15.605,
+   "f0": 416,
+   "f1": 468
+  },
+  {
+   "i": 5,
+   "text": "Son Goku.",
+   "start": 16.196,
+   "end": 16.912,
+   "f0": 486,
+   "f1": 507
+  },
+  {
+   "i": 6,
+   "text": "É isso mesmo.",
+   "start": 17.488,
+   "end": 18.09,
+   "f0": 525,
+   "f1": 543
+  },
+  {
+   "i": 7,
+   "text": "O Goku tem o nome do Rei Macaco.",
+   "start": 18.498,
+   "end": 20.059,
+   "f0": 555,
+   "f1": 602
+  },
+  {
+   "i": 8,
+   "text": "E esse macaco não era qualquer um.",
+   "start": 20.904,
+   "end": 22.154,
+   "f0": 627,
+   "f1": 665
+  },
+  {
+   "i": 9,
+   "text": "Ele nasceu de uma pedra,",
+   "start": 22.712,
+   "end": 24.291,
+   "f0": 681,
+   "f1": 729
+  },
+  {
+   "i": 10,
+   "text": "aprendeu artes mágicas com um mestre e ficou tão forte que desafiou o próprio céu.",
+   "start": 24.291,
+   "end": 28.852,
+   "f0": 729,
+   "f1": 866
+  },
+  {
+   "i": 11,
+   "text": "E não para no nome.",
+   "start": 29.837,
+   "end": 30.554,
+   "f0": 895,
+   "f1": 917
+  },
+  {
+   "i": 12,
+   "text": "O macaco tinha um bastão que cresce do tamanho que ele quiser.",
+   "start": 31.058,
+   "end": 33.625,
+   "f0": 932,
+   "f1": 1009
+  },
+  {
+   "i": 13,
+   "text": "E uma nuvem voadora pra atravessar o céu.",
+   "start": 33.957,
+   "end": 35.81,
+   "f0": 1019,
+   "f1": 1074
+  },
+  {
+   "i": 14,
+   "text": "Te lembra alguma coisa?",
+   "start": 36.411,
+   "end": 37.269,
+   "f0": 1092,
+   "f1": 1118
+  },
+  {
+   "i": 15,
+   "text": "O bastão mágico e a nuvem voadora do Goku vêm direto dessa lenda.",
+   "start": 37.998,
+   "end": 41.337,
+   "f0": 1140,
+   "f1": 1240
+  },
+  {
+   "i": 16,
+   "text": "Até os nomes em japonês são os mesmos.",
+   "start": 41.81,
+   "end": 43.861,
+   "f0": 1254,
+   "f1": 1316
+  },
+  {
+   "i": 17,
+   "text": "E o rabo?",
+   "start": 44.424,
+   "end": 44.753,
+   "f0": 1333,
+   "f1": 1343
+  },
+  {
+   "i": 18,
+   "text": "Bom.",
+   "start": 45.187,
+   "end": 45.286,
+   "f0": 1356,
+   "f1": 1359
+  },
+  {
+   "i": 19,
+   "text": "ele é um macaco,",
+   "start": 45.809,
+   "end": 46.421,
+   "f0": 1374,
+   "f1": 1393
+  },
+  {
+   "i": 20,
+   "text": "né.",
+   "start": 46.421,
+   "end": 46.509,
+   "f0": 1393,
+   "f1": 1395
+  },
+  {
+   "i": 21,
+   "text": "Mas o que pouca gente percebe é que a turma toda veio junto.",
+   "start": 47.26,
+   "end": 50.14,
+   "f0": 1418,
+   "f1": 1504
+  },
+  {
+   "i": 22,
+   "text": "No livro,",
+   "start": 50.828,
+   "end": 51.219,
+   "f0": 1525,
+   "f1": 1537
+  },
+  {
+   "i": 23,
+   "text": "um monge viaja pro oeste atrás de escrituras sagradas.",
+   "start": 51.44,
+   "end": 54.249,
+   "f0": 1543,
+   "f1": 1627
+  },
+  {
+   "i": 24,
+   "text": "No mangá,",
+   "start": 54.716,
+   "end": 55.136,
+   "f0": 1641,
+   "f1": 1654
+  },
+  {
+   "i": 25,
+   "text": "a Bulma sai atrás das Esferas do Dragão.",
+   "start": 55.408,
+   "end": 57.122,
+   "f0": 1662,
+   "f1": 1714
+  },
+  {
+   "i": 26,
+   "text": "O porco guloso que muda de forma virou o Oolong.",
+   "start": 57.744,
+   "end": 60.146,
+   "f0": 1732,
+   "f1": 1804
+  },
+  {
+   "i": 27,
+   "text": "O bandido do deserto virou o Yamcha.",
+   "start": 60.697,
+   "end": 62.775,
+   "f0": 1821,
+   "f1": 1883
+  },
+  {
+   "i": 28,
+   "text": "E o temido Rei Demônio Touro?",
+   "start": 63.207,
+   "end": 64.712,
+   "f0": 1896,
+   "f1": 1941
+  },
+  {
+   "i": 29,
+   "text": "Em japonês,",
+   "start": 65.263,
+   "end": 65.831,
+   "f0": 1958,
+   "f1": 1975
+  },
+  {
+   "i": 30,
+   "text": "ele tem o mesmo nome do Rei Cutelo,",
+   "start": 65.831,
+   "end": 67.677,
+   "f0": 1975,
+   "f1": 2030
+  },
+  {
+   "i": 31,
+   "text": "o sogro do Goku.",
+   "start": 67.924,
+   "end": 68.705,
+   "f0": 2038,
+   "f1": 2061
+  },
+  {
+   "i": 32,
+   "text": "Ou seja:",
+   "start": 69.423,
+   "end": 69.838,
+   "f0": 2083,
+   "f1": 2095
+  },
+  {
+   "i": 33,
+   "text": "o começo de Dragon Ball é praticamente uma releitura dessa lenda.",
+   "start": 69.838,
+   "end": 73.159,
+   "f0": 2095,
+   "f1": 2195
+  },
+  {
+   "i": 34,
+   "text": "Só que depois o Toriyama foi além,",
+   "start": 73.89,
+   "end": 75.597,
+   "f0": 2217,
+   "f1": 2268
+  },
+  {
+   "i": 35,
+   "text": "criou os Saiyajins,",
+   "start": 75.913,
+   "end": 76.615,
+   "f0": 2277,
+   "f1": 2298
+  },
+  {
+   "i": 36,
+   "text": "as transformações,",
+   "start": 76.615,
+   "end": 77.492,
+   "f0": 2298,
+   "f1": 2325
+  },
+  {
+   "i": 37,
+   "text": "e o Goku virou um personagem só dele.",
+   "start": 77.492,
+   "end": 79.95,
+   "f0": 2325,
+   "f1": 2398
+  },
+  {
+   "i": 38,
+   "text": "E você,",
+   "start": 80.459,
+   "end": 80.797,
+   "f0": 2414,
+   "f1": 2424
+  },
+  {
+   "i": 39,
+   "text": "já sabia disso?",
+   "start": 81.181,
+   "end": 81.766,
+   "f0": 2435,
+   "f1": 2453
+  },
+  {
+   "i": 40,
+   "text": "Comenta aí.",
+   "start": 82.278,
+   "end": 82.645,
+   "f0": 2468,
+   "f1": 2479
+  }
+ ]
+}

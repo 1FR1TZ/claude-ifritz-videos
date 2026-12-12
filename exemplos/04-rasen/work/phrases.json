@@ -1,0 +1,286 @@
+{
+ "duration": 66.89,
+ "frames": 2007,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "O golpe mais famoso de Naruto é um golpe incompleto.",
+   "start": 0.0,
+   "end": 3.09,
+   "f0": 0,
+   "f1": 93
+  },
+  {
+   "i": 1,
+   "text": "E quem criou sabia disso.",
+   "start": 3.373,
+   "end": 4.694,
+   "f0": 101,
+   "f1": 141
+  },
+  {
+   "i": 2,
+   "text": "O criador foi Minato,",
+   "start": 5.234,
+   "end": 6.419,
+   "f0": 157,
+   "f1": 193
+  },
+  {
+   "i": 3,
+   "text": "o Quarto Hokage.",
+   "start": 6.419,
+   "end": 7.434,
+   "f0": 193,
+   "f1": 223
+  },
+  {
+   "i": 4,
+   "text": "Ele se inspirou na bomba das bestas com cauda,",
+   "start": 7.856,
+   "end": 9.851,
+   "f0": 236,
+   "f1": 296
+  },
+  {
+   "i": 5,
+   "text": "uma esfera de energia gigante.",
+   "start": 10.143,
+   "end": 11.693,
+   "f0": 304,
+   "f1": 351
+  },
+  {
+   "i": 6,
+   "text": "E levou três anos pra chegar no Rasengan.",
+   "start": 12.02,
+   "end": 14.125,
+   "f0": 361,
+   "f1": 424
+  },
+  {
+   "i": 7,
+   "text": "A ideia é simples de falar e difícil de fazer.",
+   "start": 14.832,
+   "end": 16.761,
+   "f0": 445,
+   "f1": 503
+  },
+  {
+   "i": 8,
+   "text": "Você gira o chakra na palma da mão,",
+   "start": 17.297,
+   "end": 18.96,
+   "f0": 519,
+   "f1": 569
+  },
+  {
+   "i": 9,
+   "text": "em várias direções ao mesmo tempo.",
+   "start": 19.275,
+   "end": 20.953,
+   "f0": 578,
+   "f1": 629
+  },
+  {
+   "i": 10,
+   "text": "Depois,",
+   "start": 21.386,
+   "end": 21.7,
+   "f0": 642,
+   "f1": 651
+  },
+  {
+   "i": 11,
+   "text": "comprime tudo numa esfera.",
+   "start": 21.7,
+   "end": 23.268,
+   "f0": 651,
+   "f1": 698
+  },
+  {
+   "i": 12,
+   "text": "Sem nenhum selo de mão.",
+   "start": 23.61,
+   "end": 24.654,
+   "f0": 708,
+   "f1": 740
+  },
+  {
+   "i": 13,
+   "text": "Tanto que pouquíssimos ninjas conseguem usar.",
+   "start": 25.351,
+   "end": 27.609,
+   "f0": 761,
+   "f1": 828
+  },
+  {
+   "i": 14,
+   "text": "Por isso,",
+   "start": 28.266,
+   "end": 28.743,
+   "f0": 848,
+   "f1": 862
+  },
+  {
+   "i": 15,
+   "text": "o treino tem três etapas.",
+   "start": 28.743,
+   "end": 30.016,
+   "f0": 862,
+   "f1": 900
+  },
+  {
+   "i": 16,
+   "text": "Primeiro,",
+   "start": 30.423,
+   "end": 30.808,
+   "f0": 913,
+   "f1": 924
+  },
+  {
+   "i": 17,
+   "text": "estourar um balão de água só girando o chakra.",
+   "start": 30.808,
+   "end": 32.861,
+   "f0": 924,
+   "f1": 986
+  },
+  {
+   "i": 18,
+   "text": "Depois,",
+   "start": 33.375,
+   "end": 33.667,
+   "f0": 1001,
+   "f1": 1010
+  },
+  {
+   "i": 19,
+   "text": "estourar uma bola de borracha,",
+   "start": 33.667,
+   "end": 35.273,
+   "f0": 1010,
+   "f1": 1058
+  },
+  {
+   "i": 20,
+   "text": "muito mais dura.",
+   "start": 35.598,
+   "end": 36.407,
+   "f0": 1068,
+   "f1": 1092
+  },
+  {
+   "i": 21,
+   "text": "Por último,",
+   "start": 36.962,
+   "end": 37.52,
+   "f0": 1109,
+   "f1": 1126
+  },
+  {
+   "i": 22,
+   "text": "prender toda essa força dentro de uma esfera,",
+   "start": 37.52,
+   "end": 39.757,
+   "f0": 1126,
+   "f1": 1193
+  },
+  {
+   "i": 23,
+   "text": "sem deixar nada escapar.",
+   "start": 40.121,
+   "end": 41.228,
+   "f0": 1204,
+   "f1": 1237
+  },
+  {
+   "i": 24,
+   "text": "O Naruto sofreu tanto nessa última etapa que chamou um clone das sombras só pra ajudar a segurar.",
+   "start": 41.796,
+   "end": 46.4,
+   "f0": 1254,
+   "f1": 1392
+  },
+  {
+   "i": 25,
+   "text": "Mas aí vem a parte que pouca gente sabe.",
+   "start": 47.087,
+   "end": 48.863,
+   "f0": 1413,
+   "f1": 1466
+  },
+  {
+   "i": 26,
+   "text": "O Minato queria misturar o Rasengan com a natureza do próprio chakra.",
+   "start": 49.472,
+   "end": 52.739,
+   "f0": 1484,
+   "f1": 1582
+  },
+  {
+   "i": 27,
+   "text": "Nunca conseguiu.",
+   "start": 53.352,
+   "end": 53.944,
+   "f0": 1601,
+   "f1": 1618
+  },
+  {
+   "i": 28,
+   "text": "Ele morreu com o golpe pela metade.",
+   "start": 54.525,
+   "end": 56.079,
+   "f0": 1636,
+   "f1": 1682
+  },
+  {
+   "i": 29,
+   "text": "Quem terminou foi o filho.",
+   "start": 56.802,
+   "end": 57.984,
+   "f0": 1704,
+   "f1": 1740
+  },
+  {
+   "i": 30,
+   "text": "Anos depois,",
+   "start": 58.494,
+   "end": 59.065,
+   "f0": 1755,
+   "f1": 1772
+  },
+  {
+   "i": 31,
+   "text": "o Naruto colocou o elemento vento no Rasengan e completou o que o pai começou.",
+   "start": 59.065,
+   "end": 63.209,
+   "f0": 1772,
+   "f1": 1896
+  },
+  {
+   "i": 32,
+   "text": "E aí,",
+   "start": 63.977,
+   "end": 64.24,
+   "f0": 1919,
+   "f1": 1927
+  },
+  {
+   "i": 33,
+   "text": "qual versão do Rasengan é a sua favorita?",
+   "start": 64.24,
+   "end": 66.078,
+   "f0": 1927,
+   "f1": 1982
+  },
+  {
+   "i": 34,
+   "text": "Comenta aí.",
+   "start": 66.406,
+   "end": 66.89,
+   "f0": 1992,
+   "f1": 2007
+  }
+ ]
+}

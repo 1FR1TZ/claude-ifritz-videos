@@ -1,0 +1,294 @@
+{
+ "duration": 73.17,
+ "frames": 2195,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Duzentos e vinte milhões de cópias vendidas,",
+   "start": 0.0,
+   "end": 2.608,
+   "f0": 0,
+   "f1": 78
+  },
+  {
+   "i": 1,
+   "text": "e ninguém sabe a cara de quem escreveu.",
+   "start": 2.982,
+   "end": 4.737,
+   "f0": 89,
+   "f1": 142
+  },
+  {
+   "i": 2,
+   "text": "O mangá é Demon Slayer.",
+   "start": 5.568,
+   "end": 6.768,
+   "f0": 167,
+   "f1": 203
+  },
+  {
+   "i": 3,
+   "text": "Um dos mais vendidos da história,",
+   "start": 7.327,
+   "end": 8.933,
+   "f0": 220,
+   "f1": 268
+  },
+  {
+   "i": 4,
+   "text": "com filmes que quebraram recordes.",
+   "start": 9.225,
+   "end": 10.898,
+   "f0": 277,
+   "f1": 327
+  },
+  {
+   "i": 5,
+   "text": "E o autor?",
+   "start": 11.505,
+   "end": 11.912,
+   "f0": 345,
+   "f1": 357
+  },
+  {
+   "i": 6,
+   "text": "Nenhuma foto.",
+   "start": 12.687,
+   "end": 13.41,
+   "f0": 381,
+   "f1": 402
+  },
+  {
+   "i": 7,
+   "text": "Nenhuma entrevista em vídeo.",
+   "start": 13.842,
+   "end": 14.903,
+   "f0": 415,
+   "f1": 447
+  },
+  {
+   "i": 8,
+   "text": "Nada.",
+   "start": 15.715,
+   "end": 15.998,
+   "f0": 471,
+   "f1": 480
+  },
+  {
+   "i": 9,
+   "text": "O nome que aparece na capa,",
+   "start": 16.994,
+   "end": 18.664,
+   "f0": 510,
+   "f1": 560
+  },
+  {
+   "i": 10,
+   "text": "Koyoharu Gotouge,",
+   "start": 18.664,
+   "end": 19.575,
+   "f0": 560,
+   "f1": 587
+  },
+  {
+   "i": 11,
+   "text": "é um pseudônimo.",
+   "start": 19.974,
+   "end": 20.64,
+   "f0": 599,
+   "f1": 619
+  },
+  {
+   "i": 12,
+   "text": "E quando o autor precisa se desenhar,",
+   "start": 21.324,
+   "end": 23.044,
+   "f0": 640,
+   "f1": 691
+  },
+  {
+   "i": 13,
+   "text": "ele não aparece.",
+   "start": 23.044,
+   "end": 23.97,
+   "f0": 691,
+   "f1": 719
+  },
+  {
+   "i": 14,
+   "text": "Quem aparece é um crocodilo.",
+   "start": 24.422,
+   "end": 25.668,
+   "f0": 733,
+   "f1": 770
+  },
+  {
+   "i": 15,
+   "text": "De óculos.",
+   "start": 26.367,
+   "end": 26.867,
+   "f0": 791,
+   "f1": 806
+  },
+  {
+   "i": 16,
+   "text": "Por que um crocodilo?",
+   "start": 27.803,
+   "end": 28.636,
+   "f0": 834,
+   "f1": 859
+  },
+  {
+   "i": 17,
+   "text": "Dizem que a ideia era fazer um mangá que morde o leitor e não solta mais.",
+   "start": 29.304,
+   "end": 33.083,
+   "f0": 879,
+   "f1": 992
+  },
+  {
+   "i": 18,
+   "text": "No volume dezesseis tem até uma piada:",
+   "start": 33.751,
+   "end": 35.628,
+   "f0": 1013,
+   "f1": 1069
+  },
+  {
+   "i": 19,
+   "text": "o crocodilo mordendo uma pessoa,",
+   "start": 35.628,
+   "end": 37.237,
+   "f0": 1069,
+   "f1": 1117
+  },
+  {
+   "i": 20,
+   "text": "dizendo que quando morde,",
+   "start": 37.237,
+   "end": 38.309,
+   "f0": 1117,
+   "f1": 1149
+  },
+  {
+   "i": 21,
+   "text": "não larga.",
+   "start": 38.647,
+   "end": 39.167,
+   "f0": 1159,
+   "f1": 1175
+  },
+  {
+   "i": 22,
+   "text": "Mas aí vem a parte que deixou todo mundo curioso.",
+   "start": 40.156,
+   "end": 42.138,
+   "f0": 1205,
+   "f1": 1264
+  },
+  {
+   "i": 23,
+   "text": "O nome parece masculino.",
+   "start": 43.001,
+   "end": 44.159,
+   "f0": 1290,
+   "f1": 1325
+  },
+  {
+   "i": 24,
+   "text": "Só que um funcionário da revista Jump teria contado que,",
+   "start": 44.733333333333334,
+   "end": 47.166666666666664,
+   "f0": 1342,
+   "f1": 1415
+  },
+  {
+   "i": 25,
+   "text": "na verdade,",
+   "start": 47.46666666666667,
+   "end": 48.4,
+   "f0": 1424,
+   "f1": 1452
+  },
+  {
+   "i": 26,
+   "text": "quem escreve Demon Slayer é uma mulher.",
+   "start": 48.81,
+   "end": 51.023,
+   "f0": 1464,
+   "f1": 1531
+  },
+  {
+   "i": 27,
+   "text": "Isso nunca foi confirmado oficialmente.",
+   "start": 51.97,
+   "end": 53.786,
+   "f0": 1559,
+   "f1": 1614
+  },
+  {
+   "i": 28,
+   "text": "O pouco que se sabe:",
+   "start": 55.443,
+   "end": 56.345,
+   "f0": 1663,
+   "f1": 1690
+  },
+  {
+   "i": 29,
+   "text": "nasceu em mil novecentos e oitenta e nove,",
+   "start": 56.9,
+   "end": 58.53333333333333,
+   "f0": 1707,
+   "f1": 1756
+  },
+  {
+   "i": 30,
+   "text": "em Fukuoka,",
+   "start": 58.666666666666664,
+   "end": 59.36666666666667,
+   "f0": 1760,
+   "f1": 1781
+  },
+  {
+   "i": 31,
+   "text": "e entrou na lista da revista Time das pessoas mais influentes.",
+   "start": 59.7,
+   "end": 62.666666666666664,
+   "f0": 1791,
+   "f1": 1880
+  },
+  {
+   "i": 32,
+   "text": "Uma das pessoas mais influentes do mundo… e ninguém conhece o rosto.",
+   "start": 63.93333333333333,
+   "end": 68.03333333333333,
+   "f0": 1918,
+   "f1": 2041
+  },
+  {
+   "i": 33,
+   "text": "E aí,",
+   "start": 69.417,
+   "end": 69.708,
+   "f0": 2083,
+   "f1": 2091
+  },
+  {
+   "i": 34,
+   "text": "você acha que um dia vamos descobrir quem é?",
+   "start": 70.33333333333333,
+   "end": 71.73333333333333,
+   "f0": 2110,
+   "f1": 2152
+  },
+  {
+   "i": 35,
+   "text": "Comenta aí.",
+   "start": 72.732,
+   "end": 73.17,
+   "f0": 2182,
+   "f1": 2195
+  }
+ ]
+}

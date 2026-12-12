@@ -1,0 +1,318 @@
+{
+ "duration": 66.93,
+ "frames": 2008,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Um filme de anime quebrou um recorde que ninguém alcançava havia dezenove anos.",
+   "start": 0.0,
+   "end": 4.64,
+   "f0": 0,
+   "f1": 139
+  },
+  {
+   "i": 1,
+   "text": "E fez isso no meio de uma pandemia.",
+   "start": 4.796,
+   "end": 6.77,
+   "f0": 144,
+   "f1": 203
+  },
+  {
+   "i": 2,
+   "text": "Japão,",
+   "start": 7.227,
+   "end": 7.649,
+   "f0": 217,
+   "f1": 229
+  },
+  {
+   "i": 3,
+   "text": "outubro de dois mil e vinte.",
+   "start": 7.883,
+   "end": 9.213,
+   "f0": 236,
+   "f1": 276
+  },
+  {
+   "i": 4,
+   "text": "Todo mundo de máscara.",
+   "start": 9.583,
+   "end": 10.54,
+   "f0": 287,
+   "f1": 316
+  },
+  {
+   "i": 5,
+   "text": "E estreia Demon Slayer:",
+   "start": 10.79,
+   "end": 12.102,
+   "f0": 324,
+   "f1": 363
+  },
+  {
+   "i": 6,
+   "text": "Trem Infinito.",
+   "start": 12.371,
+   "end": 13.076,
+   "f0": 371,
+   "f1": 392
+  },
+  {
+   "i": 7,
+   "text": "Em três dias,",
+   "start": 13.53,
+   "end": 14.309,
+   "f0": 406,
+   "f1": 429
+  },
+  {
+   "i": 8,
+   "text": "mais de três milhões de ingressos.",
+   "start": 14.405,
+   "end": 16.476,
+   "f0": 432,
+   "f1": 494
+  },
+  {
+   "i": 9,
+   "text": "Em dez dias,",
+   "start": 16.837,
+   "end": 17.686,
+   "f0": 505,
+   "f1": 531
+  },
+  {
+   "i": 10,
+   "text": "dez bilhões de ienes.",
+   "start": 17.966,
+   "end": 19.583,
+   "f0": 539,
+   "f1": 587
+  },
+  {
+   "i": 11,
+   "text": "Ninguém no Japão tinha chegado tão rápido.",
+   "start": 19.844,
+   "end": 21.892,
+   "f0": 595,
+   "f1": 657
+  },
+  {
+   "i": 12,
+   "text": "Mas tinha um gigante no caminho:",
+   "start": 22.38,
+   "end": 24.187,
+   "f0": 671,
+   "f1": 726
+  },
+  {
+   "i": 13,
+   "text": "A Viagem de Chihiro,",
+   "start": 24.187,
+   "end": 25.337,
+   "f0": 726,
+   "f1": 760
+  },
+  {
+   "i": 14,
+   "text": "do Estúdio Ghibli.",
+   "start": 25.337,
+   "end": 26.322,
+   "f0": 760,
+   "f1": 790
+  },
+  {
+   "i": 15,
+   "text": "O filme que ganhou o Oscar e passou até Titanic.",
+   "start": 26.691,
+   "end": 29.317,
+   "f0": 801,
+   "f1": 880
+  },
+  {
+   "i": 16,
+   "text": "Parecia impossível.",
+   "start": 29.663,
+   "end": 31.065,
+   "f0": 890,
+   "f1": 932
+  },
+  {
+   "i": 17,
+   "text": "A Chihiro levou duzentos e cinquenta e três dias pra chegar a trinta bilhões de ienes.",
+   "start": 31.688,
+   "end": 36.215,
+   "f0": 951,
+   "f1": 1086
+  },
+  {
+   "i": 18,
+   "text": "O Trem Infinito?",
+   "start": 36.615,
+   "end": 37.329,
+   "f0": 1098,
+   "f1": 1120
+  },
+  {
+   "i": 19,
+   "text": "Só cinquenta e nove.",
+   "start": 37.662,
+   "end": 38.961,
+   "f0": 1130,
+   "f1": 1169
+  },
+  {
+   "i": 20,
+   "text": "E,",
+   "start": 39.545,
+   "end": 39.713,
+   "f0": 1186,
+   "f1": 1191
+  },
+  {
+   "i": 21,
+   "text": "depois de setenta e três dias,",
+   "start": 39.713,
+   "end": 41.224,
+   "f0": 1191,
+   "f1": 1237
+  },
+  {
+   "i": 22,
+   "text": "aconteceu.",
+   "start": 41.483,
+   "end": 42.13,
+   "f0": 1244,
+   "f1": 1264
+  },
+  {
+   "i": 23,
+   "text": "O Trem Infinito virou a maior bilheteria da história do Japão.",
+   "start": 42.569,
+   "end": 46.091,
+   "f0": 1277,
+   "f1": 1383
+  },
+  {
+   "i": 24,
+   "text": "Meses depois,",
+   "start": 46.621,
+   "end": 47.272,
+   "f0": 1399,
+   "f1": 1418
+  },
+  {
+   "i": 25,
+   "text": "foi o primeiro filme a passar dos quarenta bilhões.",
+   "start": 47.504,
+   "end": 49.934,
+   "f0": 1425,
+   "f1": 1498
+  },
+  {
+   "i": 26,
+   "text": "Agora,",
+   "start": 50.449,
+   "end": 50.904,
+   "f0": 1513,
+   "f1": 1527
+  },
+  {
+   "i": 27,
+   "text": "o mais louco:",
+   "start": 50.904,
+   "end": 51.51,
+   "f0": 1527,
+   "f1": 1545
+  },
+  {
+   "i": 28,
+   "text": "em dois mil e vinte e cinco,",
+   "start": 51.51,
+   "end": 52.876,
+   "f0": 1545,
+   "f1": 1586
+  },
+  {
+   "i": 29,
+   "text": "o próprio Demon Slayer lançou o Castelo Infinito.",
+   "start": 53.135,
+   "end": 55.856,
+   "f0": 1594,
+   "f1": 1676
+  },
+  {
+   "i": 30,
+   "text": "Quebrou recorde de estreia,",
+   "start": 56.282,
+   "end": 57.606,
+   "f0": 1688,
+   "f1": 1728
+  },
+  {
+   "i": 31,
+   "text": "de velocidade,",
+   "start": 57.606,
+   "end": 58.599,
+   "f0": 1728,
+   "f1": 1758
+  },
+  {
+   "i": 32,
+   "text": "de tudo.",
+   "start": 58.599,
+   "end": 59.095,
+   "f0": 1758,
+   "f1": 1773
+  },
+  {
+   "i": 33,
+   "text": "Mas,",
+   "start": 59.56,
+   "end": 59.726,
+   "f0": 1787,
+   "f1": 1792
+  },
+  {
+   "i": 34,
+   "text": "no Japão,",
+   "start": 59.726,
+   "end": 60.223,
+   "f0": 1792,
+   "f1": 1807
+  },
+  {
+   "i": 35,
+   "text": "não conseguiu passar o Trem Infinito.",
+   "start": 60.434,
+   "end": 62.266,
+   "f0": 1813,
+   "f1": 1868
+  },
+  {
+   "i": 36,
+   "text": "E aí,",
+   "start": 62.346,
+   "end": 62.683,
+   "f0": 1870,
+   "f1": 1880
+  },
+  {
+   "i": 37,
+   "text": "você acha que algum anime ainda vai bater esse recorde?",
+   "start": 62.683,
+   "end": 66.052,
+   "f0": 1880,
+   "f1": 1982
+  },
+  {
+   "i": 38,
+   "text": "Comenta aí.",
+   "start": 66.452,
+   "end": 66.93,
+   "f0": 1994,
+   "f1": 2008
+  }
+ ]
+}

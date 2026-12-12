@@ -1,0 +1,318 @@
+{
+ "duration": 76.03,
+ "frames": 2281,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Você sabia que a maior revista de mangá do Japão recusou Attack on Titan?",
+   "start": 0.0,
+   "end": 3.777,
+   "f0": 0,
+   "f1": 113
+  },
+  {
+   "i": 1,
+   "text": "Em dois mil e seis,",
+   "start": 4.306,
+   "end": 5.083,
+   "f0": 129,
+   "f1": 152
+  },
+  {
+   "i": 2,
+   "text": "um garoto de dezenove anos chamado Hajime Isayama levou um rascunho pra Shonen Jump.",
+   "start": 5.083,
+   "end": 9.744,
+   "f0": 152,
+   "f1": 292
+  },
+  {
+   "i": 3,
+   "text": "O nome era Humanidade contra Gigantes.",
+   "start": 10.201,
+   "end": 12.493,
+   "f0": 306,
+   "f1": 375
+  },
+  {
+   "i": 4,
+   "text": "Era a revista que ele lia desde criança.",
+   "start": 12.715,
+   "end": 14.419,
+   "f0": 381,
+   "f1": 433
+  },
+  {
+   "i": 5,
+   "text": "A resposta veio seca:",
+   "start": 15.086,
+   "end": 16.025,
+   "f0": 453,
+   "f1": 481
+  },
+  {
+   "i": 6,
+   "text": "muda o desenho,",
+   "start": 16.363,
+   "end": 17.2,
+   "f0": 491,
+   "f1": 516
+  },
+  {
+   "i": 7,
+   "text": "muda a história.",
+   "start": 17.2,
+   "end": 18.037,
+   "f0": 516,
+   "f1": 541
+  },
+  {
+   "i": 8,
+   "text": "Traz um mangá com cara de Jump.",
+   "start": 18.265,
+   "end": 19.84,
+   "f0": 548,
+   "f1": 595
+  },
+  {
+   "i": 9,
+   "text": "Qualquer um mudaria tudo pra entrar.",
+   "start": 20.448,
+   "end": 22.014,
+   "f0": 613,
+   "f1": 660
+  },
+  {
+   "i": 10,
+   "text": "O Isayama não.",
+   "start": 22.284,
+   "end": 23.099,
+   "f0": 669,
+   "f1": 693
+  },
+  {
+   "i": 11,
+   "text": "Ele pegou o mesmo projeto e levou direto pra concorrente,",
+   "start": 23.706,
+   "end": 26.668,
+   "f0": 711,
+   "f1": 800
+  },
+  {
+   "i": 12,
+   "text": "a Kodansha.",
+   "start": 26.668,
+   "end": 27.233,
+   "f0": 800,
+   "f1": 817
+  },
+  {
+   "i": 13,
+   "text": "E lá alguém viu o que a Jump não viu.",
+   "start": 27.822,
+   "end": 29.797,
+   "f0": 835,
+   "f1": 894
+  },
+  {
+   "i": 14,
+   "text": "Em dois mil e nove,",
+   "start": 30.448,
+   "end": 31.349,
+   "f0": 913,
+   "f1": 940
+  },
+  {
+   "i": 15,
+   "text": "Attack on Titan estreia numa revista mensal,",
+   "start": 31.349,
+   "end": 33.452,
+   "f0": 940,
+   "f1": 1004
+  },
+  {
+   "i": 16,
+   "text": "bem menor.",
+   "start": 33.611,
+   "end": 34.022,
+   "f0": 1008,
+   "f1": 1021
+  },
+  {
+   "i": 17,
+   "text": "Traço cru,",
+   "start": 34.504,
+   "end": 34.997,
+   "f0": 1035,
+   "f1": 1050
+  },
+  {
+   "i": 18,
+   "text": "gigantes bizarros,",
+   "start": 34.997,
+   "end": 35.981,
+   "f0": 1050,
+   "f1": 1079
+  },
+  {
+   "i": 19,
+   "text": "personagem morrendo logo no começo.",
+   "start": 35.981,
+   "end": 38.115,
+   "f0": 1079,
+   "f1": 1143
+  },
+  {
+   "i": 20,
+   "text": "Parecia tudo que um shonen não deveria ser.",
+   "start": 38.497,
+   "end": 40.446,
+   "f0": 1155,
+   "f1": 1213
+  },
+  {
+   "i": 21,
+   "text": "Mas é aí que tudo muda.",
+   "start": 40.922,
+   "end": 42.438,
+   "f0": 1228,
+   "f1": 1273
+  },
+  {
+   "i": 22,
+   "text": "Em dois mil e treze,",
+   "start": 42.911,
+   "end": 43.869,
+   "f0": 1287,
+   "f1": 1316
+  },
+  {
+   "i": 23,
+   "text": "o anime estreia e o mundo inteiro surta.",
+   "start": 43.869,
+   "end": 46.265,
+   "f0": 1316,
+   "f1": 1388
+  },
+  {
+   "i": 24,
+   "text": "Cada volume passa de um milhão de cópias.",
+   "start": 46.683,
+   "end": 48.566,
+   "f0": 1400,
+   "f1": 1457
+  },
+  {
+   "i": 25,
+   "text": "E a Kodansha,",
+   "start": 48.984,
+   "end": 49.715,
+   "f0": 1470,
+   "f1": 1491
+  },
+  {
+   "i": 26,
+   "text": "que não crescia fazia dezoito anos,",
+   "start": 49.715,
+   "end": 51.321,
+   "f0": 1491,
+   "f1": 1540
+  },
+  {
+   "i": 27,
+   "text": "finalmente volta a faturar mais,",
+   "start": 51.488,
+   "end": 53.04,
+   "f0": 1545,
+   "f1": 1591
+  },
+  {
+   "i": 28,
+   "text": "e aponta Attack on Titan como um dos motivos.",
+   "start": 53.362,
+   "end": 55.692,
+   "f0": 1601,
+   "f1": 1671
+  },
+  {
+   "i": 29,
+   "text": "Hoje são mais de cento e quarenta milhões de cópias no mundo.",
+   "start": 56.25,
+   "end": 59.155,
+   "f0": 1687,
+   "f1": 1775
+  },
+  {
+   "i": 30,
+   "text": "E o rascunho recusado?",
+   "start": 60.016,
+   "end": 60.895,
+   "f0": 1800,
+   "f1": 1827
+  },
+  {
+   "i": 31,
+   "text": "A própria Kodansha publicou de graça na internet,",
+   "start": 61.448,
+   "end": 63.832,
+   "f0": 1843,
+   "f1": 1915
+  },
+  {
+   "i": 32,
+   "text": "quase como quem diz:",
+   "start": 64.169,
+   "end": 65.043,
+   "f0": 1925,
+   "f1": 1951
+  },
+  {
+   "i": 33,
+   "text": "olha o que vocês perderam.",
+   "start": 65.043,
+   "end": 66.354,
+   "f0": 1951,
+   "f1": 1991
+  },
+  {
+   "i": 34,
+   "text": "O garoto que ouviu um não virou lenda justamente por não mudar.",
+   "start": 67.063,
+   "end": 70.514,
+   "f0": 2012,
+   "f1": 2115
+  },
+  {
+   "i": 35,
+   "text": "E você?",
+   "start": 71.145,
+   "end": 71.548,
+   "f0": 2134,
+   "f1": 2146
+  },
+  {
+   "i": 36,
+   "text": "Mudaria seu estilo pra entrar na Jump,",
+   "start": 71.939,
+   "end": 73.503,
+   "f0": 2158,
+   "f1": 2205
+  },
+  {
+   "i": 37,
+   "text": "ou faria igual ao Isayama?",
+   "start": 73.802,
+   "end": 75.095,
+   "f0": 2214,
+   "f1": 2253
+  },
+  {
+   "i": 38,
+   "text": "Comenta aí.",
+   "start": 75.555,
+   "end": 75.944,
+   "f0": 2267,
+   "f1": 2278
+  }
+ ]
+}

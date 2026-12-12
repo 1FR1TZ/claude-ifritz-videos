@@ -1,0 +1,206 @@
+# Padrão de qualidade dos vídeos animados (Animezorde)
+
+Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/12/2026: problemas recorrentes generalizados, com causa e solução. Atualizado em 12/12/2026: ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio do vídeo (aprovados a partir da análise dos Shorts mais vistos do canal Ricks Clips).
+
+## Formato
+- Vertical 1080x1920, 30 fps, duração igual à da narração (alvo de 70 a 80 s).
+- Narração gerada no Google AI Studio, usada sem cortes nem mudança de velocidade (só se o usuário pedir).
+- Estilo: personagens 2D de cartoon (cartões com contorno) num mundo 3D colorido com contorno de nanquim e câmera sempre em movimento.
+
+## Narração no Google AI Studio (padrão)
+- Voz: **Puck**.
+- Instrução de estilo base: `Narrador brasileiro empolgado, tom de conversa entre fãs de anime, ritmo acelerado mas claro, pausas curtas no fim das frases, suspense na parte final` (versões curtas são aceitas; acrescentar só o ponto de suspense do roteiro).
+- Colar o roteiro exatamente como entregue, com números por extenso; exportar sem música. Se mudar alguma palavra na gravação, enviar o texto final junto (é ele que sincroniza cenas e legendas).
+
+## Imagem
+- Ver "Ritmo e narrativa visual" abaixo: a imagem muda a cada 1–2 s; nada parado por mais de 2 s.
+- Personagens e criaturas sempre originais, com roupas temáticas da série.
+- Elementos da obra são desenhos nossos.
+- Efeitos de luz lentos e suaves.
+- Cenas que soariam violentas ou estranhas viram piada visual.
+- Ver "Problemas recorrentes" e "Mapa de zonas".
+
+## Ritmo e narrativa visual (aprovado em 12/12/2026)
+- **Mais trocas de imagem:** de 35 a 50 mudanças por vídeo (uma a cada 1–2 s). A maioria é barata: outro ângulo ou outra distância de câmera dentro do mesmo cenário, close de rosto na reação, close bem de perto no objeto-chave (o detalhe de que a fala trata), ângulo baixo ou inclinado nos momentos de tensão. Cenários novos só quando a história muda de lugar ou de tempo. O número de quadros não muda, então o render não fica mais demorado. Os cortes continuam com a transição suave de ~0,25 s (12b).
+- **Abertura:** continua com o título. Quando o tema permitir, o primeiro quadro já mostra o personagem fazendo a ação estranha da frase de gancho, junto com a frase forte.
+- **Cenário de explicação:** quando a narração explica um mecanismo, número ou bastidor, o vídeo vai para uma cena de "explicação": corte em raio-X, corte em camadas com rótulos, interior de máquina, gráfico em 3D ou a analogia mostrada literalmente em close. Depois volta para a cena principal no clímax.
+- **Luz marcando os atos:** dia claro na apresentação; pôr do sol quente quando o personagem ou a situação entra em queda; noite azul no clímax e na explicação; volta à luz quente na recompensa final, se couber. A troca de luz acompanha a virada do roteiro, não acontece no meio de uma frase.
+- **Palavra gigante em camada:** os 2 ou 3 títulos do meio do vídeo podem virar uma palavra enorme dentro do cenário 3D, entre o fundo e o personagem, com o personagem cobrindo 10–25% das letras (nunca um dígito ou letra que mude o sentido). É a única palavra grande do plano.
+- **Um destaque por plano (em teste):** personagem principal nítido e colorido; fundo levemente mais apagado (menos saturação e contraste); no máximo 3 cores fortes por plano. Testar no próximo vídeo antes de virar regra.
+- **Batidas automáticas:** depois do `timing.py`, um script divide a narração em batidas (pausa > 0,25 s, pontuação forte ou ~2,7 s de fala) e gera o rascunho do plano com a troca de imagem na primeira palavra de cada batida e 2 a 4 acontecimentos por frase. O texto entregue para o Google AI Studio já sai com um parágrafo por batida, para as pausas da voz caírem nos cortes.
+- **Prévia por plano:** antes do render completo, uma prancha com início, meio e fim de cada plano (além da folha de quadros), para ver se a entrada, a permanência e a saída contam a ideia.
+- **Cenas repetidas:** antes do render, comparar os quadros do vídeo novo com os vídeos já entregues; cenário + ângulo muito parecidos com outro vídeo são trocados (originalidade na produção em massa).
+- **Mantidos como antes (decisão do usuário):** estrutura do roteiro do prompt mestre, final com "COMENTA AÍ" e narração no ritmo atual do Puck.
+
+## Títulos na tela (padrão obrigatório)
+- **Quantidade:** além do título de abertura e do "COMENTA AÍ", só 2 ou 3 títulos no meio do vídeo, nos números ou palavras mais fortes. O resto fica por conta da legenda.
+- Fonte Anton, caixa alta, **amarelo #ffd43b** com contorno escuro, todos do mesmo tamanho; a fonte diminui sozinha se o texto for largo demais.
+- **Centralizados e presos à câmera** (não ao cenário), sempre na mesma altura (cerca de 17% do topo); uma segunda linha logo abaixo quando houver dois títulos juntos.
+- Nunca cortados nem por cima de outro texto, rosto ou assunto; se colidir, move-se o elemento do cenário, não o título.
+- Exceções: o número do gancho de abertura pode ser maior; texto que faz parte da cena (relógio, placar) pode ter outra cor, mas fica na mesma faixa.
+- **"COMENTA AÍ" final:** cerca de 1,75x o tamanho dos títulos, no centro da tela (cerca de 44% do topo), acima do personagem, com pulso leve; o que estava na tela sai quando ele entra.
+- Implementação: cartões de texto a 1 m da câmera ao longo do eixo de visão, com escala proporcional a tan(fov/2). Os títulos copiam a rotação da câmera (`face: true`); se só girassem no eixo vertical, ficariam achatados e menores quando a câmera olha para cima ou para baixo.
+
+## Acabamento visual (padrão do motor)
+- **Brilho (bloom) desligado por padrão:** ligado em todo o vídeo, deixa papel, telas e paredes claras com um brilho estranho e muda o visual aprovado dos vídeos anteriores. Liga só na cena que pede (fogo, magia, explosão) com `g.bloom = 0.35`; a compressão de realces só vale junto com o bloom.
+- **Desfoque de fundo:** em cerca de um terço do vídeo (planos médios e fechados de personagem), o fundo fica levemente desfocado e o foco no personagem; planos abertos e de cenário ficam nítidos. Em cada cena, ativar com `st.dof = true` (foco automático na distância do ponto que a câmera olha). O desfoque tem que ser **sutil**: o fundo continua legível (dá para reconhecer lojas, placas, objetos), só perde um pouco de nitidez. Desfoque forte embaça a imagem e parece erro. Padrão do motor: mistura máxima de 50%, desfoque pequeno e transição longa com a distância; não aumentar sem pedido do usuário.
+- **Primeiro plano:** em cerca de um terço das cenas, um objeto do cenário passa perto da câmera numa borda do quadro (galho, lanterna, quina de móvel), para dar profundidade, sem cobrir rosto, título ou legenda.
+- O motor atualizado fica no projeto mais recente; todo vídeo novo copia o motor de lá (cópias em `claude/engine.js` e `claude/main.js` neste projeto).
+- **Objetos 3D prontos (Kenney Nature Kit, CC0):** árvores, pedras, plantas, flores, troncos, cogumelos, barracas, cercas e pontes de verdade nos cenários, no lugar de formas simples. Carregados por `kit.js` (`loadKit` + `place`), com as cores convertidas para a paleta do canal e o mesmo sombreado e contorno do resto do mundo. Arquivos em `~/shorts/assets/kenney-nature/` (link `web/assets`); se a pasta sumir do espaço de trabalho, pedir ao usuário o `kenney_nature-kit.zip` de novo. Cópia do carregador em `claude/kit.js`.
+- **Kenney Retro Fantasy Kit (CC0):** muralhas, torres, ameias, casas de madeira e pedra, telhados, barris, caixotes, docas. Peças com textura (pedra, tábuas, telhado) em `~/shorts/assets/kenney-retro/`; o `kit.js` mantém a textura com filtro suave e clareia um pouco (padrão 1,25) para não ficar escuro no sombreado do canal. Bom para vilas medievais, castelos e cidades muradas.
+- Estruturas gigantes (muralha enorme, prédio colossal) não se montam empilhando peças modulares: o empilhado parece um prédio comum. Fazer um bloco grande com a textura do kit e usar as peças só no acabamento (ameias no topo, torres, portões).
+- Árvores e plantas feitas de planos com recorte de textura ficam ruins no nosso estilo; usar as árvores 3D do Nature Kit em qualquer cenário.
+- Texturas e modelos carregados de fora precisam terminar de carregar antes do primeiro quadro (carregamento com `await`); senão a superfície sai preta no render.
+- **Kenney City Kit Commercial (CC0):** prédios comerciais e arranha-céus em `~/shorts/assets/kenney-city/` para qualquer rua ou cidade; escala ~5–7.
+- **Kenney Furniture Kit (CC0):** mesa, cadeiras, estantes, livros, plantas, abajur, lixeira, tapete etc. em `~/shorts/assets/kenney-furn/` (os .glb ficam na pasta "GLTF format" do zip). Peças pequenas: escala ~2,2 para tamanho real; a origem fica num canto, então compensar a posição.
+- **Kenney Castle Kit (CC0):** torres, muralhas, portões, bandeiras, máquinas de cerco em `~/shorts/assets/kenney-castle/`. Cores em tom areia; em escala gigante as peças ficam lisas demais, então usar como acabamento (bandeiras, portões, torres menores). Algumas peças correm no eixo z: conferir a orientação antes de enfileirar.
+- Kits com textura de paleta (City e Castle usam um "colormap"): carregar com `{ nearest: true, bright: 1.05 }`; filtro suave mistura as cores vizinhas da paleta.
+- Cenários com natureza (lago, floresta, vila, campo) sempre usam o kit: chão com margem de grama sob as árvores (nada "plantado" na água), objetos grandes longe da câmera e pequenos perto.
+
+## Mapa de zonas da tela (vale para todo vídeo)
+Medido de cima para baixo, no quadro 1080x1920:
+- **0–12%:** livre (barra do TikTok).
+- **12–25%:** faixa dos títulos. Nenhum outro texto ou rosto aqui.
+- **25–66%:** assunto principal, rostos e efeitos grandes. Um rosto nunca passa dos 66%, senão a legenda cobre a boca.
+- **~44%:** "COMENTA AÍ" no final; nesse momento o rosto do personagem fica abaixo dele (entre 52% e 64%).
+- **68–75%:** legendas palavra por palavra. Daqui para baixo, só corpo, chão e cenário.
+- **Bordas laterais:** nada importante a menos de 5% da borda.
+A câmera é sempre ajustada para respeitar essas zonas.
+
+## Problemas recorrentes: causa e solução
+Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como evitar**.
+
+### 1. Texto cortado, colado na borda ou largo demais
+- **Causa:** texto posicionado no cenário 3D muda de tamanho e lugar com a câmera; o quadro vertical é estreito; cartões de texto baixos cortam acentos; frases longas passam da largura.
+- **Solução:** títulos presos à câmera, na faixa fixa de títulos; fonte que diminui sozinha quando o texto passa de ~87% da largura; cartões de texto com altura ≥ 1,6x a fonte; placas e textos do cenário sempre dentro da largura visível (meia-largura = d·tan(fov/2)·0,5625).
+
+### 2. Texto sobre texto, sobre rosto ou sobre o assunto
+- **Causa:** elementos posicionados um a um, sem reservar espaço na tela; títulos, placas, balões, legendas e personagens disputando a mesma faixa.
+- **Solução:** seguir o mapa de zonas (abaixo); um texto por vez em cada faixa (um sai antes do outro entrar); elementos do cenário se movem para liberar o título, nunca o contrário; todo texto do cenário é feito como cartão, para a checagem automática enxergar; texto pequeno extra só entra se não tocar em nada.
+
+### 3. Algo na frente do assunto, ou o assunto escondido
+- **Causa:** profundidade escolhida sem olhar a linha de visão da câmera; objetos com orientação errada; trajetórias que cruzam o espaço do assunto ou do texto.
+- **Solução:** assunto pelo menos 0,3 m à frente de qualquer objeto na direção da câmera; conferir para que lado cada objeto está virado; nada passa na frente de rosto ou de texto que está sendo lido; ícones e listas ficam em área livre, nunca em volta do corpo do personagem.
+
+### 4. Elementos flutuando ou sem apoio
+- **Causa:** a altura do objeto é ajustada à mão para caber no enquadramento.
+- **Solução:** todo personagem e objeto tem apoio visível (chão, mesa, mão, pedestal) ou é claramente um efeito; para enquadrar, move-se a câmera, nunca o objeto.
+
+### 4b. Objeto na mão que flutua ou atravessa móveis
+- **Causa:** o objeto segurado (pasta, revista, folha) é um cartão separado posicionado perto da mão; com o balanço do personagem, a câmera e a perspectiva, ele descola da mão ou entra na mesa.
+- **Solução:** objeto segurado é desenhado dentro do próprio cartão do personagem, preso no ponto da mão (`hold: 'folder' | 'mag' | 'sketch0'...`), e o personagem fica atrás da mesa com folga; nunca usar cartão solto para algo que está na mão.
+
+### 4c. Personagem deitado afundando no chão
+- **Causa:** o cartão gira em torno dos pés; deitado, metade do corpo fica abaixo do piso.
+- **Solução:** ao deitar, subir o personagem na altura de meio corpo (≈ 0,12–0,2 m na escala usada) e manter a sombra no chão.
+
+### 5. Elementos 2D atravessando 3D, ou câmera dentro de objetos
+- **Causa:** personagens e adereços são planos que giram para a câmera e cortam o que está perto; o caminho da câmera passa por geometria.
+- **Solução:** folga de 0,15 m entre cartão e superfície 3D; adereços presos a objetos 3D fazem parte do próprio objeto; câmera a 1,5 m ou mais de qualquer objeto durante todo o movimento.
+
+### 6. Partes cortadas e assunto na borda
+- **Causa:** o desenho passa da área do cartão; o assunto fica perto da borda do quadro.
+- **Solução:** partes que saem do corpo (rabo, capa, armas, efeitos) cabem dentro do cartão; o assunto principal aparece inteiro, com 5% de margem; se não couber, afastar a câmera.
+- **Pedaços soltos na borda:** grupos ao lado do foco da cena (multidão, adereços) não podem aparecer como cabeças ou cantos cortados na borda enquanto a câmera mostra outra coisa; posicionar o grupo fora do quadro e levar a câmera até ele, ou mostrar o grupo inteiro.
+
+### 7. Pisca-pisca e tremor
+- **Causa:** duas superfícies no mesmo plano alternam a cada quadro; luzes rápidas viram estrobo; tremor de câmera em cena calma parece defeito.
+- **Solução:** nenhuma superfície coplanar (folga ≥ 0,02 m); mudanças de luz lentas e suaves; tremor só em impacto forte.
+- **Sombras serrilhadas e piscando em cenários grandes com sol baixo (muralhas, casas, topo de muro):** o mapa de sombras não tem resolução para áreas enormes e gera listras que mudam a cada quadro. Nesses cenários, desligar a sombra do sol (`noShadow: true` na luz) e deixar só a sombra suave sob os personagens; em cenas pequenas a sombra continua.
+
+- **Contornos tremulando em peças de kit vistas de perto:** alguns modelos prontos (ameias, grades) têm faces sobrepostas por dentro; o contorno preto calculado sobre elas muda a cada quadro e parece uma sombra tremendo. Peças que ficam perto da câmera por muito tempo (parapeito atrás do personagem) são refeitas com caixas simples; o kit fica para o fundo. Conferir com a diferença entre dois quadros seguidos: só o que se move de propósito pode aparecer.
+
+### 8. Efeitos fracos ou "feios"
+- **Causa:** efeito feito com uma forma geométrica simples (círculo, faixa, triângulos), parado e sem interação com a cena.
+- **Solução:** todo efeito tem camadas (borda escura, meio, brilho claro), movimento próprio a cada quadro, partículas (faíscas, gotas, poeira), brilho em volta e reação do cenário (luz, cor, tremor leve); efeitos de criaturas têm volume, sombreado e detalhes na cabeça; efeitos que saem do personagem vão na diagonal e deixam o rosto livre, com folga de 0,3 m de qualquer personagem; aura é brilho suave, nunca forma sólida.
+
+### 8b. Objeto-chave mal desenhado ou repetitivo
+- **Causa:** o objeto que representa a obra (página de mangá, revista, carta) feito às pressas com traço tosco, e usado voando de um lado para o outro em várias cenas.
+- **Solução:** o objeto central do vídeo recebe desenho caprichado (página com quadros, retícula, onomatopeia, personagem nosso bem resolvido) e aparece parado, firme na cena; movimento só quando conta algo (entrar na banca, sair da pasta), e no máximo uma vez.
+
+### 8c. Ação genérica ou desenhos internos pobres
+- **Causa:** reaproveitar uma pose pronta que não combina com o assunto (personagem digitando quando o tema é desenhar) e desenhos dentro de folhas, telas e quadros feitos com boneco de palito.
+- **Solução:** o personagem faz a ação real do tema (animador com lápis na mesa de luz, cozinheiro mexendo a panela...). Tudo que aparece "desenhado" dentro da cena (página, tela de TV, quadro) usa personagem do nosso traço, com cor, fundo, linhas de movimento e detalhes; nunca boneco de palito. Tela que é o gancho ocupa boa parte do quadro, inteira, com animação rica antes de pausar.
+
+### 8d. Dinheiro sem impacto
+- **Causa:** moedinhas pequenas para representar valores grandes.
+- **Solução:** valores grandes viram gráfico de crescimento (um lado disparando, outro parado) e sacos de dinheiro com cifrão; moedas só para "pingar" o pouco que sobra.
+
+### 9. Cenas literais ou sem vida
+- **Causa:** a ideia é mostrada como objeto solto (mãos soltas, ícone parado) em vez de uma ação.
+- **Solução:** sempre que possível, o personagem faz a ação, com expressão e reação (suor, olhos fechados, susto), e os objetos respondem (acendem, se mexem, voam); ideias abstratas viram metáfora visual ou piada.
+
+### 10. Detalhes que se leem errado
+- **Causa:** detalhes pequenos desenhados sem conferência no tamanho real; objetos do mundo real que se movem de forma impossível.
+- **Solução:** sem adereços ambíguos (mão vazia é melhor que objeto que não se lê); roupas coerentes com o papel do personagem; cada quadro de tirinha legível sozinho; objetos reais se movem como na vida real; elementos girando em conjunto são posicionados pelo ponto de giro (ex.: cruzamentos centralizados); texto no chão virado para a câmera; uma palavra só por placa.
+
+### 11. Semelhança com personagens protegidos
+- **Causa:** pedido de semelhança direta com personagens ou objetos famosos.
+- **Solução:** cor parecida pode; silhueta, cabelo marcante, uniforme icônico, símbolos e objetos-assinatura não; elementos da obra (armas, flores, símbolos, revistas, prêmios) sempre desenhados por nós.
+
+### 12. Áudio
+- **Trilha com cortes ou buracos.** Causa: uma camada termina antes da próxima começar (silêncio curto a cada compasso), troca de faixa no meio, cortes sem fade. Solução: uma música contínua em andamento fixo, com camadas que se sobrepõem; fade ≥ 20 ms em todo som; a trilha nunca fica abaixo de −35 dB antes do fade final.
+- **Transições bruscas.** Causa: volume da música mudando em menos de 1 s, batidas secas nas viradas, whooshes altos. Solução: toda mudança de volume da trilha com rampa ≥ 1,5 s (inclusive a volta depois de uma pausa, que costuma ficar curta demais); quedas até ~35% no máximo; viradas com som suave (drone) em vez de pancada. Nada de whoosh de ruído chiado ("fráá") nas transições: o usuário acha estranho; usar um swell suave e tonal (notas quentes com um sopro abafado), baixo. O mesmo vale para vento e ambiente de ruído contínuo (vento no alto do muro, multidão): ou bem baixo e abafado, ou nenhum.
+- **Trechos da narração mais altos que o resto.** Causa: a própria gravação varia e o limitador achata. Solução: ajuste suave só de volume no trecho, com curva de entrada e saída (~0,3 s), nunca degrau liga/desliga, sem mexer no tempo.
+- **Efeito sonoro adiantado em relação à animação.** Causa: sons espaçados por igual enquanto a animação acelera ou desacelera (curva suave), sons marcados no primeiro quadro do plano sem contar a transição de entrada, e som de impacto antes do movimento chegar ao ponto. Solução: calcular o quadro de cada som pela mesma curva da animação (um som quando cada peça aparece), começar depois da transição (~8 quadros) e pôr o impacto no quadro em que o movimento chega.
+- **Final esquisito.** Causa: som agudo (sino) no "COMENTA AÍ" e música apagando num tempo diferente da imagem. Solução: no final só um toque grave e suave, e trilha e efeitos apagam junto com o fade da imagem.
+- **Legenda ou imagem fora do tempo da fala.** Causa: o alinhamento automático erra em trechos rápidos ou com várias frases num só bloco de voz. Solução: conferir esses trechos pelas pausas reais da voz e mover legendas, textos e efeitos sonoros junto.
+- **Início acelerado.** Só se o usuário pedir: desacelerar o trecho e reajustar imagem e legendas.
+
+### 12b. Ritmo acelerado demais na imagem
+- **Causa:** cortes secos a cada 3–4 s, flash branco em quase todo corte, tremores de câmera, elementos que surgem rápido demais, fundo de raios girando rápido e movimentos de câmera curtos e fortes.
+- **Solução:** transição suave de cerca de 0,25 s nos cortes (dissolve); flash só na virada principal; tremor só em impacto forte; elementos entram em ~0,5 s; fundos animados giram devagar; movimentos de câmera longos e suaves.
+
+### 13. Capas
+- **Causa:** o quadro tirado do vídeo tem títulos do vídeo ou o assunto na parte de cima, onde entra o texto da capa.
+- **Solução:** fundo da capa renderizado à parte, sem títulos do vídeo e com a câmera reposicionada para o assunto ficar na metade de baixo (`NOHUD=1` e `CAMOVR` no render); a principal é sempre a mais chamativa (etiqueta vermelha + palavra de impacto em amarelo).
+
+## Conferência (obrigatória antes de cada entrega)
+1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.
+2. **Folha de quadros** a cada 1,5 s (e a cada 0,5 s nos movimentos rápidos de câmera), conferindo os grupos 3, 5, 8, 9 e 10 e o mapa de zonas.
+3. **Efeitos em tamanho grande:** cada efeito principal é olhado de perto; se parecer forma geométrica, refazer antes do render.
+4. **Pisca-pisca:** diferença entre quadros consecutivos nas cenas paradas (pico isolado = superfícies coplanares).
+5. **Áudio:** trilha sem buracos (nunca abaixo de −35 dB antes do fade), mudanças de volume com rampa ≥ 1 s, música a −6 dB da voz, volume final em torno de −14 LUFS.
+6. **Arquivo final:** sem quadros congelados ou pretos.
+7. **Revisão independente:** antes de entregar, um agente separado (que não fez o vídeo) recebe a folha de quadros e este documento e aponta o que fere as regras; os pontos válidos são corrigidos antes da entrega.
+
+## Legendas
+- Sempre presentes, de 1 a 2 palavras por vez, em fonte Poppins Bold branca com contorno escuro, **menores e mais discretas** que no padrão anterior (cerca de 70% do tamanho antigo), para não competir com a imagem.
+- Cada bloco entra com um leve "pop"; sem destaque amarelo na palavra (legenda toda branca).
+- Números aparecem em algarismos (685, 1997, 220 MILHÕES); nomes não se partem ("VAZIO ROXO", "DEMON SLAYER").
+- Posição um pouco abaixo do meio da tela, longe dos botões do TikTok.
+
+## Áudio
+- Trilha sintetizada (sem direitos autorais) em 50% do volume da voz (−6 dB); efeitos nesse nível ou abaixo.
+- **Espaço para a voz:** a trilha passa por um corte suave nas frequências da fala (cerca de 300 Hz a 3,4 kHz) e evita mais de ~4 ataques por segundo, para a narração ficar clara sem mudar o nível de −6 dB.
+- **Efeitos variados:** cada repetição do mesmo efeito sai um pouco diferente (tom, duração, timbre), nunca o mesmo som copiado.
+- Transições de trilha com fade cruzado de cerca de 1 s; nada começa ou termina seco.
+- Efeitos com entrada e saída suaves, sem estalos; as batidas fortes ficam contidas.
+- A trilha some aos poucos no final; o volume final fica em torno de −14 LUFS.
+
+## Pacote de publicação
+1. **Capa** em duas opções (principal + alternativa), 1080x1920:
+   - Fundo: um quadro forte do próprio vídeo, com o topo livre para o texto (sem título do vídeo aparecendo no fundo).
+   - Padrão da principal: etiqueta vermelha (ex.: "HISTÓRIA REAL", "MISTÉRIO REAL") + título curto com a palavra de impacto em amarelo, bem maior e levemente inclinada.
+   - Título em Anton, caixa alta, branco com contorno escuro grosso e sombra; até 5 palavras.
+2. **Capa, legenda e hashtags** numa linha, neste modelo:
+   `Capa: O EPISÓDIO QUE FOI BANIDO · Legenda: 685 crianças no hospital por causa de um único episódio de anime. Você já conhecia essa história? 👇 · Hashtags: #anime #pokemon #porygon #otaku #curiosidadesanime`
+   - Mais duas opções curtas de capa para teste.
+
+## Comando "finalizar" e pastas
+Quando o usuário disser **finalizar**, gerar capas, legenda e hashtags e salvar:
+
+- **OneDrive** (`C:\Users\Luiz Felipe\OneDrive\Animezorde`): **tudo**, quando o computador estiver conectado. Se não estiver, o usuário sobe por conta própria.
+- **Google Drive** (`ANIMEZORDE › Vídeos Animados`): **tudo menos o vídeo**.
+
+| Pasta | Arquivo |
+|---|---|
+| `Vídeos` (só OneDrive) | `<Título>.mp4` (só a versão final) |
+| `Áudios` | `Áudio - <Título>.wav` (a narração que o usuário enviou, na extensão original) |
+| `Capas` | `Capa principal - <Título>.png` e `Capa alternativa - <Título>.png` |
+| `Hashtags e Títulos` | `Hashtags e Títulos - <Título>.txt` (linha Capa · Legenda · Hashtags + opções extras de capa) |
+
+- `<Título>` = título do vídeo como o usuário escreve, com acentos (ex.: `O Goku não nasceu no Japão`).
+- Google Drive: o conector aceita no máximo cerca de 7 MB por arquivo e não aceita referências de arquivos em /tmp (usar o diretório de trabalho).
+- Antes de salvar, listar as pastas: se o arquivo já existir, não duplicar; nunca sobrescrever sem pedir.
+- Terminar com um resumo curto do que foi salvo e onde.

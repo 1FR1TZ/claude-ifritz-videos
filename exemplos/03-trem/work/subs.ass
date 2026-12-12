@@ -1,0 +1,172 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,108,&H00FFFFFF,&H00FFFFFF,&H00261724,&H96000000,-1,0,0,0,100,100,1,0,1,10,4,2,70,70,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.17,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}UM {\c&HFFFFFF&}FILME {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:00.17,0:00:00.50,Cap,,0,0,0,,{\c&HFFFFFF&}UM {\c&H3BE4FF&}FILME {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:00.50,0:00:00.66,Cap,,0,0,0,,{\c&HFFFFFF&}UM {\c&HFFFFFF&}FILME {\c&H3BE4FF&}DE
+Dialogue: 0,0:00:00.66,0:00:01.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}ANIME {\c&HFFFFFF&}QUEBROU {\c&HFFFFFF&}UM
+Dialogue: 0,0:00:01.16,0:00:01.49,Cap,,0,0,0,,{\c&HFFFFFF&}ANIME {\c&H3BE4FF&}QUEBROU {\c&HFFFFFF&}UM
+Dialogue: 0,0:00:01.49,0:00:01.66,Cap,,0,0,0,,{\c&HFFFFFF&}ANIME {\c&HFFFFFF&}QUEBROU {\c&H3BE4FF&}UM
+Dialogue: 0,0:00:01.66,0:00:02.15,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}RECORDE {\c&HFFFFFF&}QUE {\c&HFFFFFF&}NINGUÉM
+Dialogue: 0,0:00:02.15,0:00:02.32,Cap,,0,0,0,,{\c&HFFFFFF&}RECORDE {\c&H3BE4FF&}QUE {\c&HFFFFFF&}NINGUÉM
+Dialogue: 0,0:00:02.32,0:00:02.65,Cap,,0,0,0,,{\c&HFFFFFF&}RECORDE {\c&HFFFFFF&}QUE {\c&H3BE4FF&}NINGUÉM
+Dialogue: 0,0:00:02.65,0:00:03.31,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}ALCANÇAVA {\c&HFFFFFF&}HAVIA
+Dialogue: 0,0:00:03.31,0:00:03.65,Cap,,0,0,0,,{\c&HFFFFFF&}ALCANÇAVA {\c&H3BE4FF&}HAVIA
+Dialogue: 0,0:00:03.65,0:00:04.31,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}19 {\c&HFFFFFF&}ANOS
+Dialogue: 0,0:00:04.31,0:00:04.80,Cap,,0,0,0,,{\c&HFFFFFF&}19 {\c&H3BE4FF&}ANOS
+Dialogue: 0,0:00:04.80,0:00:04.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}E {\c&HFFFFFF&}FEZ {\c&HFFFFFF&}ISSO
+Dialogue: 0,0:00:04.96,0:00:05.12,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&H3BE4FF&}FEZ {\c&HFFFFFF&}ISSO
+Dialogue: 0,0:00:05.12,0:00:05.45,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&HFFFFFF&}FEZ {\c&H3BE4FF&}ISSO
+Dialogue: 0,0:00:05.45,0:00:05.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}NO {\c&HFFFFFF&}MEIO {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:05.62,0:00:05.78,Cap,,0,0,0,,{\c&HFFFFFF&}NO {\c&H3BE4FF&}MEIO {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:05.78,0:00:05.95,Cap,,0,0,0,,{\c&HFFFFFF&}NO {\c&HFFFFFF&}MEIO {\c&H3BE4FF&}DE
+Dialogue: 0,0:00:05.95,0:00:06.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}UMA {\c&HFFFFFF&}PANDEMIA
+Dialogue: 0,0:00:06.28,0:00:07.22,Cap,,0,0,0,,{\c&HFFFFFF&}UMA {\c&H3BE4FF&}PANDEMIA
+Dialogue: 0,0:00:07.23,0:00:07.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}JAPÃO {\c&HFFFFFF&}OUTUBRO {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:07.88,0:00:08.33,Cap,,0,0,0,,{\c&HFFFFFF&}JAPÃO {\c&H3BE4FF&}OUTUBRO {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:08.33,0:00:08.47,Cap,,0,0,0,,{\c&HFFFFFF&}JAPÃO {\c&HFFFFFF&}OUTUBRO {\c&H3BE4FF&}DE
+Dialogue: 0,0:00:08.47,0:00:09.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}2020
+Dialogue: 0,0:00:09.58,0:00:09.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}TODO {\c&HFFFFFF&}MUNDO {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:09.82,0:00:10.06,Cap,,0,0,0,,{\c&HFFFFFF&}TODO {\c&H3BE4FF&}MUNDO {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:10.06,0:00:10.18,Cap,,0,0,0,,{\c&HFFFFFF&}TODO {\c&HFFFFFF&}MUNDO {\c&H3BE4FF&}DE
+Dialogue: 0,0:00:10.18,0:00:10.79,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}MÁSCARA
+Dialogue: 0,0:00:10.79,0:00:11.01,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}E {\c&HFFFFFF&}ESTREIA {\c&HFFFFFF&}DEMON SLAYER
+Dialogue: 0,0:00:11.01,0:00:11.45,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&H3BE4FF&}ESTREIA {\c&HFFFFFF&}DEMON SLAYER
+Dialogue: 0,0:00:11.45,0:00:12.37,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&HFFFFFF&}ESTREIA {\c&H3BE4FF&}DEMON SLAYER
+Dialogue: 0,0:00:12.37,0:00:13.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}TREM INFINITO
+Dialogue: 0,0:00:13.53,0:00:13.79,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}EM {\c&HFFFFFF&}3 DIAS {\c&HFFFFFF&}MAIS
+Dialogue: 0,0:00:13.79,0:00:14.40,Cap,,0,0,0,,{\c&HFFFFFF&}EM {\c&H3BE4FF&}3 DIAS {\c&HFFFFFF&}MAIS
+Dialogue: 0,0:00:14.40,0:00:14.64,Cap,,0,0,0,,{\c&HFFFFFF&}EM {\c&HFFFFFF&}3 DIAS {\c&H3BE4FF&}MAIS
+Dialogue: 0,0:00:14.64,0:00:14.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}DE {\c&HFFFFFF&}3 MILHÕES {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:14.87,0:00:15.56,Cap,,0,0,0,,{\c&HFFFFFF&}DE {\c&H3BE4FF&}3 MILHÕES {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:15.56,0:00:15.79,Cap,,0,0,0,,{\c&HFFFFFF&}DE {\c&HFFFFFF&}3 MILHÕES {\c&H3BE4FF&}DE
+Dialogue: 0,0:00:15.79,0:00:16.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}INGRESSOS
+Dialogue: 0,0:00:16.84,0:00:17.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}EM {\c&HFFFFFF&}10 DIAS
+Dialogue: 0,0:00:17.12,0:00:17.97,Cap,,0,0,0,,{\c&HFFFFFF&}EM {\c&H3BE4FF&}10 DIAS
+Dialogue: 0,0:00:17.97,0:00:18.77,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}10 BILHÕES {\c&HFFFFFF&}DE {\c&HFFFFFF&}IENES
+Dialogue: 0,0:00:18.77,0:00:19.04,Cap,,0,0,0,,{\c&HFFFFFF&}10 BILHÕES {\c&H3BE4FF&}DE {\c&HFFFFFF&}IENES
+Dialogue: 0,0:00:19.04,0:00:19.84,Cap,,0,0,0,,{\c&HFFFFFF&}10 BILHÕES {\c&HFFFFFF&}DE {\c&H3BE4FF&}IENES
+Dialogue: 0,0:00:19.84,0:00:20.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}NINGUÉM {\c&HFFFFFF&}NO {\c&HFFFFFF&}JAPÃO
+Dialogue: 0,0:00:20.14,0:00:20.28,Cap,,0,0,0,,{\c&HFFFFFF&}NINGUÉM {\c&H3BE4FF&}NO {\c&HFFFFFF&}JAPÃO
+Dialogue: 0,0:00:20.28,0:00:20.58,Cap,,0,0,0,,{\c&HFFFFFF&}NINGUÉM {\c&HFFFFFF&}NO {\c&H3BE4FF&}JAPÃO
+Dialogue: 0,0:00:20.58,0:00:20.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}TINHA {\c&HFFFFFF&}CHEGADO {\c&HFFFFFF&}TÃO
+Dialogue: 0,0:00:20.87,0:00:21.31,Cap,,0,0,0,,{\c&HFFFFFF&}TINHA {\c&H3BE4FF&}CHEGADO {\c&HFFFFFF&}TÃO
+Dialogue: 0,0:00:21.31,0:00:21.45,Cap,,0,0,0,,{\c&HFFFFFF&}TINHA {\c&HFFFFFF&}CHEGADO {\c&H3BE4FF&}TÃO
+Dialogue: 0,0:00:21.45,0:00:22.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}RÁPIDO
+Dialogue: 0,0:00:22.38,0:00:22.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}MAS {\c&HFFFFFF&}TINHA {\c&HFFFFFF&}UM
+Dialogue: 0,0:00:22.54,0:00:22.87,Cap,,0,0,0,,{\c&HFFFFFF&}MAS {\c&H3BE4FF&}TINHA {\c&HFFFFFF&}UM
+Dialogue: 0,0:00:22.87,0:00:23.04,Cap,,0,0,0,,{\c&HFFFFFF&}MAS {\c&HFFFFFF&}TINHA {\c&H3BE4FF&}UM
+Dialogue: 0,0:00:23.04,0:00:23.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}GIGANTE {\c&HFFFFFF&}NO {\c&HFFFFFF&}CAMINHO
+Dialogue: 0,0:00:23.53,0:00:23.69,Cap,,0,0,0,,{\c&HFFFFFF&}GIGANTE {\c&H3BE4FF&}NO {\c&HFFFFFF&}CAMINHO
+Dialogue: 0,0:00:23.69,0:00:24.19,Cap,,0,0,0,,{\c&HFFFFFF&}GIGANTE {\c&HFFFFFF&}NO {\c&H3BE4FF&}CAMINHO
+Dialogue: 0,0:00:24.19,0:00:24.35,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}A {\c&HFFFFFF&}VIAGEM {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:24.35,0:00:24.68,Cap,,0,0,0,,{\c&HFFFFFF&}A {\c&H3BE4FF&}VIAGEM {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:24.68,0:00:24.84,Cap,,0,0,0,,{\c&HFFFFFF&}A {\c&HFFFFFF&}VIAGEM {\c&H3BE4FF&}DE
+Dialogue: 0,0:00:24.84,0:00:25.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}CHIHIRO {\c&HFFFFFF&}DO {\c&HFFFFFF&}ESTÚDIO GHIBLI
+Dialogue: 0,0:00:25.34,0:00:25.50,Cap,,0,0,0,,{\c&HFFFFFF&}CHIHIRO {\c&H3BE4FF&}DO {\c&HFFFFFF&}ESTÚDIO GHIBLI
+Dialogue: 0,0:00:25.50,0:00:26.69,Cap,,0,0,0,,{\c&HFFFFFF&}CHIHIRO {\c&HFFFFFF&}DO {\c&H3BE4FF&}ESTÚDIO GHIBLI
+Dialogue: 0,0:00:26.69,0:00:26.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}O {\c&HFFFFFF&}FILME {\c&HFFFFFF&}QUE
+Dialogue: 0,0:00:26.85,0:00:27.15,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&H3BE4FF&}FILME {\c&HFFFFFF&}QUE
+Dialogue: 0,0:00:27.15,0:00:27.31,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&HFFFFFF&}FILME {\c&H3BE4FF&}QUE
+Dialogue: 0,0:00:27.31,0:00:27.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}GANHOU {\c&HFFFFFF&}O {\c&HFFFFFF&}OSCAR
+Dialogue: 0,0:00:27.62,0:00:27.77,Cap,,0,0,0,,{\c&HFFFFFF&}GANHOU {\c&H3BE4FF&}O {\c&HFFFFFF&}OSCAR
+Dialogue: 0,0:00:27.77,0:00:28.08,Cap,,0,0,0,,{\c&HFFFFFF&}GANHOU {\c&HFFFFFF&}O {\c&H3BE4FF&}OSCAR
+Dialogue: 0,0:00:28.08,0:00:28.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}E {\c&HFFFFFF&}PASSOU {\c&HFFFFFF&}ATÉ
+Dialogue: 0,0:00:28.24,0:00:28.54,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&H3BE4FF&}PASSOU {\c&HFFFFFF&}ATÉ
+Dialogue: 0,0:00:28.54,0:00:28.85,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&HFFFFFF&}PASSOU {\c&H3BE4FF&}ATÉ
+Dialogue: 0,0:00:28.85,0:00:29.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}TITANIC
+Dialogue: 0,0:00:29.66,0:00:30.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}PARECIA {\c&HFFFFFF&}IMPOSSÍVEL
+Dialogue: 0,0:00:30.26,0:00:31.52,Cap,,0,0,0,,{\c&HFFFFFF&}PARECIA {\c&H3BE4FF&}IMPOSSÍVEL
+Dialogue: 0,0:00:31.69,0:00:31.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}A {\c&HFFFFFF&}CHIHIRO {\c&HFFFFFF&}LEVOU
+Dialogue: 0,0:00:31.86,0:00:32.36,Cap,,0,0,0,,{\c&HFFFFFF&}A {\c&H3BE4FF&}CHIHIRO {\c&HFFFFFF&}LEVOU
+Dialogue: 0,0:00:32.36,0:00:32.69,Cap,,0,0,0,,{\c&HFFFFFF&}A {\c&HFFFFFF&}CHIHIRO {\c&H3BE4FF&}LEVOU
+Dialogue: 0,0:00:32.69,0:00:34.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}253 {\c&HFFFFFF&}DIAS {\c&HFFFFFF&}PRA
+Dialogue: 0,0:00:34.20,0:00:34.37,Cap,,0,0,0,,{\c&HFFFFFF&}253 {\c&H3BE4FF&}DIAS {\c&HFFFFFF&}PRA
+Dialogue: 0,0:00:34.37,0:00:34.54,Cap,,0,0,0,,{\c&HFFFFFF&}253 {\c&HFFFFFF&}DIAS {\c&H3BE4FF&}PRA
+Dialogue: 0,0:00:34.54,0:00:34.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}CHEGAR {\c&HFFFFFF&}A {\c&HFFFFFF&}30 BILHÕES
+Dialogue: 0,0:00:34.87,0:00:35.04,Cap,,0,0,0,,{\c&HFFFFFF&}CHEGAR {\c&H3BE4FF&}A {\c&HFFFFFF&}30 BILHÕES
+Dialogue: 0,0:00:35.04,0:00:35.71,Cap,,0,0,0,,{\c&HFFFFFF&}CHEGAR {\c&HFFFFFF&}A {\c&H3BE4FF&}30 BILHÕES
+Dialogue: 0,0:00:35.71,0:00:35.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}DE {\c&HFFFFFF&}IENES
+Dialogue: 0,0:00:35.88,0:00:36.62,Cap,,0,0,0,,{\c&HFFFFFF&}DE {\c&H3BE4FF&}IENES
+Dialogue: 0,0:00:36.62,0:00:36.73,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}O {\c&HFFFFFF&}TREM INFINITO?
+Dialogue: 0,0:00:36.73,0:00:37.66,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&H3BE4FF&}TREM INFINITO?
+Dialogue: 0,0:00:37.66,0:00:37.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}SÓ {\c&HFFFFFF&}59
+Dialogue: 0,0:00:37.85,0:00:39.41,Cap,,0,0,0,,{\c&HFFFFFF&}SÓ {\c&H3BE4FF&}59
+Dialogue: 0,0:00:39.55,0:00:39.71,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}E {\c&HFFFFFF&}DEPOIS {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:39.71,0:00:40.05,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&H3BE4FF&}DEPOIS {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:40.05,0:00:40.22,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&HFFFFFF&}DEPOIS {\c&H3BE4FF&}DE
+Dialogue: 0,0:00:40.22,0:00:41.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}73 {\c&HFFFFFF&}DIAS
+Dialogue: 0,0:00:41.06,0:00:41.48,Cap,,0,0,0,,{\c&HFFFFFF&}73 {\c&H3BE4FF&}DIAS
+Dialogue: 0,0:00:41.48,0:00:42.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}ACONTECEU
+Dialogue: 0,0:00:42.57,0:00:42.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}O {\c&HFFFFFF&}TREM INFINITO
+Dialogue: 0,0:00:42.74,0:00:43.58,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&H3BE4FF&}TREM INFINITO
+Dialogue: 0,0:00:43.58,0:00:43.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}VIROU {\c&HFFFFFF&}A {\c&HFFFFFF&}MAIOR
+Dialogue: 0,0:00:43.91,0:00:44.08,Cap,,0,0,0,,{\c&HFFFFFF&}VIROU {\c&H3BE4FF&}A {\c&HFFFFFF&}MAIOR
+Dialogue: 0,0:00:44.08,0:00:44.25,Cap,,0,0,0,,{\c&HFFFFFF&}VIROU {\c&HFFFFFF&}A {\c&H3BE4FF&}MAIOR
+Dialogue: 0,0:00:44.25,0:00:44.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}BILHETERIA {\c&HFFFFFF&}DA {\c&HFFFFFF&}HISTÓRIA
+Dialogue: 0,0:00:44.92,0:00:45.08,Cap,,0,0,0,,{\c&HFFFFFF&}BILHETERIA {\c&H3BE4FF&}DA {\c&HFFFFFF&}HISTÓRIA
+Dialogue: 0,0:00:45.08,0:00:45.59,Cap,,0,0,0,,{\c&HFFFFFF&}BILHETERIA {\c&HFFFFFF&}DA {\c&H3BE4FF&}HISTÓRIA
+Dialogue: 0,0:00:45.59,0:00:45.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}DO {\c&HFFFFFF&}JAPÃO
+Dialogue: 0,0:00:45.76,0:00:46.54,Cap,,0,0,0,,{\c&HFFFFFF&}DO {\c&H3BE4FF&}JAPÃO
+Dialogue: 0,0:00:46.62,0:00:46.95,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}MESES {\c&HFFFFFF&}DEPOIS {\c&HFFFFFF&}FOI
+Dialogue: 0,0:00:46.95,0:00:47.50,Cap,,0,0,0,,{\c&HFFFFFF&}MESES {\c&H3BE4FF&}DEPOIS {\c&HFFFFFF&}FOI
+Dialogue: 0,0:00:47.50,0:00:47.66,Cap,,0,0,0,,{\c&HFFFFFF&}MESES {\c&HFFFFFF&}DEPOIS {\c&H3BE4FF&}FOI
+Dialogue: 0,0:00:47.66,0:00:47.81,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}O {\c&HFFFFFF&}PRIMEIRO {\c&HFFFFFF&}FILME
+Dialogue: 0,0:00:47.81,0:00:48.26,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&H3BE4FF&}PRIMEIRO {\c&HFFFFFF&}FILME
+Dialogue: 0,0:00:48.26,0:00:48.57,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&HFFFFFF&}PRIMEIRO {\c&H3BE4FF&}FILME
+Dialogue: 0,0:00:48.57,0:00:48.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}A {\c&HFFFFFF&}PASSAR {\c&HFFFFFF&}DOS
+Dialogue: 0,0:00:48.72,0:00:49.02,Cap,,0,0,0,,{\c&HFFFFFF&}A {\c&H3BE4FF&}PASSAR {\c&HFFFFFF&}DOS
+Dialogue: 0,0:00:49.02,0:00:49.17,Cap,,0,0,0,,{\c&HFFFFFF&}A {\c&HFFFFFF&}PASSAR {\c&H3BE4FF&}DOS
+Dialogue: 0,0:00:49.17,0:00:50.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}40 BILHÕES
+Dialogue: 0,0:00:50.45,0:00:50.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}AGORA {\c&HFFFFFF&}O {\c&HFFFFFF&}MAIS
+Dialogue: 0,0:00:50.90,0:00:51.06,Cap,,0,0,0,,{\c&HFFFFFF&}AGORA {\c&H3BE4FF&}O {\c&HFFFFFF&}MAIS
+Dialogue: 0,0:00:51.06,0:00:51.21,Cap,,0,0,0,,{\c&HFFFFFF&}AGORA {\c&HFFFFFF&}O {\c&H3BE4FF&}MAIS
+Dialogue: 0,0:00:51.21,0:00:51.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}LOUCO {\c&HFFFFFF&}EM {\c&HFFFFFF&}2025
+Dialogue: 0,0:00:51.51,0:00:51.66,Cap,,0,0,0,,{\c&HFFFFFF&}LOUCO {\c&H3BE4FF&}EM {\c&HFFFFFF&}2025
+Dialogue: 0,0:00:51.66,0:00:53.13,Cap,,0,0,0,,{\c&HFFFFFF&}LOUCO {\c&HFFFFFF&}EM {\c&H3BE4FF&}2025
+Dialogue: 0,0:00:53.13,0:00:53.31,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}O {\c&HFFFFFF&}PRÓPRIO {\c&HFFFFFF&}DEMON SLAYER
+Dialogue: 0,0:00:53.31,0:00:53.65,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&H3BE4FF&}PRÓPRIO {\c&HFFFFFF&}DEMON SLAYER
+Dialogue: 0,0:00:53.65,0:00:54.16,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&HFFFFFF&}PRÓPRIO {\c&H3BE4FF&}DEMON SLAYER
+Dialogue: 0,0:00:54.16,0:00:54.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}LANÇOU {\c&HFFFFFF&}O {\c&HFFFFFF&}CASTELO INFINITO
+Dialogue: 0,0:00:54.50,0:00:54.67,Cap,,0,0,0,,{\c&HFFFFFF&}LANÇOU {\c&H3BE4FF&}O {\c&HFFFFFF&}CASTELO INFINITO
+Dialogue: 0,0:00:54.67,0:00:56.28,Cap,,0,0,0,,{\c&HFFFFFF&}LANÇOU {\c&HFFFFFF&}O {\c&H3BE4FF&}CASTELO INFINITO
+Dialogue: 0,0:00:56.28,0:00:56.61,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}QUEBROU {\c&HFFFFFF&}RECORDE
+Dialogue: 0,0:00:56.61,0:00:57.11,Cap,,0,0,0,,{\c&HFFFFFF&}QUEBROU {\c&H3BE4FF&}RECORDE
+Dialogue: 0,0:00:57.11,0:00:57.27,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}DE {\c&HFFFFFF&}ESTREIA {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:57.27,0:00:57.61,Cap,,0,0,0,,{\c&HFFFFFF&}DE {\c&H3BE4FF&}ESTREIA {\c&HFFFFFF&}DE
+Dialogue: 0,0:00:57.61,0:00:57.77,Cap,,0,0,0,,{\c&HFFFFFF&}DE {\c&HFFFFFF&}ESTREIA {\c&H3BE4FF&}DE
+Dialogue: 0,0:00:57.77,0:00:58.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}VELOCIDADE {\c&HFFFFFF&}DE {\c&HFFFFFF&}TUDO
+Dialogue: 0,0:00:58.60,0:00:58.76,Cap,,0,0,0,,{\c&HFFFFFF&}VELOCIDADE {\c&H3BE4FF&}DE {\c&HFFFFFF&}TUDO
+Dialogue: 0,0:00:58.76,0:00:59.55,Cap,,0,0,0,,{\c&HFFFFFF&}VELOCIDADE {\c&HFFFFFF&}DE {\c&H3BE4FF&}TUDO
+Dialogue: 0,0:00:59.56,0:00:59.73,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}MAS {\c&HFFFFFF&}NO {\c&HFFFFFF&}JAPÃO
+Dialogue: 0,0:00:59.73,0:00:59.89,Cap,,0,0,0,,{\c&HFFFFFF&}MAS {\c&H3BE4FF&}NO {\c&HFFFFFF&}JAPÃO
+Dialogue: 0,0:00:59.89,0:01:00.43,Cap,,0,0,0,,{\c&HFFFFFF&}MAS {\c&HFFFFFF&}NO {\c&H3BE4FF&}JAPÃO
+Dialogue: 0,0:01:00.43,0:01:00.59,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}NÃO {\c&HFFFFFF&}CONSEGUIU {\c&HFFFFFF&}PASSAR
+Dialogue: 0,0:01:00.59,0:01:01.04,Cap,,0,0,0,,{\c&HFFFFFF&}NÃO {\c&H3BE4FF&}CONSEGUIU {\c&HFFFFFF&}PASSAR
+Dialogue: 0,0:01:01.04,0:01:01.35,Cap,,0,0,0,,{\c&HFFFFFF&}NÃO {\c&HFFFFFF&}CONSEGUIU {\c&H3BE4FF&}PASSAR
+Dialogue: 0,0:01:01.35,0:01:01.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}O {\c&HFFFFFF&}TREM INFINITO
+Dialogue: 0,0:01:01.50,0:01:02.35,Cap,,0,0,0,,{\c&HFFFFFF&}O {\c&H3BE4FF&}TREM INFINITO
+Dialogue: 0,0:01:02.35,0:01:02.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}E {\c&HFFFFFF&}AÍ {\c&HFFFFFF&}VOCÊ
+Dialogue: 0,0:01:02.51,0:01:02.68,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&H3BE4FF&}AÍ {\c&HFFFFFF&}VOCÊ
+Dialogue: 0,0:01:02.68,0:01:03.02,Cap,,0,0,0,,{\c&HFFFFFF&}E {\c&HFFFFFF&}AÍ {\c&H3BE4FF&}VOCÊ
+Dialogue: 0,0:01:03.02,0:01:03.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}ACHA {\c&HFFFFFF&}QUE {\c&HFFFFFF&}ALGUM
+Dialogue: 0,0:01:03.36,0:01:03.53,Cap,,0,0,0,,{\c&HFFFFFF&}ACHA {\c&H3BE4FF&}QUE {\c&HFFFFFF&}ALGUM
+Dialogue: 0,0:01:03.53,0:01:03.86,Cap,,0,0,0,,{\c&HFFFFFF&}ACHA {\c&HFFFFFF&}QUE {\c&H3BE4FF&}ALGUM
+Dialogue: 0,0:01:03.86,0:01:04.37,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}ANIME {\c&HFFFFFF&}AINDA {\c&HFFFFFF&}VAI
+Dialogue: 0,0:01:04.37,0:01:04.70,Cap,,0,0,0,,{\c&HFFFFFF&}ANIME {\c&H3BE4FF&}AINDA {\c&HFFFFFF&}VAI
+Dialogue: 0,0:01:04.70,0:01:04.87,Cap,,0,0,0,,{\c&HFFFFFF&}ANIME {\c&HFFFFFF&}AINDA {\c&H3BE4FF&}VAI
+Dialogue: 0,0:01:04.87,0:01:05.21,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}BATER {\c&HFFFFFF&}ESSE {\c&HFFFFFF&}RECORDE?
+Dialogue: 0,0:01:05.21,0:01:05.55,Cap,,0,0,0,,{\c&HFFFFFF&}BATER {\c&H3BE4FF&}ESSE {\c&HFFFFFF&}RECORDE?
+Dialogue: 0,0:01:05.55,0:01:06.45,Cap,,0,0,0,,{\c&HFFFFFF&}BATER {\c&HFFFFFF&}ESSE {\c&H3BE4FF&}RECORDE?
+Dialogue: 0,0:01:06.45,0:01:06.81,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H3BE4FF&}COMENTA {\c&HFFFFFF&}AÍ
+Dialogue: 0,0:01:06.81,0:01:07.38,Cap,,0,0,0,,{\c&HFFFFFF&}COMENTA {\c&H3BE4FF&}AÍ

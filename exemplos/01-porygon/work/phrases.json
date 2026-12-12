@@ -1,0 +1,350 @@
+{
+ "duration": 72.63,
+ "frames": 2179,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Um episódio de anime mandou seiscentas e oitenta e cinco crianças pro hospital.",
+   "start": 0.0,
+   "end": 3.842,
+   "f0": 0,
+   "f1": 115
+  },
+  {
+   "i": 1,
+   "text": "Na mesma noite.",
+   "start": 4.175,
+   "end": 4.796,
+   "f0": 125,
+   "f1": 144
+  },
+  {
+   "i": 2,
+   "text": "Japão,",
+   "start": 5.497,
+   "end": 5.781,
+   "f0": 165,
+   "f1": 173
+  },
+  {
+   "i": 3,
+   "text": "dezesseis de dezembro de mil novecentos e noventa e sete.",
+   "start": 5.781,
+   "end": 8.611,
+   "f0": 173,
+   "f1": 258
+  },
+  {
+   "i": 4,
+   "text": "Seis e meia da tarde.",
+   "start": 8.889,
+   "end": 10.123,
+   "f0": 267,
+   "f1": 304
+  },
+  {
+   "i": 5,
+   "text": "Cerca de quatro milhões e seiscentas mil casas ligam a TV pra ver Pokémon.",
+   "start": 10.862,
+   "end": 14.81,
+   "f0": 326,
+   "f1": 444
+  },
+  {
+   "i": 6,
+   "text": "O episódio é sobre um Pokémon digital,",
+   "start": 15.457,
+   "end": 17.654,
+   "f0": 464,
+   "f1": 530
+  },
+  {
+   "i": 7,
+   "text": "o Porygon,",
+   "start": 17.654,
+   "end": 18.24,
+   "f0": 530,
+   "f1": 547
+  },
+  {
+   "i": 8,
+   "text": "que vive dentro dos computadores.",
+   "start": 18.24,
+   "end": 19.851,
+   "f0": 547,
+   "f1": 596
+  },
+  {
+   "i": 9,
+   "text": "Tudo normal.",
+   "start": 20.372,
+   "end": 21.01,
+   "f0": 611,
+   "f1": 630
+  },
+  {
+   "i": 10,
+   "text": "Até os minutos finais.",
+   "start": 21.69,
+   "end": 23.211,
+   "f0": 651,
+   "f1": 696
+  },
+  {
+   "i": 11,
+   "text": "Lá dentro do mundo digital,",
+   "start": 23.8,
+   "end": 25.288,
+   "f0": 714,
+   "f1": 759
+  },
+  {
+   "i": 12,
+   "text": "o Pikachu solta um choque.",
+   "start": 25.412,
+   "end": 26.799,
+   "f0": 762,
+   "f1": 804
+  },
+  {
+   "i": 13,
+   "text": "A tela começa a piscar.",
+   "start": 27.26,
+   "end": 28.349,
+   "f0": 818,
+   "f1": 850
+  },
+  {
+   "i": 14,
+   "text": "Vermelho,",
+   "start": 28.796,
+   "end": 29.192,
+   "f0": 864,
+   "f1": 876
+  },
+  {
+   "i": 15,
+   "text": "azul,",
+   "start": 29.192,
+   "end": 29.456,
+   "f0": 876,
+   "f1": 884
+  },
+  {
+   "i": 16,
+   "text": "vermelho,",
+   "start": 29.456,
+   "end": 29.852,
+   "f0": 884,
+   "f1": 896
+  },
+  {
+   "i": 17,
+   "text": "azul.",
+   "start": 29.852,
+   "end": 30.116,
+   "f0": 896,
+   "f1": 903
+  },
+  {
+   "i": 18,
+   "text": "Rápido demais.",
+   "start": 30.288,
+   "end": 31.164,
+   "f0": 909,
+   "f1": 935
+  },
+  {
+   "i": 19,
+   "text": "Por poucos segundos.",
+   "start": 31.428,
+   "end": 32.445,
+   "f0": 943,
+   "f1": 973
+  },
+  {
+   "i": 20,
+   "text": "E aí,",
+   "start": 32.927,
+   "end": 33.212,
+   "f0": 988,
+   "f1": 996
+  },
+  {
+   "i": 21,
+   "text": "pelo país inteiro,",
+   "start": 33.304,
+   "end": 34.269,
+   "f0": 999,
+   "f1": 1028
+  },
+  {
+   "i": 22,
+   "text": "crianças começam a passar mal.",
+   "start": 34.49,
+   "end": 35.797,
+   "f0": 1035,
+   "f1": 1074
+  },
+  {
+   "i": 23,
+   "text": "Tontura,",
+   "start": 36.359,
+   "end": 36.937,
+   "f0": 1091,
+   "f1": 1108
+  },
+  {
+   "i": 24,
+   "text": "enjoo,",
+   "start": 37.029,
+   "end": 37.4,
+   "f0": 1111,
+   "f1": 1122
+  },
+  {
+   "i": 25,
+   "text": "vista embaçada.",
+   "start": 37.4,
+   "end": 38.513,
+   "f0": 1122,
+   "f1": 1155
+  },
+  {
+   "i": 26,
+   "text": "Algumas desmaiam.",
+   "start": 38.947,
+   "end": 39.839,
+   "f0": 1168,
+   "f1": 1195
+  },
+  {
+   "i": 27,
+   "text": "Outras têm convulsão.",
+   "start": 40.056,
+   "end": 41.224,
+   "f0": 1202,
+   "f1": 1237
+  },
+  {
+   "i": 28,
+   "text": "As ambulâncias não param.",
+   "start": 41.91,
+   "end": 42.998,
+   "f0": 1257,
+   "f1": 1290
+  },
+  {
+   "i": 29,
+   "text": "Em poucas horas,",
+   "start": 43.468,
+   "end": 44.297,
+   "f0": 1304,
+   "f1": 1329
+  },
+  {
+   "i": 30,
+   "text": "os hospitais lotam de crianças.",
+   "start": 44.566,
+   "end": 46.026,
+   "f0": 1337,
+   "f1": 1381
+  },
+  {
+   "i": 31,
+   "text": "O motivo?",
+   "start": 46.63,
+   "end": 47.137,
+   "f0": 1399,
+   "f1": 1414
+  },
+  {
+   "i": 32,
+   "text": "Luz piscando nessa velocidade pode disparar crises em quem tem sensibilidade.",
+   "start": 47.711,
+   "end": 51.593,
+   "f0": 1431,
+   "f1": 1548
+  },
+  {
+   "i": 33,
+   "text": "E naquela noite,",
+   "start": 52.073,
+   "end": 52.856,
+   "f0": 1562,
+   "f1": 1586
+  },
+  {
+   "i": 34,
+   "text": "milhões estavam olhando pra mesma tela.",
+   "start": 53.043,
+   "end": 54.921,
+   "f0": 1591,
+   "f1": 1648
+  },
+  {
+   "i": 35,
+   "text": "O anime saiu do ar por meses.",
+   "start": 55.725,
+   "end": 57.327,
+   "f0": 1672,
+   "f1": 1720
+  },
+  {
+   "i": 36,
+   "text": "O Japão criou regras pra limitar luz piscando na TV.",
+   "start": 57.663,
+   "end": 60.409,
+   "f0": 1730,
+   "f1": 1812
+  },
+  {
+   "i": 37,
+   "text": "E o episódio nunca mais foi exibido.",
+   "start": 60.985,
+   "end": 62.736,
+   "f0": 1830,
+   "f1": 1882
+  },
+  {
+   "i": 38,
+   "text": "Mas o mais injusto vem agora.",
+   "start": 63.523,
+   "end": 64.839,
+   "f0": 1906,
+   "f1": 1945
+  },
+  {
+   "i": 39,
+   "text": "O choque era do Pikachu.",
+   "start": 65.469,
+   "end": 66.603,
+   "f0": 1964,
+   "f1": 1998
+  },
+  {
+   "i": 40,
+   "text": "E quem foi praticamente banido do anime foi o Porygon.",
+   "start": 67.197,
+   "end": 69.929,
+   "f0": 2016,
+   "f1": 2098
+  },
+  {
+   "i": 41,
+   "text": "Você lembra desse episódio?",
+   "start": 70.622,
+   "end": 71.616,
+   "f0": 2119,
+   "f1": 2148
+  },
+  {
+   "i": 42,
+   "text": "Comenta aí.",
+   "start": 72.118,
+   "end": 72.63,
+   "f0": 2164,
+   "f1": 2179
+  }
+ ]
+}

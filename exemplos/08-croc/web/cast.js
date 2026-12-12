@@ -1,0 +1,118 @@
+// Original cast for "O autor sem rosto": fans in our own hunter-style haori, photographers, publisher staff, a reader, and
+// an original crocodile-with-glasses mascot of our own design.
+import { bodyFront, INK, SKINS, fxBurst, fxPuff, fxStars } from './toonbase.js';
+export { bodyFront };
+
+export const O = {
+  fanA: { jacket: '#23252e', pants: '#23252e', boots: '#f1ece0', hat: 'hair', hair: '#15131c', skin: SKINS[1], haori: { base: '#2f7a5a', accent: '#a8e0c0', kind: 'waves' }, sash: '#f1ece0' },
+  fanB: { jacket: '#23252e', pants: '#23252e', boots: '#f1ece0', hat: 'hair', hair: '#5a3420', skin: SKINS[0], haori: { base: '#c25a8a', accent: '#f2c2da', kind: 'petals' }, buns: true, hairCut: 0.3, hairSides: true },
+  fanC: { jacket: '#23252e', pants: '#23252e', boots: '#f1ece0', hat: 'hair', hair: '#e8b23a', skin: SKINS[2], haori: { base: '#e8a23a', accent: '#fff0b0', kind: 'zigzag' } },
+  fanD: { jacket: '#23252e', pants: '#23252e', boots: '#f1ece0', hat: 'hair', hair: '#2a1a14', skin: SKINS[3], haori: { base: '#3a5ac2', accent: '#a8c0f2', kind: 'stripes' }, build: 'stout' },
+  photoA: { jacket: '#5a6070', pants: '#2a2f3d', boots: '#2a2a22', hat: 'cap', cap: '#c2453c', skin: SKINS[1] },
+  photoB: { jacket: '#8a6a4a', pants: '#3a3f52', boots: '#2a2a22', hat: 'hair', hair: '#2a1a14', skin: SKINS[0], glasses: true },
+  staffA: { jacket: '#2f3a4e', pants: '#2a2f3d', boots: '#1e1a1a', hat: 'hair', hair: '#15131c', skin: SKINS[1], glasses: true, suit: true, shirt: '#f4f4f0', tie: '#c8202a' },
+  staffB: { jacket: '#5a5f6a', pants: '#3a3f52', boots: '#1e1a1a', hat: 'hair', hair: '#6a3a20', skin: SKINS[0], suit: true, shirt: '#dfe9f4', tie: '#2a3a6a' },
+  reader: { jacket: '#e2853c', pants: '#3a4a6a', boots: '#f1ece0', hat: 'hair', hair: '#2a1a14', skin: SKINS[2] },
+};
+export const person = (k, o = {}) => ({ key: `${k}|${JSON.stringify(o)}`, draw: (p) => bodyFront(p, O[k], { mode: 'stand', seed: k.length * 5 + k.charCodeAt(1), ...o }) });
+
+const txtDraw = (g, s, x, y, size, col, stroke = 18) => { g.font = `${size}px Anton`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = stroke; g.strokeStyle = INK; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); };
+const TH = (o) => o.h ?? Math.max(300, Math.round((o.size ?? 200) * 1.6));
+export const txt = (s, o = {}) => ({ key: 'tx|' + s + JSON.stringify(o), dw: o.w ?? 900, dh: TH(o), res: 0.9, draw: (p, g) => txtDraw(g, s, (o.w ?? 900) / 2, TH(o) / 2 + (o.size ?? 200) * 0.08, o.size ?? 200, o.col ?? '#ffffff', o.stroke ?? 26) });
+export const stamp = (s, col = '#e2453c') => ({ key: 'st|' + s, dw: 1000, dh: 400, res: 0.9, draw: (p, g) => { g.save(); g.translate(500, 200); g.rotate(-0.14); g.lineWidth = 22; g.strokeStyle = col; g.strokeRect(-460, -150, 920, 300); let sz = 200; g.font = `${sz}px Anton`; while (g.measureText(s).width > 820) { sz -= 8; g.font = `${sz}px Anton`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, 0, 10); g.restore(); } });
+export const plate = (name) => ({ key: 'np|' + name, dw: 1100, dh: 300, res: 0.9, draw: (p, g) => { p.ol = 10; p.poly([[40, 40], [1060, 40], [1060, 260], [40, 260]], '#f2efe6', 10); let sz = 140; g.font = `${sz}px Anton`; while (g.measureText(name).width > 960) { sz -= 6; g.font = `${sz}px Anton`; } txtDraw(g, name, 550, 160, sz, '#2a1a14', 0); } });
+export const camCard = () => ({ key: 'cam', dw: 260, dh: 200, res: 1, draw: (p) => { p.ol = 8; p.poly([[20, 60], [240, 60], [240, 180], [20, 180]], '#2a2a33', 8); p.poly([[70, 30], [140, 30], [150, 60], [60, 60]], '#2a2a33', 8); p.ell(130, 120, 46, 46, '#5a6a8a', 8); p.ell(130, 120, 22, 22, '#9ab8e8', 0); p.poly([[190, 72], [225, 72], [225, 92], [190, 92]], '#f2efe6', 0); } });
+export const flash = (t) => ({ key: 'fl|' + Math.round(t * 10), dw: 400, dh: 400, res: 0.7, draw: (p) => { const s = Math.sin(Math.min(1, t) * Math.PI); p.ol = 0; p.ell(200, 200, 180 * s, 180 * s, 'rgba(255,255,240,0.9)', 0); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; p.line([[200 + Math.cos(a) * 60, 200 + Math.sin(a) * 60], [200 + Math.cos(a) * 190 * s, 200 + Math.sin(a) * 190 * s]], '#fffbe0', 14, false); } } });
+export const mic = () => ({ key: 'mic', dw: 200, dh: 900, res: 0.9, draw: (p) => { p.ol = 8; p.line([[100, 880], [100, 200]], '#4a4e58', 20); p.line([[40, 880], [160, 880]], '#4a4e58', 24); p.ell(100, 150, 46, 62, '#8a8f98', 8); } });
+export const tumble = (t) => ({ key: 'tw|' + Math.round(t * 24), dw: 300, dh: 300, res: 0.9, draw: (p) => { p.ol = 6; const r = t * Math.PI * 4; for (let i = 0; i < 9; i++) { const a = r + i * 0.7; p.arc(150 + Math.cos(a) * 20, 150 + Math.sin(a) * 20, 100 - i * 6, 90 - i * 5, i * 40, i * 40 + 260, 7, '#a8844a'); } } });
+export const volCard = (k = 0) => ({ key: 'vc' + k, dw: 300, dh: 440, res: 0.9, draw: (p) => { p.ol = 8; p.poly([[20, 20], [280, 20], [280, 420], [20, 420]], ['#1f3a2a', '#3a1f2a', '#1f2a3a'][k % 3], 8); p.poly([[40, 40], [260, 40], [260, 100], [40, 100]], '#f2efe6', 0); p.poly([[40, 360], [260, 360], [260, 376], [40, 376]], '#c2453c', 0); p.arc(150, 230, 70, 70, 0, 360, 6, 'rgba(255,255,255,0.4)'); } });
+export const magazine = (face) => ({ key: 'mag|' + face, dw: 600, dh: 820, res: 0.85,
+  draw: (p, g) => { p.ol = 10; p.poly([[20, 20], [580, 20], [580, 800], [20, 800]], '#ffd43b', 10); p.poly([[50, 50], [550, 50], [550, 770], [50, 770]], '#f6f2ea', 0); txtDraw(g, 'MAIS INFLUENTES', 300, 120, 74, '#2a1a14', 0);
+    if (face === 'croc') crocHead(p, 300, 470, 1.15); else { p.ell(300, 420, 120, 140, '#2a2a33', 0); p.poly([[130, 760], [470, 760], [430, 560], [170, 560]], '#2a2a33', 0); txtDraw(g, '?', 300, 430, 200, '#ffd43b', 14); } } });
+// our own crocodile mascot: green, long snout, round glasses
+const crocHead = (p, cx, cy, s = 1, jaw = 0) => {
+  const G = '#4f9a4a', L = '#8acb6a';
+  p.ol = 10;
+  p.poly([[cx - 150 * s, cy + 20 * s], [cx + 200 * s, cy + 40 * s + jaw * 60 * s], [cx + 210 * s, cy + 80 * s + jaw * 70 * s], [cx - 140 * s, cy + 90 * s]], L, 10);
+  for (let i = 0; i < 6; i++) p.poly([[cx - 60 * s + i * 40 * s, cy + 42 * s + jaw * 30 * s * (i / 5)], [cx - 45 * s + i * 40 * s, cy + 22 * s + jaw * 30 * s * (i / 5)], [cx - 30 * s + i * 40 * s, cy + 42 * s + jaw * 30 * s * (i / 5)]], '#ffffff', 4);
+  p.poly([[cx - 160 * s, cy - 70 * s], [cx + 210 * s, cy - 10 * s], [cx + 220 * s, cy + 40 * s], [cx - 160 * s, cy + 40 * s]], G, 10);
+  for (let i = 0; i < 6; i++) p.poly([[cx - 60 * s + i * 40 * s, cy + 36 * s], [cx - 45 * s + i * 40 * s, cy + 58 * s], [cx - 30 * s + i * 40 * s, cy + 36 * s]], '#ffffff', 4);
+  p.ell(cx + 190 * s, cy - 2 * s, 12 * s, 8 * s, '#2a3a2a', 0);
+  for (const dx of [-90, -10]) { p.ell(cx + dx * s, cy - 80 * s, 46 * s, 44 * s, G, 10); p.ell(cx + dx * s, cy - 82 * s, 26 * s, 26 * s, '#ffffff', 0); p.dot(cx + dx * s + 6 * s, cy - 80 * s, 12 * s); p.ell(cx + dx * s, cy - 82 * s, 36 * s, 36 * s, null, 7); }
+  p.stroke([[cx - 54 * s, cy - 84 * s], [cx - 46 * s, cy - 84 * s]], 7);
+};
+export const croc = (o = {}) => ({
+  key: 'croc|' + JSON.stringify(o), dw: 700, dh: 1000, res: 0.9,
+  draw: (p, g) => {
+    if (o.flip) { g.save(); g.translate(700, 0); g.scale(-1, 1); }
+    const G = '#4f9a4a', L = '#8acb6a', wave = o.wave ?? 0; p.ol = 10;
+    if (!o.headOnly) {
+      p.line([[300, 820], [180, 900], [80, 930]], G, 70);
+      p.line([[300, 760], [290, 960]], G, 52); p.line([[400, 760], [420, 960]], G, 52);
+      p.ell(290, 965, 44, 20, G, 8); p.ell(425, 965, 44, 20, G, 8);
+      p.ell(350, 640, 150, 200, G, 10); p.ell(360, 660, 90, 150, L, 0);
+      for (let i = 0; i < 4; i++) p.stroke([[300, 560 + i * 50], [420, 560 + i * 50]], 4, '#5aa84f');
+      p.line([[230, 560], [170, 650], [190, 720]], G, 40);
+      p.line([[470, 560], [560 + wave * 20, 480 - wave * 60], [580 + wave * 40, 380 - wave * 80]], G, 40);
+      if (o.pen) p.line([[560, 470], [620, 380]], '#ffd43b', 14);
+    }
+    crocHead(p, 330, 330, 0.95, o.jaw ?? 0);
+    if (o.flip) g.restore();
+  },
+});
+export const crocBite = (t) => ({ // the crocodile clamped on a person's arm, dangling as the arm shakes
+  key: 'cb|' + Math.round(t * 24), dw: 900, dh: 700, res: 0.85,
+  draw: (p) => { const sw = Math.sin(t * Math.PI * 6) * 30; p.ol = 10; p.line([[60, 200], [460 + sw, 260]], '#e2853c', 60); p.ell(470 + sw, 262, 34, 30, '#f2c49a', 8);
+    p.line([[560 + sw, 330], [740 + sw * 1.4, 520], [820 + sw * 1.6, 640]], '#4f9a4a', 70); crocHead(p, 480 + sw, 300, 0.8, 0); } });
+export const fxQ = () => txt('?', { w: 500, h: 700, size: 620, col: '#ffd43b', stroke: 34 });
+export const fxBurstCard = (t, col = '#fff3b0') => ({ key: 'burst|' + Math.round(t * 30) + col, dw: 500, dh: 500, res: 0.7, draw: (p) => fxBurst(p, t, col, 14, 40, 240) });
+export const fxPuffCard = (t) => ({ key: 'puff|' + Math.round(t * 30), dw: 300, dh: 300, res: 0.8, draw: (p) => fxPuff(p, t) });
+export const fxStarsCard = (t) => ({ key: 'stars|' + Math.round((t % 1) * 24), dw: 420, dh: 210, res: 0.8, draw: (p) => fxStars(p, t % 1) });
+export const sparkle = (t) => ({ key: 'spk|' + Math.round(t * 20), dw: 300, dh: 300, res: 0.8, draw: (p) => { const s = Math.sin(Math.min(1, t) * Math.PI); p.poly([[150, 150 - 120 * s], [162, 138], [150 + 120 * s, 150], [162, 162], [150, 150 + 120 * s], [138, 162], [150 - 120 * s, 150], [138, 138]], '#fff3b0', 6); } });
+export const ticket = (k) => ({ key: 'tk' + k, dw: 300, dh: 150, res: 1, draw: (p, g) => { p.ol = 7; p.poly([[10, 10], [290, 10], [290, 140], [10, 140]], ['#ffd43b', '#e2453c', '#f2efe6'][k % 3], 7); g.font = '60px Anton'; g.textAlign = 'center'; g.fillStyle = '#2a1a14'; g.fillText('TICKET', 150, 98); } });
+export const whisper = () => txt('PSIU…', { w: 700, h: 300, size: 170, col: '#ffffff', stroke: 22 });
+export const katana = () => ({ key: 'kt', dw: 120, dh: 700, res: 1, draw: (p) => { p.ol = 7; p.poly([[52, 40], [68, 40], [70, 500], [50, 500]], '#e8eef4', 7); p.poly([[30, 500], [90, 500], [90, 520], [30, 520]], '#ffd43b', 6); p.poly([[50, 520], [70, 520], [70, 680], [50, 680]], '#2a2a33', 6); } });
+
+// ---- elements themed on the series (our own designs) ----
+export const katanaCard = (k = 0) => ({ key: 'kat' + k, dw: 160, dh: 900, res: 0.9, draw: (p) => { p.ol = 8; const bl = ['#e8eef4', '#d8e8f8', '#f4e8e8'][k % 3];
+  p.poly([[72, 40], [92, 70], [92, 600], [68, 600]], bl, 8); p.stroke([[82, 80], [82, 590]], 3, '#9ab0c8');
+  p.ell(80, 615, 62, 20, ['#2a2a33', '#c8a040', '#6a2a3a'][k % 3], 7); p.poly([[64, 630], [96, 630], [96, 860], [64, 860]], '#2a2a33', 7);
+  for (let i = 0; i < 6; i++) p.poly([[64, 650 + i * 36], [96, 668 + i * 36], [64, 686 + i * 36]], ['#e2453c', '#3a6ac2', '#6a3aa0'][k % 3], 0); } });
+export const wisteriaCard = () => ({ key: 'wst', dw: 300, dh: 700, res: 0.85, draw: (p) => { p.ol = 0; p.line([[150, 20], [150, 120]], '#5a7a3a', 10, false);
+  for (let i = 0; i < 46; i++) { const y = 80 + i * 12, w = 110 * (1 - i / 50); p.ell(150 + Math.sin(i * 2.3) * w, y, 22 - i * 0.3, 18 - i * 0.25, ['#b89ae8', '#a07ad8', '#d0b8f2', '#8a5ac8'][i % 4], 0); } } });
+export const crowCard = (t = 0) => ({ key: 'crw|' + Math.round(t * 12), dw: 500, dh: 400, res: 0.85, draw: (p) => { p.ol = 9; const fl = Math.sin(t * Math.PI * 2) * 60;
+  p.poly([[250, 200], [60, 120 + fl], [150, 230]], '#1f1a26', 9); p.poly([[250, 200], [440, 120 + fl], [350, 230]], '#1f1a26', 9);
+  p.ell(250, 230, 80, 60, '#2a2430', 9); p.ell(250, 160, 50, 46, '#2a2430', 9); p.poly([[290, 160], [350, 172], [292, 182]], '#e8b23a', 6); p.ell(262, 150, 10, 10, '#ffffff', 0); p.dot(265, 150, 5); } });
+export const maskCard = () => ({ key: 'msk', dw: 400, dh: 420, res: 0.9, draw: (p) => { p.ol = 10; p.ell(200, 230, 150, 170, '#f2efe6', 10);
+  for (const s of [-1, 1]) { p.poly([[200 + s * 90, 100], [200 + s * 150, 10], [200 + s * 125, 120]], '#e2453c', 8); p.ell(200 + s * 60, 210, 34, 22, '#1f1a26', 0); p.stroke([[200 + s * 100, 280], [200 + s * 130, 320]], 8, '#e2453c'); }
+  p.arc(200, 320, 60, 24, 20, 160, 8); } });
+export const coverCard = () => ({ key: 'cov', dw: 300, dh: 440, res: 0.95, draw: (p, g) => { p.ol = 8; p.poly([[14, 14], [286, 14], [286, 426], [14, 426]], '#1a2a2a', 8);
+  for (let i = 0; i < 26; i++) p.ell(40 + (i * 37) % 80, 40 + i * 9, 10, 8, ['#b89ae8', '#a07ad8', '#d0b8f2'][i % 3], 0);
+  p.line([[70, 380], [230, 120]], '#e8eef4', 12); p.line([[230, 380], [70, 120]], '#d8e8f8', 12); p.ell(110, 315, 26, 9, '#c8a040', 5); p.ell(190, 315, 26, 9, '#c8a040', 5);
+  g.font = '54px Anton'; g.textAlign = 'center'; g.lineWidth = 8; g.strokeStyle = '#1f1a26'; g.strokeText('DEMON', 150, 92); g.strokeText('SLAYER', 150, 146); g.fillStyle = '#ffffff'; g.fillText('DEMON', 150, 92); g.fillText('SLAYER', 150, 146);
+  p.poly([[14, 396], [286, 396], [286, 426], [14, 426]], '#e2453c', 0); } });
+// a 3-panel strip "from volume 16": the croc, NHAC!, and its punchline (our own drawing)
+export const stripCard = (n = 3) => ({ key: 'strip' + n, dw: 700, dh: 1000, res: 0.85, draw: (p, g) => { p.ol = 9; p.poly([[20, 20], [680, 20], [680, 980], [20, 980]], '#f6f2ea', 9);
+  const pan = [[50, 50, 650, 340], [50, 360, 650, 650], [50, 670, 650, 950]];
+  pan.forEach(([a, b, c, d], i) => { if (i >= n) return; p.poly([[a, b], [c, b], [c, d], [a, d]], '#ffffff', 7); });
+  if (n >= 1) { crocHead(p, 300, 230, 0.6); txtDraw(g, 'OI!', 560, 120, 70, '#ffffff', 10); }
+  if (n >= 2) { crocHead(p, 260, 520, 0.6, 0); txtDraw(g, 'NHAC!', 520, 600, 90, '#e2453c', 12); }
+  if (n >= 3) { crocHead(p, 150, 890, 0.4);
+    p.ell(430, 790, 205, 100, '#ffffff', 7); p.poly([[290, 830], [235, 885], [325, 850]], '#ffffff', 0); p.stroke([[292, 838], [235, 885], [322, 855]], 7);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1f1a26';
+    let sz = 70; g.font = `${sz}px Anton`; while (g.measureText('QUANDO EU MORDO,').width > 330) { sz -= 2; g.font = `${sz}px Anton`; }
+    g.fillText('QUANDO EU MORDO,', 430, 790 - sz * 0.55); g.fillText('NÃO LARGO!', 430, 790 + sz * 0.6); } } });
+export const bubble = (s) => ({ key: 'bb|' + s, dw: 900, dh: 360, res: 0.9, draw: (p, g) => { p.ol = 9; p.ell(450, 160, 420, 130, '#ffffff', 9); p.poly([[300, 270], [250, 350], [380, 280]], '#ffffff', 0); p.stroke([[300, 278], [250, 350], [362, 284]], 9);
+  let sz = 92; g.font = `${sz}px Anton`; while (g.measureText(s).width > 740) { sz -= 6; g.font = `${sz}px Anton`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1f1a26'; g.fillText(s, 450, 165); } });
+export const clockTxt = (s) => txt(s, { w: 800, h: 360, size: 230, col: '#ffd43b', stroke: 26 });
+// bedroom gag props: duvet front, pillow, thought cloud
+export const duvetCard = () => ({ key: 'duvet', dw: 700, dh: 300, res: 0.8, draw: (p) => { p.ol = 8;
+  p.poly([[20, 290], [20, 90], [80, 40], [200, 22], [350, 30], [500, 20], [620, 40], [680, 90], [680, 290]], '#3a6ac2', 8);
+  p.poly([[20, 120], [680, 120], [680, 150], [20, 150]], '#f2efe6', 0);
+  for (const x of [170, 360, 540]) p.stroke([[x, 170], [x + 30, 280]], 5, '#2a4f96'); } });
+export const pillowCard = () => ({ key: 'pillow', dw: 600, dh: 220, res: 0.8, draw: (p) => { p.ol = 8; p.ell(300, 110, 270, 90, '#ffffff', 8); } });
+export const thoughtCard = () => ({ key: 'think', dw: 800, dh: 760, res: 0.85, draw: (p) => { p.ol = 9;
+  const blobs = [[400, 300, 300, 240], [210, 230, 150, 130], [590, 230, 150, 130], [260, 420, 150, 120], [540, 420, 150, 120], [400, 130, 170, 110]];
+  for (const [x, y, rx, ry] of blobs) p.ell(x, y, rx, ry, '#ffffff', 9);
+  for (const [x, y, rx, ry] of blobs) p.ell(x, y, rx - 9, ry - 9, '#ffffff', 0);
+  p.ell(200, 600, 50, 40, '#ffffff', 8); p.ell(130, 690, 30, 24, '#ffffff', 7); } });

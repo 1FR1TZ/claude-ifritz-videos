@@ -1,0 +1,350 @@
+{
+ "duration": 76.11,
+ "frames": 2283,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Pausa o seu anime agora.",
+   "start": 0.0,
+   "end": 1.512,
+   "f0": 0,
+   "f1": 45
+  },
+  {
+   "i": 1,
+   "text": "Quem desenhou esse quadro ganhou o preço de uma coxinha.",
+   "start": 1.866,
+   "end": 4.546,
+   "f0": 56,
+   "f1": 136
+  },
+  {
+   "i": 2,
+   "text": "Talvez menos.",
+   "start": 4.818,
+   "end": 5.596,
+   "f0": 145,
+   "f1": 168
+  },
+  {
+   "i": 3,
+   "text": "Cada episódio tem milhares de desenhos.",
+   "start": 6.306,
+   "end": 8.891,
+   "f0": 189,
+   "f1": 267
+  },
+  {
+   "i": 4,
+   "text": "E boa parte deles sai da mão de alguém que você nunca vai conhecer.",
+   "start": 9.066,
+   "end": 12.216,
+   "f0": 272,
+   "f1": 366
+  },
+  {
+   "i": 5,
+   "text": "O animador de intervalo.",
+   "start": 12.671,
+   "end": 14.011,
+   "f0": 380,
+   "f1": 420
+  },
+  {
+   "i": 6,
+   "text": "Quem desenha o movimento entre uma pose e outra.",
+   "start": 14.448,
+   "end": 16.459,
+   "f0": 433,
+   "f1": 494
+  },
+  {
+   "i": 7,
+   "text": "Ele não ganha por hora.",
+   "start": 16.895,
+   "end": 17.703,
+   "f0": 507,
+   "f1": 531
+  },
+  {
+   "i": 8,
+   "text": "Ganha por desenho.",
+   "start": 18.032,
+   "end": 18.827,
+   "f0": 541,
+   "f1": 565
+  },
+  {
+   "i": 9,
+   "text": "E cada folha vale.",
+   "start": 19.163,
+   "end": 20.423,
+   "f0": 575,
+   "f1": 613
+  },
+  {
+   "i": 10,
+   "text": "uns seis reais.",
+   "start": 20.518,
+   "end": 21.596,
+   "f0": 616,
+   "f1": 648
+  },
+  {
+   "i": 11,
+   "text": "Um animador iniciante resolveu mostrar o primeiro mês de trabalho.",
+   "start": 22.334,
+   "end": 25.203,
+   "f0": 670,
+   "f1": 756
+  },
+  {
+   "i": 12,
+   "text": "Oitenta e dois desenhos.",
+   "start": 25.755,
+   "end": 27.306,
+   "f0": 773,
+   "f1": 819
+  },
+  {
+   "i": 13,
+   "text": "Um mês inteiro.",
+   "start": 27.594,
+   "end": 28.604,
+   "f0": 828,
+   "f1": 858
+  },
+  {
+   "i": 14,
+   "text": "O total?",
+   "start": 29.15,
+   "end": 29.736,
+   "f0": 875,
+   "f1": 892
+  },
+  {
+   "i": 15,
+   "text": "Pouco mais de seiscentos reais.",
+   "start": 30.117,
+   "end": 31.518,
+   "f0": 904,
+   "f1": 946
+  },
+  {
+   "i": 16,
+   "text": "Morando no Japão.",
+   "start": 31.738,
+   "end": 32.865,
+   "f0": 952,
+   "f1": 986
+  },
+  {
+   "i": 17,
+   "text": "Numa pesquisa de dois mil e quinze,",
+   "start": 33.416,
+   "end": 34.973,
+   "f0": 1002,
+   "f1": 1049
+  },
+  {
+   "i": 18,
+   "text": "esses animadores trabalhavam onze horas por dia.",
+   "start": 34.973,
+   "end": 37.381,
+   "f0": 1049,
+   "f1": 1121
+  },
+  {
+   "i": 19,
+   "text": "Todo dia.",
+   "start": 37.767,
+   "end": 38.313,
+   "f0": 1133,
+   "f1": 1149
+  },
+  {
+   "i": 20,
+   "text": "E muitos não conseguiam se sustentar só com o desenho.",
+   "start": 38.787,
+   "end": 41.323,
+   "f0": 1164,
+   "f1": 1240
+  },
+  {
+   "i": 21,
+   "text": "Agora olha o outro lado.",
+   "start": 41.939,
+   "end": 43.191,
+   "f0": 1258,
+   "f1": 1296
+  },
+  {
+   "i": 22,
+   "text": "Em dois mil e vinte e cinco,",
+   "start": 43.644,
+   "end": 44.893,
+   "f0": 1309,
+   "f1": 1347
+  },
+  {
+   "i": 23,
+   "text": "a indústria do anime bateu recorde.",
+   "start": 44.893,
+   "end": 46.697,
+   "f0": 1347,
+   "f1": 1401
+  },
+  {
+   "i": 24,
+   "text": "Mais de vinte e oito bilhões de dólares.",
+   "start": 46.952,
+   "end": 49.052,
+   "f0": 1409,
+   "f1": 1472
+  },
+  {
+   "i": 25,
+   "text": "Num ano só.",
+   "start": 49.442,
+   "end": 50.01,
+   "f0": 1483,
+   "f1": 1500
+  },
+  {
+   "i": 26,
+   "text": "O dinheiro existe.",
+   "start": 50.525,
+   "end": 51.403,
+   "f0": 1516,
+   "f1": 1542
+  },
+  {
+   "i": 27,
+   "text": "Ele só não chega.",
+   "start": 51.692,
+   "end": 52.596,
+   "f0": 1551,
+   "f1": 1578
+  },
+  {
+   "i": 28,
+   "text": "Passa por produtoras,",
+   "start": 52.986,
+   "end": 54.322,
+   "f0": 1590,
+   "f1": 1630
+  },
+  {
+   "i": 29,
+   "text": "estúdios,",
+   "start": 54.438,
+   "end": 54.899,
+   "f0": 1633,
+   "f1": 1647
+  },
+  {
+   "i": 30,
+   "text": "terceirizadas.",
+   "start": 54.899,
+   "end": 55.668,
+   "f0": 1647,
+   "f1": 1670
+  },
+  {
+   "i": 31,
+   "text": "e quando alcança quem segura o lápis,",
+   "start": 55.938,
+   "end": 57.907,
+   "f0": 1678,
+   "f1": 1737
+  },
+  {
+   "i": 32,
+   "text": "sobra quase nada.",
+   "start": 57.907,
+   "end": 58.816,
+   "f0": 1737,
+   "f1": 1764
+  },
+  {
+   "i": 33,
+   "text": "Existe uma luz.",
+   "start": 59.541,
+   "end": 60.383,
+   "f0": 1786,
+   "f1": 1811
+  },
+  {
+   "i": 34,
+   "text": "Nos últimos anos,",
+   "start": 60.743,
+   "end": 61.598,
+   "f0": 1822,
+   "f1": 1848
+  },
+  {
+   "i": 35,
+   "text": "a média desses animadores mais que dobrou.",
+   "start": 61.598,
+   "end": 63.592,
+   "f0": 1848,
+   "f1": 1908
+  },
+  {
+   "i": 36,
+   "text": "E mais estúdios começaram a contratar com salário fixo.",
+   "start": 63.901,
+   "end": 66.525,
+   "f0": 1917,
+   "f1": 1996
+  },
+  {
+   "i": 37,
+   "text": "Mas da próxima vez que um anime te emocionar,",
+   "start": 67.097,
+   "end": 69.263,
+   "f0": 2013,
+   "f1": 2078
+  },
+  {
+   "i": 38,
+   "text": "lembra:",
+   "start": 69.737,
+   "end": 70.04,
+   "f0": 2092,
+   "f1": 2101
+  },
+  {
+   "i": 39,
+   "text": "alguém desenhou aquilo folha por folha.",
+   "start": 70.442,
+   "end": 72.46,
+   "f0": 2113,
+   "f1": 2174
+  },
+  {
+   "i": 40,
+   "text": "Pelo preço de uma coxinha.",
+   "start": 72.769,
+   "end": 73.993,
+   "f0": 2183,
+   "f1": 2220
+  },
+  {
+   "i": 41,
+   "text": "Você sabia disso?",
+   "start": 74.612,
+   "end": 75.233,
+   "f0": 2238,
+   "f1": 2257
+  },
+  {
+   "i": 42,
+   "text": "Comenta aí.",
+   "start": 75.696,
+   "end": 76.11,
+   "f0": 2271,
+   "f1": 2283
+  }
+ ]
+}
