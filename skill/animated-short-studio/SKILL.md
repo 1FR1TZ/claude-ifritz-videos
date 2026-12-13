@@ -61,7 +61,7 @@ Este arquivo é o roteiro de execução para o Claude.
    - visual: `python3 tools/lookmatch.py stills/a --every 1` (brilho, saturação, detalhe dentro das metas).
    Mande as folhas ao usuário com um resumo de uma linha por plano e só então faça o render completo.
 7b. **Rodadas de melhoria (antes do render completo, 2 a 3 rodadas; método da style-short, MIT).** Em cada rodada:
-   1. renderize os quadros de conferência (folha + prévia por plano) no tamanho final (`SCALE=1.3333`): valores
+   1. renderize os quadros de conferência (folha + prévia por plano) no tamanho final (1080×1920): valores
       ajustados em prévias pequenas saem errados no tamanho real;
    2. meça com `python3 tools/lookmatch.py stills/a --every 1` e olhe o perfil por trecho (uma abertura escura
       some na média);
@@ -75,7 +75,7 @@ Este arquivo é o roteiro de execução para o Claude.
 8. **Som.** `audio.py` (trilha + efeitos com `tools/sfx_vary.py`, sons calculados pela curva da animação, depois
    da transição) → se preciso `tools/voice_ride.py` → `python3 mix.py work/voice_ride.wav work/music.wav work/sfx.wav`
    (confere −6 dB e ataques/s da trilha) → `python3 captions.py` (legenda palavra por palavra).
-9. **Render e acabamento.** `SCALE=1.3333 node render.mjs frames "0-<N-1>"` (2K) em segundo plano (com `RESUME=1` se cair);
+9. **Render e acabamento.** `node render.mjs frames "0-<N-1>"` (1080×1920) em segundo plano (com `RESUME=1` se cair);
    **depois que terminar**: `python3 tools/dissolve.py` → `bash finish.sh "<Título>" "<Título>"` →
    olhar `out/qa_sheet.jpg` (sem quadro congelado ou preto, ~−14 LUFS). Entregue o MP4 com SendUserFile.
    Depois de aprovado: `python3 tools/dup_scenes.py add <slug>` (biblioteca de cenas para os próximos vídeos).

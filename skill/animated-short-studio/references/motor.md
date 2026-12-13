@@ -7,7 +7,7 @@ Tudo é função pura do número do quadro, então qualquer quadro pode ser rend
 ## Arquivos
 | Arquivo | O que faz | Muda por vídeo? |
 |---|---|---|
-| `web/engine.js` | motor v2: renderizador (escala 2K com `SCALE`), materiais toon, contorno por distância, sombras, `LOOKS` (luzes medidas), céu em degradê, cartões iluminados pela cena, pós (tone map neutro, gamma, pretos quentes, vinheta, flash, bloom só em emissivos, desfoque de lente, desfoque de movimento) | não |
+| `web/engine.js` | motor v2: renderizador (1080×1920; `SCALE` opcional), materiais toon, contorno por distância, sombras, `LOOKS` (luzes medidas), céu em degradê, cartões iluminados pela cena, pós (tone map neutro, gamma, pretos quentes, vinheta, flash, bloom só em emissivos, desfoque de lente, desfoque de movimento) | não |
 | `web/camera.js` | gramática de câmera medida: `shotCam` (deslizes `glide`, voo com `via`, aproximação contínua `push`, cortes `cut`, tremor `KICKS`), `blinkAt`, `walkCycle`, `gest` | não |
 | `web/toonbase.js` | API de desenho `Pen` e corpo base dos personagens (derivado do `toon.ts` do mromidev, MIT) | não |
 | `web/kit.js` | carrega modelos GLB (Kenney) com o material do canal: `loadKit`, `place` | não |
@@ -76,7 +76,7 @@ Tudo é função pura do número do quadro, então qualquer quadro pode ser rend
 - **Brilho:** `glow(cor, intensidade)` no mundo (lâmpada, lua, tela) e `glow: true` em cartões de efeito.
 - **Grade por plano:** `st.grade = { sat, vig, gam, expo, bloom, tint, tintAmt, flash, fade }` (padrões: sat 1,12 × 1,12, vig 0,22, gam 1,12, expo 1,15, bloom 0,5).
 - **Conferência:** `python3 tools/lookmatch.py frames` (ou um MP4) e corrija a maior diferença antes de entregar.
-- **2K:** `SCALE=1.3333 node render.mjs frames "0-N"` (≈ 1,4 s por quadro no ambiente atual).
+- **Resolução:** padrão 1080×1920, ≈ 0,4 s por quadro (vídeo de 80 s ≈ 17 min). 2K (`SCALE=1.3333`, ≈ 1,1 s por quadro) só se o usuário pedir.
 
 ## Sprites PNG (`web/sprites.js`)
 `await loadSprites(pasta, [nomes])` e `A.push({ id, x, y, z, ...sprite(nome, { h: 0.6 }) })`: figuras prontas viram cartões (adesivos, objetos, figurantes). `lit: true` faz o sprite pegar a luz da cena. Personagens principais continuam desenhados em código.

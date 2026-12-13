@@ -1,7 +1,7 @@
 // Engine v2: toon materials, ink (normal/depth edge) + grade composite, lit canvas cards, camera motion blur.
 // Look calibrated against the reference-channel study (Animated-23D-Xavier reports, MIT): brighter mids, neutral
 // tone map, warm lifted blacks, ink thicker near / thinner far, bloom only on emissive sources, thin-lens depth blur,
-// cards that take the scene light. Resolution: 1080x1920 x window.SCALE (1.3333 = 2K 1440x2560).
+// cards that take the scene light. Resolution: 1080x1920 x window.SCALE (default 1 = 1080x1920; 2K was rolled back: 2.6x slower, no visible gain). No MSAA: the ink pass hides aliasing.
 import * as THREE from './vendor/three.module.js';
 import { Pen } from './toonbase.js';
 export { THREE };
@@ -105,7 +105,7 @@ const updateCharSide = () => { // which screen side the sun is on, -1..1
 
 // ---------- render targets ----------
 const rtOpts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-const rtColor = new THREE.WebGLRenderTarget(W, H, { ...rtOpts, depthBuffer: true, samples: 4 });
+const rtColor = new THREE.WebGLRenderTarget(W, H, { ...rtOpts, depthBuffer: true });
 const rtND = new THREE.WebGLRenderTarget(W, H, { ...rtOpts, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true });
 const rtComp = new THREE.WebGLRenderTarget(W, H, { ...rtOpts });
 
