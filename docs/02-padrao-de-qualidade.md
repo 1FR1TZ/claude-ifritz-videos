@@ -187,6 +187,14 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 - **Causa:** o quadro tirado do vídeo tem títulos do vídeo ou o assunto na parte de cima, onde entra o texto da capa.
 - **Solução:** fundo da capa renderizado à parte, sem títulos do vídeo e com a câmera reposicionada para o assunto ficar na metade de baixo (`NOHUD=1` e `CAMOVR` no render); a principal é sempre a mais chamativa (etiqueta vermelha + palavra de impacto em amarelo).
 
+### 14. Correções do vídeo do Sasuke (13/12/2026), em forma de regra
+- **Ideia (lâmpada):** sempre na mão de quem tem a ideia (`hold: 'bulb'`), perto do rosto e dentro do quadro; nunca solta e alta no ar.
+- **Cartaz ou quadro no cavalete:** cartão plano (`flat`), à frente das madeiras do suporte (folga ≥ 0,05 m); nunca cartão que gira para a câmera, que atravessa as pernas do cavalete.
+- **Livros, revistas e mangás sobre a mesa:** pilhas em 3D (caixas finas com lombada pintada), nunca imagens 2D deitadas.
+- **Rascunhos e esboços de personagem:** papel com linhas de construção azuis e traço de lápis, com o personagem desenhado no nosso traço (o mesmo do elenco); versões erradas mudam detalhes (idade, bigode, rugas), mas mantêm cabelo e roupa para o público reconhecer.
+- **Pergaminhos e objetos temáticos:** detalhes do tema (ninja: kunai, shuriken, fumaça, selo vermelho, cordão), nunca só texto e uma silhueta.
+- **Personagem temático:** pode ter cor de cabelo e penteado genérico do arquétipo (ex.: preto espetado com pontas próprias), mas roupa diferente da obra (sem gola, símbolo ou acessório-assinatura).
+
 ## Conferência (obrigatória antes de cada entrega)
 1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.
 2. **Folha de quadros** a cada 1,5 s (e a cada 0,5 s nos movimentos rápidos de câmera), conferindo os grupos 3, 5, 8, 9 e 10 e o mapa de zonas.

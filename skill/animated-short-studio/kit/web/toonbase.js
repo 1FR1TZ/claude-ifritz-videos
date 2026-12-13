@@ -675,10 +675,15 @@ export const bodyFront = (p     , o        , opts           ) => {
   if (o.pigEars) for (const s of [-1, 1]) p.poly([[300 + s * 0.45 * H.a, hc - 0.85 * H.b], [300 + s * 1.05 * H.a, hc - 1.15 * H.b], [300 + s * 0.85 * H.a, hc - 0.45 * H.b]], skin, 9 * (W / 100) * 0.35);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
-  if (o.spikes) { // short upward spiky hair in our own shape
-    const n = 7, top = hc - H.b;
-    for (let i = 0; i < n; i++) { const k = i / (n - 1) - 0.5, bx = 300 + k * 1.7 * H.a, by = top + Math.abs(k) * 0.9 * H.b + 0.12 * H.b, len = (0.55 - Math.abs(k) * 0.5) * H.b + 0.25 * H.b, ang = k * 1.1;
-      p.poly([[bx - 0.2 * H.a, by + 0.15 * H.b], [bx + Math.sin(ang) * len, by - Math.cos(ang) * len], [bx + 0.2 * H.a, by + 0.15 * H.b]], o.hair, 2.2 * (W / 100)); }
+  if (o.spikes) { // messy spiky hair in our own shape: a jagged mass over the top of the head, sweeping to one side,
+    // uneven tips, two short side spikes; the hair cap drawn next covers the roots
+    const L = [0.28, 0.5, 0.42, 0.66, 0.52, 0.72, 0.48, 0.6, 0.36, 0.22], n = L.length, lean = 0.22, pts = [];
+    for (let i = 0; i <= n; i++) { const a = Math.PI * (1.08 + 0.84 * i / n); pts.push([300 + Math.cos(a) * H.a * 0.98, hc + Math.sin(a) * H.b * 0.92]);
+      if (i < n) { const am = Math.PI * (1.08 + 0.84 * (i + 0.5) / n) + lean, r = 1 + L[i]; pts.push([300 + Math.cos(am) * H.a * r, hc + Math.sin(am) * H.b * r]); } }
+    pts.push([300 + H.a * 0.55, hc - H.b * 0.2], [300 - H.a * 0.55, hc - H.b * 0.2]);
+    p.shadedFill(pts, o.hair, mul(o.hair, SH_FELT), light, H.a, 0.35); p.poly(pts, null, 2.2 * (W / 100));
+    for (const sd of [-1, 1]) { const bx = 300 + sd * H.a * 0.98, by = hc - H.b * 0.25;
+      const sp = [[bx, by - 0.22 * H.b], [bx + sd * 0.34 * H.a, by + 0.02 * H.b], [bx, by + 0.14 * H.b]]; p.poly(sp, o.hair, 2.2 * (W / 100)); }
   }
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
