@@ -77,3 +77,6 @@ Tudo é função pura do número do quadro, então qualquer quadro pode ser rend
 - **Grade por plano:** `st.grade = { sat, vig, gam, expo, bloom, tint, tintAmt, flash, fade }` (padrões: sat 1,12 × 1,12, vig 0,22, gam 1,12, expo 1,15, bloom 0,5).
 - **Conferência:** `python3 tools/lookmatch.py frames` (ou um MP4) e corrija a maior diferença antes de entregar.
 - **2K:** `SCALE=1.3333 node render.mjs frames "0-N"` (≈ 1,4 s por quadro no ambiente atual).
+
+## Sprites PNG (`web/sprites.js`)
+`await loadSprites(pasta, [nomes])` e `A.push({ id, x, y, z, ...sprite(nome, { h: 0.6 }) })`: figuras prontas viram cartões (adesivos, objetos, figurantes). `lit: true` faz o sprite pegar a luz da cena. Personagens principais continuam desenhados em código.
