@@ -16,7 +16,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const lv = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 const bez = (a, c, b, t) => a.map((v, i) => (1 - t) * (1 - t) * v + 2 * (1 - t) * t * c[i] + t * t * b[i]);
 /** slow dolly toward the look point: subject grows ~rate per frame (0.0015-0.0035 holds, 0.006 for ~35 f on punch words) */
-export const push = (pos, look, frames, rate = 0.0025) => { const k = (1 - rate) ** Math.max(0, frames); return pos.map((v, i) => look[i] + (v - look[i]) * k); };
+export const push = (pos, look, frames, rate = 0.0025) => { const k = (1 - rate) ** frames; return pos.map((v, i) => look[i] + (v - look[i]) * k); }; // frames < 0: further back, still pushing in
 /** key: { f, pos, look, fov, roll, dur (glide frames, default 24), cut, via (control point for a flight), push (rate while holding) } */
 export const shotCam = (keys, f, kicks = []) => {
   let cur = null, curF = 0, push0 = keys[0].push ?? 0.0025, cutF = 0;
@@ -30,8 +30,10 @@ export const shotCam = (keys, f, kicks = []) => {
     }
     curF = k.f + (k.cut ? 0 : (k.dur ?? 24)); push0 = k.push ?? 0.0025;
   }
-  // hold: push in after the move ends
-  const held = Math.max(0, f - curF);
+  // hold: push in after the move ends. On the opening key of a shot there is no move to wait for: the camera starts a
+  // little further back and is already pushing in from frame one (no dead-still start), reaching the key at curF.
+  const onlyFirst = keys.length === 1 || f < keys[1].f;
+  const held = onlyFirst ? f - curF : Math.max(0, f - curF);
   const pos = push(cur.pos, cur.look, held, push0);
   // impact kicks: offset flips sign every frame, gone in 7 frames
   let kx = 0, kr = 0;
