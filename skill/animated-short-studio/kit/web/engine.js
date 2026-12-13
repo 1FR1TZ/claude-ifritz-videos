@@ -190,6 +190,8 @@ const compMat = new THREE.ShaderMaterial({
     if (dofFocus > 0.0 && d0 > 1.4) { float coc = clamp(dofK * abs(1.0 - dofFocus / d0), 0.0, 1.0);
       if (d0 < dofFocus) coc = card ? 0.0 : coc * smoothstep(0.75, 0.45, d0 / dofFocus); // foreground blur only on props/world well in front
       else coc *= smoothstep(1.12, 1.45, d0 / dofFocus);                                   // subject plane stays sharp
+      if (coc > 0.0) { float near = 0.0; for (int k = 0; k < 16; k++) { float a = float(k) * 0.785398; float rr = (k < 8 ? 10.0 : 22.0) * inkR / 2.6;
+        vec4 q = texture2D(tND, vUv + vec2(cos(a), sin(a)) * px * rr); if (q.a > 0.0 && q.a < d0 * 0.8) near = max(near, k < 8 ? 1.0 : 0.6); } coc *= 1.0 - 0.9 * near; } // no halo of a sharp near object bleeding into the blurred background
       c = mix(c, texture2D(tSoft, vUv).rgb, coc * dofAmt); } // thin-lens: background AND near foreground, saturating
     c += texture2D(tBloom, vUv).rgb * bloom; // glow around emissive sources only
     c = neutral(c * expo);
