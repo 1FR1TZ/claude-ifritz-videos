@@ -60,6 +60,18 @@ Este arquivo é o roteiro de execução para o Claude.
    - cenas repetidas: render rápido dos planos e `python3 tools/dup_scenes.py check`;
    - visual: `python3 tools/lookmatch.py stills/a --every 1` (brilho, saturação, detalhe dentro das metas).
    Mande as folhas ao usuário com um resumo de uma linha por plano e só então faça o render completo.
+7b. **Rodadas de melhoria (antes do render completo, 2 a 3 rodadas; método da style-short, MIT).** Em cada rodada:
+   1. renderize os quadros de conferência (folha + prévia por plano) no tamanho final (`SCALE=1.3333`): valores
+      ajustados em prévias pequenas saem errados no tamanho real;
+   2. meça com `python3 tools/lookmatch.py stills/a --every 1` e olhe o perfil por trecho (uma abertura escura
+      some na média);
+   3. escolha **a maior diferença** (número fora da meta ou defeito visto na folha) e corrija só ela;
+   4. registre em `work/RODADAS.md`: rodada, diferença, correção, números antes e depois, e o que foi tentado e
+      não funcionou (para não tentar de novo);
+   5. pare quando todas as metas estiverem dentro ou quando a maior diferença restante não puder ser resolvida em
+      código (diga qual é ao usuário).
+   Regras: meça o nosso com a mesma régua das metas; brilho se ajusta com `gam` (gamma), não com exposição; depois
+   de qualquer mudança de imagem, meça a cor de novo; nunca mude voz, música ou roteiro só porque um número pediu.
 8. **Som.** `audio.py` (trilha + efeitos com `tools/sfx_vary.py`, sons calculados pela curva da animação, depois
    da transição) → se preciso `tools/voice_ride.py` → `python3 mix.py work/voice_ride.wav work/music.wav work/sfx.wav`
    (confere −6 dB e ataques/s da trilha) → `python3 captions.py` (legenda palavra por palavra).

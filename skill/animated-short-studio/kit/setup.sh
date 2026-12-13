@@ -13,6 +13,7 @@ FONTS="${3:-$REPO/assets/fontes}"
 mkdir -p "$DST"/{work,frames,stills,out,final,fonts}
 cp -r "$KIT"/web "$DST"/
 cp "$KIT"/*.py "$KIT"/*.mjs "$KIT"/finish.sh "$DST"/
+cp "$KIT"/RODADAS_modelo.md "$DST"/work/RODADAS.md
 cp -r "$KIT"/tools "$DST"/
 cp "$FONTS"/Anton-Regular.ttf "$FONTS"/Poppins-Bold.ttf "$DST"/fonts/ 2>/dev/null || echo "fonts not found in $FONTS (captions/covers need Anton + Poppins Bold)"
 ln -sfn "$ASSETS" "$DST"/web/assets

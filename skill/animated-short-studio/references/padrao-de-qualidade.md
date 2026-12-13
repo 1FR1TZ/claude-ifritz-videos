@@ -193,7 +193,8 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 4. **Pisca-pisca:** diferença entre quadros consecutivos nas cenas paradas (pico isolado = superfícies coplanares).
 5. **Áudio:** trilha sem buracos (nunca abaixo de −35 dB antes do fade), mudanças de volume com rampa ≥ 1 s, música a −6 dB da voz, volume final em torno de −14 LUFS.
 6. **Arquivo final:** sem quadros congelados ou pretos.
-7. **Revisão independente:** antes de entregar, um agente separado (que não fez o vídeo) recebe a folha de quadros e este documento e aponta o que fere as regras; os pontos válidos são corrigidos antes da entrega.
+7. **Rodadas de melhoria (2 a 3, antes do render completo):** medir com `tools/lookmatch.py` no tamanho final, corrigir só a maior diferença, registrar em `work/RODADAS.md` (antes/depois e o que não funcionou) e repetir até as metas fecharem ou a diferença restante não ter solução em código.
+8. **Revisão independente:** antes de entregar, um agente separado (que não fez o vídeo) recebe a folha de quadros e este documento e aponta o que fere as regras; os pontos válidos são corrigidos antes da entrega.
 
 ## Legendas
 - Sempre presentes, de 1 a 2 palavras por vez, em fonte Poppins Bold branca com contorno escuro, **menores e mais discretas** que no padrão anterior (cerca de 70% do tamanho antigo), para não competir com a imagem.
