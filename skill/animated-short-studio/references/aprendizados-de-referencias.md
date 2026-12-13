@@ -17,8 +17,8 @@ Padrões medidos:
 - **Estrutura**: ação estranha → todos zombam → zombaria maior → "You see…" (mecanismo + analogia do dia a dia) →
   reviravolta em que quem zombou se dá mal; piada de retorno.
 - **Cenário de explicação**: raio-X, corte em camadas com rótulos, interior da máquina, analogia filmada em close.
-- **Ritmo**: a imagem muda a cada 0,5–1,5 s, quase sempre outro ângulo no mesmo cenário; closes de objeto; ângulos
-  baixos e inclinados na tensão.
+- **Ritmo**: o enquadramento muda a cada 0,5–1,5 s, mas por **movimento de câmera**, não por corte (correção de 13/12:
+  medições finas mostram ~65% dos quadros em movimento e poucos cortes secos); closes de objeto; ângulos baixos e inclinados na tensão.
 - **Luz por atos**: dia → pôr do sol na queda → azul-noite no clímax.
 - **Legenda**: 1–2 palavras, branca com contorno, pequena; nenhum outro texto.
 - **Final**: corta na última palavra, sem CTA (o vídeo "volta" ao começo e puxa replay).
@@ -44,3 +44,19 @@ Cópia completa com licença em `skills-gratuitas/claude-animated-shorts/` no re
 
 ## 4. Kenney (CC0)
 Kits 3D Nature, Retro Fantasy, Castle, City (commercial, suburban, roads), Furniture e Food. Ver `assets/kenney/`.
+
+## 5. davixavier-coder/Animated-23D-Xavier (MIT)
+Evolução da mesma base do nosso motor, com 7 relatórios de medição do canal de referência (movimento, profundidade,
+textura, personagens, luz, contorno, cor). Adotado no motor v2 (13/12/2026): presets de luz medidos, tone map neutro,
+pretos quentes, contorno por distância, bloom só em emissivos, desfoque de lente com primeiro plano, cartões iluminados
+pela cena (portado de `cardshade.ts`), gramática de câmera (deslizes simétricos, aproximação contínua, tremor alternado),
+piscadas de 4 quadros, metas de brilho/saturação usadas no `lookmatch.py`. Os quadros de referência do repositório são só
+para estudo e não entram no nosso repositório.
+
+## 6. kelano86/style-short (MIT)
+Câmera que voa de um lugar a outro em vez de cortar (joins), desfoque de movimento, método de rodadas (medir → comparar →
+corrigir a maior diferença → registrar), medir o nosso vídeo com a mesma régua da referência e por trechos (não só média).
+
+## 7. kelano86/reverse-video (MIT)
+Ferramenta de medição de vídeos (cortes, câmera, cor, legenda, som). Não baixa do YouTube no nosso ambiente; a ideia de
+medir com números virou o `tools/lookmatch.py`.

@@ -47,6 +47,8 @@ Este arquivo é o roteiro de execução para o Claude.
    personagens, efeito, som e título. Use as regras de ritmo (troca a cada 1–2 s, quase sempre outro ângulo no
    mesmo cenário), luz por atos (dia → pôr do sol na queda → noite azul no clímax/explicação), um cenário de
    explicação quando houver mecanismo, 2–3 títulos no meio (palavra gigante em camada), o "COMENTA AÍ" no fim.
+   As trocas de imagem são, na maioria, **movimentos contínuos de câmera** (`camera.js`: deslizes, voos, aproximação
+   constante), com no máximo ~15 cortes secos por minuto. Luzes a partir de `LOOKS` (motor v2), nunca fundo preto vazio.
 6. **Mundo, elenco e história** em `web/world.js`, `web/cast.js`, `web/story.js` (ver `references/motor.md`).
    Kits 3D da Kenney (CC0) via `kit.js`. Elementos desenhados (páginas, telas, gráficos) caprichados, nunca
    boneco de palito.
@@ -55,12 +57,13 @@ Este arquivo é o roteiro de execução para o Claude.
    - prévia por plano: `python3 tools/triptych.py frames` → render dessa lista em `stills/trip` →
      `python3 tools/triptych.py sheet`;
    - layout: `node tools/qa_layout.mjs 6` (texto cortado, sobreposto, sobre rosto, borda, flutuando);
-   - cenas repetidas: render rápido dos planos e `python3 tools/dup_scenes.py check`.
+   - cenas repetidas: render rápido dos planos e `python3 tools/dup_scenes.py check`;
+   - visual: `python3 tools/lookmatch.py stills/a --every 1` (brilho, saturação, detalhe dentro das metas).
    Mande as folhas ao usuário com um resumo de uma linha por plano e só então faça o render completo.
 8. **Som.** `audio.py` (trilha + efeitos com `tools/sfx_vary.py`, sons calculados pela curva da animação, depois
    da transição) → se preciso `tools/voice_ride.py` → `python3 mix.py work/voice_ride.wav work/music.wav work/sfx.wav`
    (confere −6 dB e ataques/s da trilha) → `python3 captions.py` (legenda palavra por palavra).
-9. **Render e acabamento.** `node render.mjs frames "0-<N-1>"` em segundo plano (com `RESUME=1` se cair);
+9. **Render e acabamento.** `SCALE=1.3333 node render.mjs frames "0-<N-1>"` (2K) em segundo plano (com `RESUME=1` se cair);
    **depois que terminar**: `python3 tools/dissolve.py` → `bash finish.sh "<Título>" "<Título>"` →
    olhar `out/qa_sheet.jpg` (sem quadro congelado ou preto, ~−14 LUFS). Entregue o MP4 com SendUserFile.
    Depois de aprovado: `python3 tools/dup_scenes.py add <slug>` (biblioteca de cenas para os próximos vídeos).

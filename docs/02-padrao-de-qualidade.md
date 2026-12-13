@@ -1,6 +1,6 @@
 # Padrão de qualidade dos vídeos animados (Animezorde)
 
-Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/12/2026: problemas recorrentes generalizados, com causa e solução. Atualizado em 12/12/2026: ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio do vídeo (aprovados a partir da análise dos Shorts mais vistos do canal Ricks Clips).
+Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/12/2026: problemas recorrentes generalizados, com causa e solução. Atualizado em 13/12/2026: visual calibrado pelo canal de referência (seção "Visual v2"). Atualizado em 12/12/2026: ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio do vídeo (aprovados a partir da análise dos Shorts mais vistos do canal Ricks Clips).
 
 ## Formato
 - Vertical 1080x1920, 30 fps, duração igual à da narração (alvo de 70 a 80 s).
@@ -21,7 +21,7 @@ Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/1
 - Ver "Problemas recorrentes" e "Mapa de zonas".
 
 ## Ritmo e narrativa visual (aprovado em 12/12/2026)
-- **Mais trocas de imagem:** de 35 a 50 mudanças por vídeo (uma a cada 1–2 s). A maioria é barata: outro ângulo ou outra distância de câmera dentro do mesmo cenário, close de rosto na reação, close bem de perto no objeto-chave (o detalhe de que a fala trata), ângulo baixo ou inclinado nos momentos de tensão. Cenários novos só quando a história muda de lugar ou de tempo. O número de quadros não muda, então o render não fica mais demorado. Os cortes continuam com a transição suave de ~0,25 s (12b).
+- **Mais trocas de imagem:** de 35 a 50 mudanças de enquadramento por vídeo (uma a cada 1–2 s), **quase todas como movimento contínuo de câmera** (deslizar, aproximar, voar para o outro lado), com no máximo ~15 cortes secos por minuto. A maioria é barata: outro ângulo ou outra distância de câmera dentro do mesmo cenário, close de rosto na reação, close bem de perto no objeto-chave (o detalhe de que a fala trata), ângulo baixo ou inclinado nos momentos de tensão. Cenários novos só quando a história muda de lugar ou de tempo. O número de quadros não muda, então o render não fica mais demorado. Os cortes continuam com a transição suave de ~0,25 s (12b).
 - **Abertura:** continua com o título. Quando o tema permitir, o primeiro quadro já mostra o personagem fazendo a ação estranha da frase de gancho, junto com a frase forte.
 - **Cenário de explicação:** quando a narração explica um mecanismo, número ou bastidor, o vídeo vai para uma cena de "explicação": corte em raio-X, corte em camadas com rótulos, interior de máquina, gráfico em 3D ou a analogia mostrada literalmente em close. Depois volta para a cena principal no clímax.
 - **Luz marcando os atos:** dia claro na apresentação; pôr do sol quente quando o personagem ou a situação entra em queda; noite azul no clímax e na explicação; volta à luz quente na recompensa final, se couber. A troca de luz acompanha a virada do roteiro, não acontece no meio de uma frase.
@@ -31,6 +31,37 @@ Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/1
 - **Prévia por plano:** antes do render completo, uma prancha com início, meio e fim de cada plano (além da folha de quadros), para ver se a entrada, a permanência e a saída contam a ideia.
 - **Cenas repetidas:** antes do render, comparar os quadros do vídeo novo com os vídeos já entregues; cenário + ângulo muito parecidos com outro vídeo são trocados (originalidade na produção em massa).
 - **Mantidos como antes (decisão do usuário):** estrutura do roteiro do prompt mestre, final com "COMENTA AÍ" e narração no ritmo atual do Puck.
+
+## Visual v2 (aprovado em 13/12/2026)
+Metas medidas no canal de referência (estudo do repositório Animated-23D-Xavier, MIT) e implementadas no motor v2
+(`engine.js`, `camera.js`, `main.js` do kit). Conferir sempre com `python3 tools/lookmatch.py frames` antes de entregar.
+
+**Cor e luz**
+- Brilho médio (fora da faixa da legenda) entre 0,36 e 0,54; saturação mediana 0,38–0,65; pretos levemente quentes, nunca azul-preto; branco até ~0,9.
+- Presets de luz medidos em `LOOKS` (engine.js): `day` (céu #5e93d9 → horizonte #b8d0ec), `golden` (sol baixo de contraluz, horizonte pêssego, sombras violeta, nunca marrom), `night` (azul vivo, não quase preto), `interiorWarm`, `interiorNight`. Use `{ ...LOOKS.day, shadowSize: 12 }` nos LIGHTS da história.
+- Nada de fundo preto vazio ("palco" escuro): todo plano tem cenário de verdade, com céu ou parede pintada.
+- Cenários com cores saturadas e variadas (tijolo, creme, ocre, rosa, menta); prédios do kit tingidos com paleta (`color.lerp(cor, 0.55)`), nunca cinza puro.
+
+**Personagens**
+- Os cartões de personagem recebem a luz da cena: tom da luz, sombra suave do lado oposto ao sol e borda dourada no pôr do sol (automático para cartões de pessoa; `lit: false` desliga; `glow: true` faz o cartão brilhar e gerar bloom).
+- Proporção já no padrão medido: cabeça levemente mais larga que alta (0,94), 3,5 cabeças de altura, corpo de feijão, pernas e braços finos de traço.
+- Piscadas a cada 0,5–2,3 s com formato de 4 quadros (meio, fechado, fechado, meio): `blinkAt(f, seed)` de camera.js.
+- Caminhada: passo de 9–12 quadros, balanço de 3–7% da altura, pé de apoio parado no chão (`walkCycle`). Gestos com preparo e exagero (`gest`), caindo 0–3 quadros antes da palavra.
+
+**Contorno e profundidade**
+- Contorno do cenário quase preto, ~5 px perto e ~3 px longe (em 1080), também nas dobras a partir de ~35°. Personagens nunca recebem o contorno do mundo.
+- Desfoque de fundo em ~1/3 do vídeo (planos médios e fechados), no formato de lente real: cresce atrás do assunto e satura; objetos bem à frente do assunto também desfocam (primeiro plano em ~20% das cenas). Títulos e o plano do personagem ficam sempre nítidos.
+- Névoa = cor do horizonte; brilho (bloom) só em lâmpada, lua, sol, fogo e telas (`glow()` no mundo, `glow: true` em cartões).
+
+**Câmera**
+- Quase sempre em movimento (~65% dos quadros): nas pausas, aproximação lenta e contínua (0,15–0,35% por quadro); nas palavras de impacto, ~0,6%/quadro por ~35 quadros.
+- Movimentos simétricos e suaves de 18–40 quadros (`glide`), nunca solavancos de 3 quadros; inclinação de 4–8° nos momentos fortes.
+- Troca de lugar de preferência como um voo contínuo (`via` em `shotCam`); corte seco só em salto grande de lugar ou tempo.
+- Impacto: tremor de 7 quadros que troca de lado a cada quadro (`KICKS`). Nada de câmera na mão.
+- Desfoque de movimento automático nos movimentos rápidos (obturador 0,35, máximo ~22 px); títulos presos à câmera nunca borram; nada de borrão através de um corte.
+
+**Formato final**
+- Render em 2K (1440×2560): `SCALE=1.3333 node render.mjs frames "0-N"`. Todo valor em pixel do motor acompanha a escala.
 
 ## Títulos na tela (padrão obrigatório)
 - **Quantidade:** além do título de abertura e do "COMENTA AÍ", só 2 ou 3 títulos no meio do vídeo, nos números ou palavras mais fortes. O resto fica por conta da legenda.

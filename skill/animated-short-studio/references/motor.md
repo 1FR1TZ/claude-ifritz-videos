@@ -7,14 +7,16 @@ Tudo é função pura do número do quadro, então qualquer quadro pode ser rend
 ## Arquivos
 | Arquivo | O que faz | Muda por vídeo? |
 |---|---|---|
-| `web/engine.js` | renderizador, materiais toon, contorno (ink), sombras, luzes, cartões, pós (cor, vinheta, flash, bloom, DOF) | não |
+| `web/engine.js` | motor v2: renderizador (escala 2K com `SCALE`), materiais toon, contorno por distância, sombras, `LOOKS` (luzes medidas), céu em degradê, cartões iluminados pela cena, pós (tone map neutro, gamma, pretos quentes, vinheta, flash, bloom só em emissivos, desfoque de lente, desfoque de movimento) | não |
+| `web/camera.js` | gramática de câmera medida: `shotCam` (deslizes `glide`, voo com `via`, aproximação contínua `push`, cortes `cut`, tremor `KICKS`), `blinkAt`, `walkCycle`, `gest` | não |
 | `web/toonbase.js` | API de desenho `Pen` e corpo base dos personagens (derivado do `toon.ts` do mromidev, MIT) | não |
 | `web/kit.js` | carrega modelos GLB (Kenney) com o material do canal: `loadKit`, `place` | não |
 | `web/main.js` | liga estado → câmera, luz, mundo, atores, grade | raramente |
 | `web/world.js` | os cenários 3D (`updateWorld(set, w, f)`), um por `set` | **sim** |
 | `web/cast.js` | roupas (`O`), `person()`, objetos desenhados (cartões), efeitos | **sim** (acrescentar) |
 | `web/story.js` | `N`, `LIGHTS`, `SHOTS`, `state(f)`: o que aparece em cada quadro | **sim** |
-| `render.mjs` | Playwright → `frames/fNNNN.jpg` (`RESUME`, `NOHUD`, `TESTSET`, `CAMOVR`, `CHROME`) | não |
+| `render.mjs` | Playwright → `frames/fNNNN.jpg` (`RESUME`, `NOHUD`, `TESTSET`, `CAMOVR`, `CHROME`, `SCALE`, `LIGHTOVR`, `NOMB`) | não |
+| `tools/lookmatch.py` | mede brilho, contraste, saturação, detalhe, movimento e cortes contra as metas do canal de referência | não |
 
 ## story.js
 - `export const N` = total de quadros = round(duração da voz × 30) + ~60 de cauda.
@@ -62,3 +64,16 @@ Tudo é função pura do número do quadro, então qualquer quadro pode ser rend
   `NOHUD=1` tira títulos (fundo de capa); `CAMOVR='{"pos":[...],"look":[...],"fov":40}'` força a câmera.
 - Velocidade típica em CPU (SwiftShader): 3–10 s por quadro. Um vídeo de 75 s ≈ 2–4 h de render:
   rode em segundo plano e acompanhe o log.
+
+## Motor v2 (13/12/2026) — o que usar em todo vídeo novo
+- **Luz:** `export const LIGHTS = { dia: { ...LOOKS.day, shadowSize: 12 }, por: { ...LOOKS.golden }, noite: { ...LOOKS.night } }`
+  (importe `LOOKS` de `engine.js`). `skyTop` + `horizon` desenham o céu em degradê; a névoa usa a cor do horizonte.
+- **Câmera:** `import { shotCam, isCut, blinkAt, walkCycle, gest } from './camera.js'` e, no `state(f)`:
+  `st.cam = shotCam(CAM, f, KICKS); st.cut = isCut(CAM, f);` com `CAM = [{ f, pos, look, fov, roll, dur, via, cut, push }]`.
+  O formato antigo de `camKeys` continua funcionando, mas sem aproximação contínua.
+- **Personagens:** cartões de pessoa recebem a luz da cena sozinhos; `lit: false` desliga, `glow: true` faz brilhar.
+  Piscada com `blink: blinkAt(f, seed)`; caminhada com `mode: 'stroll', phase: walkCycle(f, f0).phase`.
+- **Brilho:** `glow(cor, intensidade)` no mundo (lâmpada, lua, tela) e `glow: true` em cartões de efeito.
+- **Grade por plano:** `st.grade = { sat, vig, gam, expo, bloom, tint, tintAmt, flash, fade }` (padrões: sat 1,12 × 1,12, vig 0,22, gam 1,12, expo 1,15, bloom 0,5).
+- **Conferência:** `python3 tools/lookmatch.py frames` (ou um MP4) e corrija a maior diferença antes de entregar.
+- **2K:** `SCALE=1.3333 node render.mjs frames "0-N"` (≈ 1,4 s por quadro no ambiente atual).

@@ -15,7 +15,7 @@ em qualquer canal de vídeos curtos narrados.
 | [`referencias/`](referencias/) | análises dos canais e repositórios estudados (só texto e links) |
 | [`assets/`](assets/) | kits 3D Kenney (CC0) e fontes Anton e Poppins (OFL) |
 | [`skills-gratuitas/`](skills-gratuitas/) | skills de terceiros com licença livre que usamos |
-| [`videos-finais/`](videos-finais/) | os 11 MP4 finais dos vídeos |
+| **Releases** | os MP4 finais dos vídeos |
 
 ## Usar a skill
 - **No Claude (claude.ai):** compacte a pasta `skill/animated-short-studio` em zip e adicione como skill.

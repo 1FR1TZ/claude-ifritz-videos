@@ -7,4 +7,4 @@
 | `vazio-roxo-short.zip` | pacote do primeiro vídeo ("Como funciona o Vazio Roxo"): roteiro, código e prévias |
 
 Os roteiros de cada vídeo ficam junto do projeto em `../exemplos/<nn>-<slug>/script.txt` (ou dentro de `web/story.js`
-nos primeiros vídeos). Os MP4 finais estão em `../videos-finais/`.
+nos primeiros vídeos). Os MP4 finais estão na página de Releases do repositório.

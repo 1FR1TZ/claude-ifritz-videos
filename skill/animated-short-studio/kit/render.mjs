@@ -17,6 +17,9 @@ const b = await chromium.launch({ ...(process.env.CHROME ? { executablePath: pro
 const pg = await b.newPage({ viewport: { width: 540, height: 960 } });
 pg.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 pg.on('pageerror', e => { console.log('[pageerror]', e.message); process.exit(1); });
+if (process.env.SCALE) await pg.addInitScript((s) => { window.SCALE = Number(s); }, process.env.SCALE);
+if (process.env.NOMB) await pg.addInitScript(() => { window.NOMB = true; });
+if (process.env.LIGHTOVR) await pg.addInitScript((s) => { window.LIGHTOVR = s; }, process.env.LIGHTOVR);
 if (process.env.NOHUD) await pg.addInitScript(() => { window.NOHUD = true; });
 if (process.env.TESTSET) await pg.addInitScript((s) => { window.TESTSET = s; }, process.env.TESTSET);
 if (process.env.CAMOVR) await pg.addInitScript((c) => { window.CAMOVR = JSON.parse(c); }, process.env.CAMOVR);
