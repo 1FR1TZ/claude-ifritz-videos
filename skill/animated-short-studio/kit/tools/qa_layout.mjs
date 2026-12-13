@@ -3,6 +3,7 @@
 //   TEXTO   two text cards overlapping each other
 //   TEXTxPERS text covering a character card
 //   BORDA   character/prop card partly outside the frame (warning)
+//   LADO    a character's body (not just its card) cut by the left/right edge of the frame (error: reframe)
 //   FLUTUA  character card above the floor (y > 0.05) without being seated / marked supported
 // usage (inside a project dir): node ../qa_layout.mjs [step=3]
 import { chromium } from 'playwright';
@@ -21,7 +22,7 @@ const res = await pg.evaluate(async (step) => {
   const N = S.N, cam = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.05, 900);
   const isText = (a) => String(a.id).startsWith('hud') || /^(tx|st|np|bb)\|/.test(a.key || '');
   const box = (a, c) => {
-    const s = a.scale ?? 1; if (!(s > 0.01) || !a.dw) return null;
+    const s = a.scale ?? 1; if (!(s > 0.01)) return null; a = { dw: 600, dh: 1000, ...a };
     let dw = a.dw;
     if (/^tx\|/.test(a.key || '')) { const m = a.key.match(/^tx\|(.*?)(\{.*\})$/); if (m) { const o = JSON.parse(m[2]), sz = o.size ?? 200; dw = Math.min(a.dw, m[1].length * sz * 0.5 + (o.stroke ?? 26) * 2); } }
     const w = dw * 0.00225 * s, h = a.dh * 0.00225 * s, yaw = Math.atan2(c.pos[0] - a.x, c.pos[2] - a.z), r = a.roll ?? 0;
@@ -48,6 +49,7 @@ const res = await pg.evaluate(async (step) => {
       const out = o.b.x0 < 0.01 || o.b.x1 > 0.99 || o.b.y0 < 0.01 || o.b.y1 > 0.99;
       if (o.t && out) add(`CORTE|${o.a.id}`, f);
       if (!o.t && out && area(o.b) < 0.5) add(`BORDA|${o.a.id}`, f);
+      if (o.p) { const cx = (o.b.x0 + o.b.x1) / 2, hw = (o.b.x1 - o.b.x0) * ((o.a.dw ?? 600) === 900 ? 0.15 : 0.22); if (cx + hw > 0 && cx - hw < 1 && (cx - hw < 0.015 || cx + hw > 0.985)) add(`LADO|${o.a.id}`, f); }
       if (o.p && o.a.y > 0.05 && o.a.o?.mode !== 'sit' && !o.a.supported) add(`FLUTUA|${o.a.id}`, f);
     }
     const T = items.filter((o) => o.t && vis(o)), P = items.filter((o) => o.p && vis(o));
