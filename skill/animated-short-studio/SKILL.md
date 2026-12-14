@@ -39,6 +39,9 @@ Este arquivo é o roteiro de execução para o Claude.
 3. **Roteiro.** ~150–165 palavras/min de narração. Entregue o texto **no formato do TTS**: parágrafos curtos, um
    por batida da história, terminando em "Comenta aí" (ou o CTA do canal). Nunca um bloco único.
    Junto: instrução de estilo da voz e plano visual em um parágrafo.
+   Em seguida, a **versão expressiva** para o gerador de voz: linhas `Cena:` e `Contexto da amostra:` no topo e
+   indicações curtas entre colchetes ([pausa curta], [animado], [respira fundo]...) sem mudar nenhuma palavra
+   (ver `references/roteiro.md`). O `script.txt` usado na sincronização é sempre o texto limpo, sem colchetes.
 4. **Áudio recebido → tempo.** Copie o kit (`bash kit/setup.sh ~/shorts/<slug>`), coloque a narração como
    `voice.wav` e o texto final em `script.txt`, e rode:
    `python3 timing.py voice.wav script.txt --out work` → `python3 tools/beats.py` (batidas, rascunho do plano,
