@@ -1,7 +1,7 @@
 # Exemplos: os projetos completos de cada vídeo
 
 Cada pasta é um vídeo pronto, na ordem em que foram feitos. Do primeiro ao último dá para ver o padrão evoluir
-(legendas, títulos, ritmo, kits 3D, áudio). O mais recente (`11-animador`) é o mais completo e serve de base para
+(legendas, títulos, ritmo, kits 3D, áudio). O mais recente (`14-treino-em-casa`) é o mais completo e serve de base para
 os próximos.
 
 | Pasta | Vídeo |
@@ -17,6 +17,9 @@ os próximos.
 | `09-selos` | Como funcionam os selos de mão de Naruto |
 | `10-titan` | A Jump recusou Attack on Titan |
 | `11-animador` | Quem desenha seu anime ganha quase nada |
+| `12-demo-motor-v2` | Demonstração do motor v2 |
+| `13-sasuke` | O Sasuke nunca deveria ter existido |
+| `14-treino-em-casa` | Ele ficou super forte com um treino em casa (refeito no motor v2: móveis por caixa medida, bonecos de perfil com checagem de anatomia `tools/pose_check.mjs`) |
 
 Em cada pasta:
 - `web/` — `story.js` (planos, câmera, atores), `world.js` (cenários), `cast.js` (roupas e objetos desenhados) + motor;

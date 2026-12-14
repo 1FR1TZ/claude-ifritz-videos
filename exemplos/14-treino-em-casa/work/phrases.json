@@ -1,0 +1,406 @@
+{
+ "duration": 74.87,
+ "frames": 2246,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "Ele ficou super forte com um treino que você pode fazer em casa.",
+   "start": 0.0,
+   "end": 3.382,
+   "f0": 0,
+   "f1": 101
+  },
+  {
+   "i": 1,
+   "text": "E aposto que você conhece esse personagem.",
+   "start": 3.781,
+   "end": 5.654,
+   "f0": 113,
+   "f1": 170
+  },
+  {
+   "i": 2,
+   "text": "Duvida?",
+   "start": 6.156,
+   "end": 6.605,
+   "f0": 185,
+   "f1": 198
+  },
+  {
+   "i": 3,
+   "text": "Então vamos lá.",
+   "start": 6.963,
+   "end": 7.542,
+   "f0": 209,
+   "f1": 226
+  },
+  {
+   "i": 4,
+   "text": "Nada de academia.",
+   "start": 8.223,
+   "end": 9.1,
+   "f0": 247,
+   "f1": 273
+  },
+  {
+   "i": 5,
+   "text": "Nada de whey.",
+   "start": 9.509,
+   "end": 10.263,
+   "f0": 285,
+   "f1": 308
+  },
+  {
+   "i": 6,
+   "text": "Nada de aparelho caro.",
+   "start": 10.577,
+   "end": 11.787,
+   "f0": 317,
+   "f1": 354
+  },
+  {
+   "i": 7,
+   "text": "Só ele e o chão da sala.",
+   "start": 12.05,
+   "end": 13.469,
+   "f0": 362,
+   "f1": 404
+  },
+  {
+   "i": 8,
+   "text": "Cem flexões.",
+   "start": 13.937,
+   "end": 15.018,
+   "f0": 418,
+   "f1": 451
+  },
+  {
+   "i": 9,
+   "text": "Até o braço tremer igual gelatina.",
+   "start": 15.286,
+   "end": 16.858,
+   "f0": 459,
+   "f1": 506
+  },
+  {
+   "i": 10,
+   "text": "Cem abdominais.",
+   "start": 17.098,
+   "end": 18.198,
+   "f0": 513,
+   "f1": 546
+  },
+  {
+   "i": 11,
+   "text": "Daqueles que fazem você rever suas escolhas.",
+   "start": 18.336,
+   "end": 20.322,
+   "f0": 550,
+   "f1": 610
+  },
+  {
+   "i": 12,
+   "text": "Cem agachamentos.",
+   "start": 20.819,
+   "end": 21.836,
+   "f0": 625,
+   "f1": 655
+  },
+  {
+   "i": 13,
+   "text": "Perna pegando fogo.",
+   "start": 22.024,
+   "end": 22.951,
+   "f0": 661,
+   "f1": 689
+  },
+  {
+   "i": 14,
+   "text": "E de sobremesa?",
+   "start": 23.504,
+   "end": 24.246,
+   "f0": 705,
+   "f1": 727
+  },
+  {
+   "i": 15,
+   "text": "Dez quilômetros de corrida.",
+   "start": 24.643,
+   "end": 25.975,
+   "f0": 739,
+   "f1": 779
+  },
+  {
+   "i": 16,
+   "text": "Todo santo dia.",
+   "start": 26.454,
+   "end": 27.597,
+   "f0": 794,
+   "f1": 828
+  },
+  {
+   "i": 17,
+   "text": "Sem desculpa nenhuma.",
+   "start": 27.702,
+   "end": 28.518,
+   "f0": 831,
+   "f1": 856
+  },
+  {
+   "i": 18,
+   "text": "Fácil,",
+   "start": 29.068,
+   "end": 29.398,
+   "f0": 872,
+   "f1": 882
+  },
+  {
+   "i": 19,
+   "text": "né?",
+   "start": 29.398,
+   "end": 29.562,
+   "f0": 882,
+   "f1": 887
+  },
+  {
+   "i": 20,
+   "text": "Calma,",
+   "start": 30.023,
+   "end": 30.303,
+   "f0": 901,
+   "f1": 909
+  },
+  {
+   "i": 21,
+   "text": "que piora.",
+   "start": 30.303,
+   "end": 30.724,
+   "f0": 909,
+   "f1": 922
+  },
+  {
+   "i": 22,
+   "text": "Ele cortou o ar-condicionado no verão e o aquecedor no inverno.",
+   "start": 31.262,
+   "end": 34.14,
+   "f0": 938,
+   "f1": 1024
+  },
+  {
+   "i": 23,
+   "text": "Tudo pra deixar a cabeça tão dura quanto o soco.",
+   "start": 34.504,
+   "end": 36.834,
+   "f0": 1035,
+   "f1": 1105
+  },
+  {
+   "i": 24,
+   "text": "Machucou?",
+   "start": 37.282,
+   "end": 37.672,
+   "f0": 1118,
+   "f1": 1130
+  },
+  {
+   "i": 25,
+   "text": "Treinou.",
+   "start": 38.168,
+   "end": 38.473,
+   "f0": 1145,
+   "f1": 1154
+  },
+  {
+   "i": 26,
+   "text": "O corpo fazendo barulho estranho?",
+   "start": 38.85,
+   "end": 41.444,
+   "f0": 1165,
+   "f1": 1243
+  },
+  {
+   "i": 27,
+   "text": "Treinou do mesmo jeito.",
+   "start": 41.939,
+   "end": 43.148,
+   "f0": 1258,
+   "f1": 1294
+  },
+  {
+   "i": 28,
+   "text": "Foram três anos assim.",
+   "start": 43.6,
+   "end": 44.316,
+   "f0": 1308,
+   "f1": 1329
+  },
+  {
+   "i": 29,
+   "text": "Faz a conta comigo:",
+   "start": 44.567,
+   "end": 45.72,
+   "f0": 1337,
+   "f1": 1372
+  },
+  {
+   "i": 30,
+   "text": "mais de cem mil flexões.",
+   "start": 45.72,
+   "end": 46.709,
+   "f0": 1372,
+   "f1": 1401
+  },
+  {
+   "i": 31,
+   "text": "Cem mil!",
+   "start": 46.709,
+   "end": 47.038,
+   "f0": 1401,
+   "f1": 1411
+  },
+  {
+   "i": 32,
+   "text": "Quando ele contava o segredo,",
+   "start": 47.626,
+   "end": 48.966,
+   "f0": 1429,
+   "f1": 1469
+  },
+  {
+   "i": 33,
+   "text": "ninguém acreditava.",
+   "start": 48.966,
+   "end": 49.819,
+   "f0": 1469,
+   "f1": 1495
+  },
+  {
+   "i": 34,
+   "text": "Todo mundo achava que era zoeira.",
+   "start": 50.173,
+   "end": 51.394,
+   "f0": 1505,
+   "f1": 1542
+  },
+  {
+   "i": 35,
+   "text": "Mas tudo tem um preço.",
+   "start": 52.094,
+   "end": 53.298,
+   "f0": 1563,
+   "f1": 1599
+  },
+  {
+   "i": 36,
+   "text": "E o dele foi.",
+   "start": 53.881,
+   "end": 54.583,
+   "f0": 1616,
+   "f1": 1637
+  },
+  {
+   "i": 37,
+   "text": "o cabelo.",
+   "start": 55.252,
+   "end": 56.037,
+   "f0": 1658,
+   "f1": 1681
+  },
+  {
+   "i": 38,
+   "text": "Caiu tudo.",
+   "start": 56.658,
+   "end": 57.099,
+   "f0": 1700,
+   "f1": 1713
+  },
+  {
+   "i": 39,
+   "text": "Nem um fiozinho sobrou.",
+   "start": 57.503,
+   "end": 58.481,
+   "f0": 1725,
+   "f1": 1754
+  },
+  {
+   "i": 40,
+   "text": "Em troca,",
+   "start": 59.153,
+   "end": 59.6,
+   "f0": 1775,
+   "f1": 1788
+  },
+  {
+   "i": 41,
+   "text": "ele ficou tão forte que derruba qualquer inimigo com um soco só.",
+   "start": 59.717,
+   "end": 63.36,
+   "f0": 1791,
+   "f1": 1901
+  },
+  {
+   "i": 42,
+   "text": "Um!",
+   "start": 63.745,
+   "end": 63.898,
+   "f0": 1912,
+   "f1": 1917
+  },
+  {
+   "i": 43,
+   "text": "E sabe qual o problema?",
+   "start": 64.745,
+   "end": 65.573,
+   "f0": 1942,
+   "f1": 1967
+  },
+  {
+   "i": 44,
+   "text": "Agora toda luta é um tédio.",
+   "start": 66.026,
+   "end": 67.29,
+   "f0": 1981,
+   "f1": 2019
+  },
+  {
+   "i": 45,
+   "text": "E o mais engraçado:",
+   "start": 67.966,
+   "end": 68.968,
+   "f0": 2039,
+   "f1": 2069
+  },
+  {
+   "i": 46,
+   "text": "ele é herói só por hobby.",
+   "start": 68.968,
+   "end": 70.258,
+   "f0": 2069,
+   "f1": 2108
+  },
+  {
+   "i": 47,
+   "text": "E aí,",
+   "start": 70.902,
+   "end": 71.132,
+   "f0": 2127,
+   "f1": 2134
+  },
+  {
+   "i": 48,
+   "text": "já descobriu de quem a gente tá falando?",
+   "start": 71.527,
+   "end": 73.216,
+   "f0": 2146,
+   "f1": 2196
+  },
+  {
+   "i": 49,
+   "text": "Manda o nome nos comentários.",
+   "start": 73.618,
+   "end": 74.755,
+   "f0": 2209,
+   "f1": 2243
+  }
+ ]
+}

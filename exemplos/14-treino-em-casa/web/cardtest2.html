@@ -1,0 +1,9 @@
+<html><body style="margin:0;background:#cfe0c8"><canvas id="c" width="2000" height="1100"></canvas>
+<script type="module">
+import { person } from './cast.js';
+import { Pen } from './toonbase.js';
+const c = document.getElementById('c'), g = c.getContext('2d');
+const items = [['heroHair',{}],['heroHair',{armsUp:1, expr:'grin'}],['heroSuit',{}],['heroSuit',{wave:1, expr:'grin'}],['heroBald',{expr:'shock'}],['heroHair',{hug:true, expr:'nervous'}],['heroSuit',{mode:'sit', expr:'smile'}]];
+items.forEach(([k,o],i)=>{ const card = person(k,o); g.save(); g.translate(i*285,0); g.scale(0.5,0.5); card.draw(new Pen(g), g); g.restore(); });
+window.done = true;
+</script></body></html>

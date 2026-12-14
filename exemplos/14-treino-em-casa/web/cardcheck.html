@@ -1,0 +1,11 @@
+<html><body><script type="module">
+import { exFig, EXJ } from './cast.js';
+import { Pen } from './toonbase.js';
+const c = document.createElement('canvas'); c.width = 1000; c.height = 1000; const g = c.getContext('2d');
+const out = [];
+for (const kind of ['push', 'sit', 'squat', 'run', 'punch', 'lie']) for (let i = 0; i <= 20; i++) {
+  const t = i / 20; g.clearRect(0, 0, 1000, 1000); exFig(kind, t, { outfit: 'heroHair', expr: 'stern', fire: 1 }).draw(new Pen(g), g);
+  out.push({ kind, t, segs: JSON.parse(JSON.stringify(EXJ.segs)) });
+}
+window.result = out; window.done = true;
+</script></body></html>

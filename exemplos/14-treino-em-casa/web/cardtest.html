@@ -1,0 +1,11 @@
+<html><body style="margin:0;background:#cfe0c8"><canvas id="c" width="2000" height="1500"></canvas>
+<script type="module">
+import { exFig, person } from './cast.js';
+import { Pen } from './toonbase.js';
+await document.fonts.load('100px Anton').catch(()=>{});
+const c = document.getElementById('c'), g = c.getContext('2d');
+const items = [['push',0],['push',0.5],['sit',0],['sit',0.5],['squat',0.5],['run',0],['run',0.25],['run',0.5],['run',0.75],['punch',1],['lie',0],['squat',0]];
+items.forEach(([k,t],i)=>{ const card = exFig(k,t,{outfit: i==9?'heroSuit':'heroHair', expr:'stern', fire: k==='squat'&&t>0.4?1:0}); g.save(); g.translate((i%4)*500,Math.floor(i/4)*500); g.scale(0.5,0.5); g.strokeRect(0,0,1000,1000); card.draw(new Pen(g), g); g.restore(); });
+for (const [i,k] of [['heroHair',0],['heroSuit',1],['heroBald',2]].entries()) {}
+window.done = true;
+</script></body></html>

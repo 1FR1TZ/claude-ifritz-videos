@@ -466,7 +466,7 @@ export const bodyFront = (p     , o        , opts           ) => {
   const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
-  const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+  const legCol = o.legCol ?? mix(o.pants, INK, 0.55), armCol = o.armCol ?? mix(o.jacket, INK, 0.5), footCol = o.boots;
   const legW = 5.8 * u, footW = 7.5 * u;
   if (o.tail) { // monkey tail: grows out of the lower back and curls up beside the body
     const tw = Math.sin((opts.tailT ?? 0) * Math.PI * 2) * 18 * u, sx = 300 + 40 * u, sy = hipY - 0.02 * HH;
@@ -528,6 +528,14 @@ export const bodyFront = (p     , o        , opts           ) => {
   const arms        = [];
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
+  else if (opts.armsUp !== undefined) { // both arms raised (stretch, cheer, lifting overhead): 0 hanging .. 1 straight up
+    const k = clamp(opts.armsUp, 0, 1);
+    for (const side of [-1, 1]) { const S = sh(side), Hg = hang(side, 0), Up = [S, [tcx + side * (1.15 * T.a + 10 * u), S[1] - 0.55 * HH], [tcx + side * (1.0 * T.a + 8 * u), S[1] - 1.22 * HH]];
+      arms.push({ pts: [S, lerp2(Hg[1], Up[1], k), lerp2(Hg[2], Up[2], k)], front: k > 0.3 }); }
+  }
+  else if (opts.hug) { // arms wrapped around the chest (cold, shivering)
+    for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.12 * T.a + 6 * u), chin + 0.52 * HH], [tcx - side * 0.42 * T.a, chin + 0.34 * HH]], front: true });
+  }
   else if (opts.type) { // typing at a desk: hands low in front of the belly (type 1 = one finger pecking, 2 = both hands flying)
     const hy = chin + 0.98 * HH, tap = opts.tap ?? 0;
     if (opts.type === 1) { arms.push({ pts: hang(-1, 0), front: false }); arms.push({ pts: [sh(1), [tcx + 1.15 * T.a + 6 * u, chin + 0.6 * HH], [tcx + 0.45 * T.a, hy - 10 * u * tap]], front: true }); }
@@ -597,7 +605,11 @@ export const bodyFront = (p     , o        , opts           ) => {
         for (const s of [-1, 1]) p.poly([[tcx + s * 0.5 * T.a, top], [tcx + s * 0.72 * T.a, chin + 0.2 * HH], [tcx + s * 0.42 * T.a, chin + 0.3 * HH], [tcx + s * 0.02 * T.a, vb]], shade(o.jacket, 0.85), 1.6 * u);
         for (let i = 0; i < 2; i++) { const y = vb + 0.12 * HH + i * 0.2 * HH; p.dot(tcx, y, 3 * u, INK); p.dot(tcx, y, 2.2 * u, shade(o.jacket, 0.6)); }
       }
-      if (!o.suit) for (let i = 0; i < 4; i++) {
+      if (o.tee) { // t-shirt: lighter raglan shoulders + a small logo tick
+        for (const s of [-1, 1]) p.poly([[tcx + s * 0.3 * T.a, chin - 0.06 * HH], [tcx + s * 1.1 * T.a, chin - 0.02 * HH], [tcx + s * 1.1 * T.a, chin + 0.34 * HH], [tcx + s * 0.62 * T.a, chin + 0.04 * HH]], o.tee, 0);
+        p.stroke([[tcx + 0.3 * T.a, chin + 0.3 * HH], [tcx + 0.36 * T.a, chin + 0.34 * HH], [tcx + 0.5 * T.a, chin + 0.24 * HH]], 1.6 * u, '#e8e8e4');
+      }
+      if (!o.suit && !o.noButtons) for (let i = 0; i < 4; i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
@@ -605,6 +617,12 @@ export const bodyFront = (p     , o        , opts           ) => {
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
+    if (o.scarf) { // short scarf: a wrap at the neck and one tail falling over the chest
+      const sw = 0.85 * T.a, sy = chin + 0.04 * HH, tl = 0.62 * HH * (mode === 'sit' ? 0.7 : 1);
+      p.poly([[tcx + 0.18 * T.a, sy], [tcx + 0.42 * T.a, sy + 0.02 * HH], [tcx + 0.55 * T.a, sy + tl], [tcx + 0.43 * T.a, sy + tl - 0.03 * HH], [tcx + 0.3 * T.a, sy + tl + 0.02 * HH]], shade(o.scarf, 0.85), 1.6 * u);
+      const wr = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * i / 24; wr.push([tcx + sw * Math.cos(a), sy + 0.05 * HH * Math.sin(a)]); } for (let i = 24; i >= 0; i--) { const a = Math.PI * i / 24; wr.push([tcx + sw * Math.cos(a), sy - 0.1 * HH + 0.04 * HH * Math.sin(a)]); }
+      p.poly(wr, o.scarf, 1.8 * u);
+    }
   }
   if (o.haori && mode !== "sit") {
     const hz = o.haori, hem = torsoBot + 0.62 * HH;
