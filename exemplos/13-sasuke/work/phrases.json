@@ -1,0 +1,286 @@
+{
+ "duration": 75.53,
+ "frames": 2266,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "O Sasuke nunca deveria ter existido.",
+   "start": 0.0,
+   "end": 2.394,
+   "f0": 0,
+   "f1": 72
+  },
+  {
+   "i": 1,
+   "text": "Ele só está em Naruto porque o editor insistiu.",
+   "start": 2.776,
+   "end": 4.853,
+   "f0": 83,
+   "f1": 146
+  },
+  {
+   "i": 2,
+   "text": "O ano mil novecentos e noventa e nove.",
+   "start": 5.49,
+   "end": 7.655,
+   "f0": 165,
+   "f1": 230
+  },
+  {
+   "i": 3,
+   "text": "Masashi Kishimoto prepara a estreia de Naruto na Shonen Jump.",
+   "start": 8.09,
+   "end": 10.98,
+   "f0": 243,
+   "f1": 329
+  },
+  {
+   "i": 4,
+   "text": "No plano dele,",
+   "start": 11.646,
+   "end": 12.333,
+   "f0": 349,
+   "f1": 370
+  },
+  {
+   "i": 5,
+   "text": "a história era do Naruto.",
+   "start": 12.464,
+   "end": 13.857,
+   "f0": 374,
+   "f1": 416
+  },
+  {
+   "i": 6,
+   "text": "Só dele.",
+   "start": 14.126,
+   "end": 14.711,
+   "f0": 424,
+   "f1": 441
+  },
+  {
+   "i": 7,
+   "text": "Aí entra esse editor,",
+   "start": 15.322,
+   "end": 16.808,
+   "f0": 460,
+   "f1": 504
+  },
+  {
+   "i": 8,
+   "text": "Kosuke Yahagi.",
+   "start": 16.808,
+   "end": 17.922,
+   "f0": 504,
+   "f1": 538
+  },
+  {
+   "i": 9,
+   "text": "E ele dá um conselho que muda tudo:",
+   "start": 18.323,
+   "end": 20.039,
+   "f0": 550,
+   "f1": 601
+  },
+  {
+   "i": 10,
+   "text": "o Naruto precisa de um rival.",
+   "start": 20.491,
+   "end": 22.08,
+   "f0": 615,
+   "f1": 662
+  },
+  {
+   "i": 11,
+   "text": "Só que esse rival não existia.",
+   "start": 22.614,
+   "end": 24.21,
+   "f0": 678,
+   "f1": 726
+  },
+  {
+   "i": 12,
+   "text": "Então o Kishimoto foi estudar o que faz uma rivalidade funcionar.",
+   "start": 24.529,
+   "end": 27.436,
+   "f0": 736,
+   "f1": 823
+  },
+  {
+   "i": 13,
+   "text": "E chegou na receita clássica:",
+   "start": 27.702,
+   "end": 28.997,
+   "f0": 831,
+   "f1": 870
+  },
+  {
+   "i": 14,
+   "text": "o gênio frio.",
+   "start": 29.431,
+   "end": 30.11,
+   "f0": 883,
+   "f1": 903
+  },
+  {
+   "i": 15,
+   "text": "O oposto exato do Naruto.",
+   "start": 30.675,
+   "end": 32.452,
+   "f0": 920,
+   "f1": 974
+  },
+  {
+   "i": 16,
+   "text": "Mas desenhar esse cara virou um pesadelo.",
+   "start": 33.195,
+   "end": 35.338,
+   "f0": 996,
+   "f1": 1060
+  },
+  {
+   "i": 17,
+   "text": "Os primeiros rascunhos pareciam velhos demais pra um garoto de doze anos.",
+   "start": 35.684,
+   "end": 38.856,
+   "f0": 1071,
+   "f1": 1166
+  },
+  {
+   "i": 18,
+   "text": "Ele refez o rosto várias vezes.",
+   "start": 39.188,
+   "end": 41.663,
+   "f0": 1176,
+   "f1": 1250
+  },
+  {
+   "i": 19,
+   "text": "E deixou o cabelo curto só pra ganhar tempo.",
+   "start": 41.747,
+   "end": 42.882,
+   "f0": 1252,
+   "f1": 1286
+  },
+  {
+   "i": 20,
+   "text": "Até o nome veio emprestado:",
+   "start": 43.435,
+   "end": 45.123,
+   "f0": 1303,
+   "f1": 1354
+  },
+  {
+   "i": 21,
+   "text": "do mangá Sasuke,",
+   "start": 45.39,
+   "end": 46.332,
+   "f0": 1362,
+   "f1": 1390
+  },
+  {
+   "i": 22,
+   "text": "de Sanpei Shirato,",
+   "start": 46.428,
+   "end": 47.278,
+   "f0": 1393,
+   "f1": 1418
+  },
+  {
+   "i": 23,
+   "text": "e do lendário ninja Sarutobi Sasuke.",
+   "start": 47.476,
+   "end": 49.443,
+   "f0": 1424,
+   "f1": 1483
+  },
+  {
+   "i": 24,
+   "text": "É aí que tudo muda.",
+   "start": 50.096,
+   "end": 51.631,
+   "f0": 1503,
+   "f1": 1549
+  },
+  {
+   "i": 25,
+   "text": "O personagem que nem estava no plano virou metade da história.",
+   "start": 52.089,
+   "end": 55.037,
+   "f0": 1563,
+   "f1": 1651
+  },
+  {
+   "i": 26,
+   "text": "Naruto e Sasuke viraram yin e yang.",
+   "start": 55.564,
+   "end": 57.444,
+   "f0": 1667,
+   "f1": 1723
+  },
+  {
+   "i": 27,
+   "text": "Um não faz sentido sem o outro.",
+   "start": 57.826,
+   "end": 59.727,
+   "f0": 1735,
+   "f1": 1792
+  },
+  {
+   "i": 28,
+   "text": "E o mais irônico?",
+   "start": 60.446,
+   "end": 61.206,
+   "f0": 1813,
+   "f1": 1836
+  },
+  {
+   "i": 29,
+   "text": "O Kishimoto já disse que o Sasuke é o personagem mais difícil de desenhar.",
+   "start": 61.729,
+   "end": 65.334,
+   "f0": 1852,
+   "f1": 1960
+  },
+  {
+   "i": 30,
+   "text": "E também o favorito dele.",
+   "start": 65.963,
+   "end": 67.562,
+   "f0": 1979,
+   "f1": 2027
+  },
+  {
+   "i": 31,
+   "text": "Tudo por causa de um conselho de editor.",
+   "start": 68.275,
+   "end": 70.225,
+   "f0": 2048,
+   "f1": 2107
+  },
+  {
+   "i": 32,
+   "text": "Agora me diz:",
+   "start": 70.857,
+   "end": 71.452,
+   "f0": 2126,
+   "f1": 2144
+  },
+  {
+   "i": 33,
+   "text": "Naruto sem Sasuke teria dado certo?",
+   "start": 71.921,
+   "end": 74.646,
+   "f0": 2158,
+   "f1": 2239
+  },
+  {
+   "i": 34,
+   "text": "Comenta aí.",
+   "start": 75.084,
+   "end": 75.53,
+   "f0": 2253,
+   "f1": 2266
+  }
+ ]
+}
