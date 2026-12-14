@@ -205,6 +205,7 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 - **Pilhas e montes sobre a mesa:** objetos empilhados crescem um a um (o de cima cai no lugar) e a pilha inteira, com a rotação de cada peça, fica dentro do tampo; conferir com a folha de quadros de frente e de lado.
 - **Variação de um personagem só num trecho:** muda só o desenho daquele trecho (ex.: versão de cabelo curto); o modelo padrão do personagem continua igual no resto do vídeo.
 - **Interação com o espectador no final:** gestos naturais (acenar, mão levantada, sorriso olhando para a câmera); evitar dedo apontado para a lente, que no traço 2D fica estranho.
+- **Narração regravada depois do vídeo pronto:** não refazer o plano. Rodar `timing.py` na voz nova, montar a tabela de tempo (início e fim de cada frase na voz antiga e na nova, em `work/remap.json`) e fazer a história ler o quadro do plano por essa tabela (`toPlan`). Os efeitos usam a mesma tabela (`fr()` em `audio.py`), os cortes do dissolve são recalculados e a voz recebe silêncio no fim até a duração do vídeo antes da mixagem, senão o final é cortado.
 
 ## Conferência (obrigatória antes de cada entrega)
 1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.
