@@ -218,7 +218,7 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 - **Pose deitada no chão quebra fácil:** preferir o boneco em pé (ou sentado de frente) para reações; usar deitado só quando a fala exigir.
 - **Sentado em móvel:** o cartão do personagem fica na frente do assento (nunca dentro do sofá), com os pés no chão.
 - **Personagem gigante na rua:** os pés no nível medido da pista (a estrada da Kenney tem 8 cm de altura), com a sombra no chão.
-- **Roupa a partir de foto de referência:** copiar corte e cores (ex.: camiseta escura com manga raglan mais clara e antebraço de fora, calça de moletom com faixa lateral, tênis branco); ninguém é nomeado, então a roupa temática pode ficar próxima da obra quando o usuário pedir.
+- **Roupa a partir de foto de referência:** copiar corte e cores; ninguém é nomeado, então a roupa temática pode ficar próxima da obra quando o usuário pedir. Detalhes aprovados numa versão (faixas brancas nos braços e pernas, botões na frente) continuam quando a cor muda: a roupa de treino final do herói é toda preta, de manga longa, com faixas brancas e botões cinza, sem logo; botões em roupa escura usam cor clara (`buttons: '#7a808a'`) para aparecer.
 
 ## Conferência (obrigatória antes de cada entrega)
 1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.
