@@ -57,6 +57,8 @@ Este arquivo é o roteiro de execução para o Claude.
    - prévia por plano: `python3 tools/triptych.py frames` → render dessa lista em `stills/trip` →
      `python3 tools/triptych.py sheet`;
    - layout: `node tools/qa_layout.mjs 6` (texto cortado, sobreposto, sobre rosto, borda, flutuando);
+   - móveis e objetos: `node tools/bbox.mjs` (caixa medida de cada peça; nada atravessa parede ou flutua);
+   - anatomia dos bonecos de perfil: `node tools/pose_check.mjs` (cabeça no tronco, membros esticando, joelho/cotovelo invertido, pé fora do chão);
    - cenas repetidas: render rápido dos planos e `python3 tools/dup_scenes.py check`;
    - visual: `python3 tools/lookmatch.py stills/a --every 1` (brilho, saturação, detalhe dentro das metas).
    Mande as folhas ao usuário com um resumo de uma linha por plano e só então faça o render completo.
