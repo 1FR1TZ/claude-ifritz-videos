@@ -194,12 +194,15 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 - **Rascunhos e esboços de personagem:** papel com linhas de construção azuis e traço de lápis, com o personagem desenhado no nosso traço (o mesmo do elenco); versões erradas mudam detalhes (idade, bigode, rugas), mas mantêm cabelo e roupa para o público reconhecer.
 - **Pergaminhos e objetos temáticos:** detalhes do tema (ninja: kunai, shuriken, fumaça, selo vermelho, cordão), nunca só texto e uma silhueta.
 - **Personagem temático:** pode ter cor de cabelo e penteado genérico do arquétipo (ex.: preto espetado com pontas próprias), mas roupa diferente da obra (sem gola, símbolo ou acessório-assinatura).
-- **Objetos sobre móveis:** posicionar pelos limites reais do modelo (medir o .glb: mesa da Kenney em escala 2,2 tem tampo de x−0,02 a x+1,59, z−0,84 a z+0,39, altura 0,845); nada passando da borda do tampo nem flutuando ao lado.
+- **Objetos sobre móveis:** posicionar pelos limites reais do modelo (medir só os vértices do topo do .glb, não a caixa do modelo inteiro: a frente da mesa da Kenney é gaveta. Em escala 2,2 o tampo vai de x−0,02 a x+1,59 e de z−0,84 a z+0,02, altura 0,845); nada passando da borda do tampo nem flutuando ao lado.
 - **Personagem cortado na lateral:** o `qa_layout.mjs` aponta `LADO` quando o corpo (não só o cartão) encosta na borda esquerda ou direita; corrigir afastando a câmera, centralizando o olhar entre os personagens ou aproximando os personagens. Só vale personagem entrando ou saindo de cena de propósito.
 - **Bronca / insistência:** personagem bravo (cara séria, punho balançando), balão de grito recortado com a fala curta e marca de raiva perto da cabeça; o balão fica abaixo da faixa de títulos.
 - **Balão de pensamento:** o símbolo dentro fica centrado na nuvem principal (não nas bolinhas), e o balão fica logo acima da cabeça, sem invadir a faixa de títulos.
 - **Textos no papel:** etiqueta (ex.: "12 ANOS?") só nas versões em que ela conta algo; na versão final, sem etiqueta.
 - **Versões de um desenho:** cada versão muda algo visível de longe (cabelo comprido x curto, idade, roupa); quando a narração cita um detalhe ("cabelo curto"), ele tem que aparecer claramente.
+- **Pilhas e montes sobre a mesa:** objetos empilhados crescem um a um (o de cima cai no lugar) e a pilha inteira, com a rotação de cada peça, fica dentro do tampo; conferir com a folha de quadros de frente e de lado.
+- **Variação de um personagem só num trecho:** muda só o desenho daquele trecho (ex.: versão de cabelo curto); o modelo padrão do personagem continua igual no resto do vídeo.
+- **Interação com o espectador no final:** gestos naturais (acenar, mão levantada, sorriso olhando para a câmera); evitar dedo apontado para a lente, que no traço 2D fica estranho.
 
 ## Conferência (obrigatória antes de cada entrega)
 1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.

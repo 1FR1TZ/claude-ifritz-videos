@@ -546,6 +546,9 @@ export const bodyFront = (p     , o        , opts           ) => {
     } else if (wave !== undefined) {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false });
+    } else if (opts.pointCam) {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.05 * T.a + 6 * u, S[1] + 0.25 * HH], [tcx + 0.55 * T.a, S[1] + 0.12 * HH]], front: true, point: true });
     } else if (prop === "icecream") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
@@ -645,7 +648,16 @@ export const bodyFront = (p     , o        , opts           ) => {
   for (const a of arms) if (a.front && opts.seal === undefined && !opts.oneHand && !opts.type) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
-    if (prop === "icecream") {
+    if (a.point) { // fist seen from the front, index finger pointing out of the screen
+      const v = 1.45 * u;
+      p.ell(hx + 8 * v, hy + 14 * v, 16 * v, 13 * v, o.jacket, 2.4 * v);                                    // sleeve cuff coming at the lens
+      p.ell(hx, hy, 15 * v, 13 * v, skin, 2.4 * v);                                                          // fist
+      for (let i = 0; i < 3; i++) p.ell(hx - 7 * v + i * 7 * v, hy + 8 * v, 4.2 * v, 3.6 * v, skin, 1.6 * v); // curled fingers
+      p.ell(hx - 13 * v, hy + 1 * v, 5 * v, 7 * v, skin, 1.8 * v);                                            // thumb
+      p.poly([[hx - 6 * v, hy - 4 * v], [hx + 6 * v, hy - 4 * v], [hx + 7 * v, hy - 14 * v], [hx - 5 * v, hy - 15 * v]], skin, 2.2 * v); // index finger, foreshortened toward the lens
+      p.ell(hx + 1 * v, hy - 16 * v, 8 * v, 7.5 * v, skin, 2.4 * v); p.ell(hx + 1 * v, hy - 15 * v, 4.6 * v, 3.8 * v, mul(skin, [0.95, 0.85, 0.85]), 1.4 * v); // fingertip + nail facing us
+      for (let i = 0; i < 8; i++) { const a2 = i * Math.PI / 4 + 0.2; p.stroke([[hx + 1 * v + Math.cos(a2) * 13 * v, hy - 16 * v + Math.sin(a2) * 13 * v], [hx + 1 * v + Math.cos(a2) * 20 * v, hy - 16 * v + Math.sin(a2) * 20 * v]], 1.6 * v); }
+    } else if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
@@ -677,12 +689,12 @@ export const bodyFront = (p     , o        , opts           ) => {
   p.inkRing(hp, ow, thick);
   if (o.spikes) { // messy spiky hair in our own shape: a jagged mass over the top of the head, sweeping to one side,
     // uneven tips, two short side spikes; the hair cap drawn next covers the roots
-    const L = [0.28, 0.5, 0.42, 0.66, 0.52, 0.72, 0.48, 0.6, 0.36, 0.22], n = L.length, lean = 0.22, pts = [];
+    const L = o.spikes === 'short' ? [0.1, 0.2, 0.16, 0.24, 0.18, 0.26, 0.2, 0.24, 0.17, 0.22, 0.15, 0.1] : [0.28, 0.5, 0.42, 0.66, 0.52, 0.72, 0.48, 0.6, 0.36, 0.22], n = L.length, lean = o.spikes === 'short' ? 0.12 : 0.22, pts = [];
     for (let i = 0; i <= n; i++) { const a = Math.PI * (1.08 + 0.84 * i / n); pts.push([300 + Math.cos(a) * H.a * 0.98, hc + Math.sin(a) * H.b * 0.92]);
       if (i < n) { const am = Math.PI * (1.08 + 0.84 * (i + 0.5) / n) + lean, r = 1 + L[i]; pts.push([300 + Math.cos(am) * H.a * r, hc + Math.sin(am) * H.b * r]); } }
     pts.push([300 + H.a * 0.55, hc - H.b * 0.2], [300 - H.a * 0.55, hc - H.b * 0.2]);
     p.shadedFill(pts, o.hair, mul(o.hair, SH_FELT), light, H.a, 0.35); p.poly(pts, null, 2.2 * (W / 100));
-    for (const sd of [-1, 1]) { const bx = 300 + sd * H.a * 0.98, by = hc - H.b * 0.25;
+    if (o.spikes !== 'short') for (const sd of [-1, 1]) { const bx = 300 + sd * H.a * 0.98, by = hc - H.b * 0.25;
       const sp = [[bx, by - 0.22 * H.b], [bx + sd * 0.34 * H.a, by + 0.02 * H.b], [bx, by + 0.14 * H.b]]; p.poly(sp, o.hair, 2.2 * (W / 100)); }
   }
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
