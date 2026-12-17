@@ -1,6 +1,6 @@
 # Padrão de qualidade dos vídeos animados (Animezorde)
 
-Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/12/2026: problemas recorrentes generalizados, com causa e solução. Atualizado em 13/12/2026: visual calibrado pelo canal de referência (seção "Visual v2"). Atualizado em 12/12/2026: ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio do vídeo (aprovados a partir da análise dos Shorts mais vistos do canal Ricks Clips). Atualizado em 14/12/2026: correções dos vídeos do Sasuke e do treino em casa generalizadas nos grupos 14 a 26 (causa e solução). Atualizado em 17/12/2026: grupos 27 a 30 (vídeo do Pikachu).
+Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/12/2026: problemas recorrentes generalizados, com causa e solução. Atualizado em 13/12/2026: visual calibrado pelo canal de referência (seção "Visual v2"). Atualizado em 12/12/2026: ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio do vídeo (aprovados a partir da análise dos Shorts mais vistos do canal Ricks Clips). Atualizado em 14/12/2026: correções dos vídeos do Sasuke e do treino em casa generalizadas nos grupos 14 a 26 (causa e solução). Atualizado em 17/12/2026: grupos 27 a 30 (vídeo do Pikachu) e 31 a 33 (vídeo do Sazae-san).
 
 ## Formato
 - Vertical 1080x1920, 30 fps, duração igual à da narração (alvo de 70 a 80 s).
@@ -257,6 +257,18 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 ### 30. Estudantes sem uniforme escolar
 - **Causa:** crianças e jovens em cena de escola desenhados com roupa genérica (camisa branca), que não lembra o colégio dos animes.
 - **Solução:** só quando os figurantes forem estudantes: uniforme escolar japonês preto (botões dourados nos meninos, lenço vermelho nas meninas). Os outros figurantes seguem com roupas variadas, como antes.
+
+### 31. Personagem feminina que parece homem
+- **Causa:** o boneco base (corpo de feijão, cabelo curto, calça) é igual para todo mundo; sem sinais claros, a personagem feminina parece masculina.
+- **Solução:** personagem feminina com pelo menos dois sinais visíveis de longe: cabelo comprido ou rabo de cavalo (`longHair`, `ponytail`, `hairTie`) e saia com blusa (`skirt`, pernas no tom da pele com `legCol`). Conferir numa prancha de personagens antes do render; o vestido inteiriço (`dress`) vira um saco e não serve.
+
+### 32. Cartão que não mostra o estado novo (carimbo, texto, troca de imagem)
+- **Causa:** o motor reaproveita o desenho de um cartão quando a chave é a mesma; arredondar o progresso (ex.: `Math.round(t * 12)`) faz o quadro quase final e o final terem a mesma chave, e o estado novo (carimbo, número) nunca é desenhado.
+- **Solução:** a chave do cartão inclui todo estado que muda o desenho (ex.: `+ (t >= 1 ? 's' : '')`); conferir o último quadro de cada animação de cartão.
+
+### 33. Elemento explicativo flutuando por cima de outros objetos
+- **Causa:** cartões de explicação (contas, listas, "3 historinhas") colocados soltos no meio da cena, cruzando torres, móveis e TVs.
+- **Solução:** colocar a explicação numa superfície livre (parede, quadro, mesa vazia), centralizada, e levar a câmera até ela; nada atrás ou na frente do cartão no enquadramento.
 
 ## Conferência (obrigatória antes de cada entrega)
 1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.

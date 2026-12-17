@@ -1,0 +1,6 @@
+<html><body style="margin:0;background:#cfe0c8"><canvas id="c" width="1200" height="600"></canvas>
+<script type="module">
+import * as K from './saz.js'; import { person } from './cast.js'; import { Pen } from './toonbase.js';
+const g = document.getElementById('c').getContext('2d'); const put = (card, x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); card.draw(new Pen(g), g); g.restore(); };
+put(person('dona',{expr:'grin'}),0,0,0.6); put(person('dona',{expr:'grin',wave:1}),330,0,0.6); put(person('menina',{expr:'grin'}),700,0,0.6); window.done = true;
+</script></body></html>

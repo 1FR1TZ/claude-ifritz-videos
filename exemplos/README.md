@@ -1,7 +1,7 @@
 # Exemplos: os projetos completos de cada vídeo
 
 Cada pasta é um vídeo pronto, na ordem em que foram feitos. Do primeiro ao último dá para ver o padrão evoluir
-(legendas, títulos, ritmo, kits 3D, áudio). O mais recente (`15-pikachu-plano-b`) é o mais completo e serve de base para
+(legendas, títulos, ritmo, kits 3D, áudio). O mais recente (`16-sazae-anime-mais-longo`) é o mais completo e serve de base para
 os próximos.
 
 | Pasta | Vídeo |
@@ -21,6 +21,7 @@ os próximos.
 | `13-sasuke` | O Sasuke nunca deveria ter existido |
 | `14-treino-em-casa` | Ele ficou super forte com um treino em casa (refeito no motor v2: móveis por caixa medida, bonecos de perfil com checagem de anatomia `tools/pose_check.mjs`) |
 | `15-pikachu-plano-b` | O Pikachu era o plano B (mascotes originais com as cores da obra em `web/pika.js`, boné bicolor no `toonbase.js`, uniforme escolar, ícones de tipo próprios) |
+| `16-sazae-anime-mais-longo` | O anime mais longo do mundo não é One Piece (casa japonesa e quintal novos no `world.js`, TV que muda de época em `web/saz.js`, personagem feminina com `longHair`/`ponytail`/`skirt` no `toonbase.js`) |
 
 Em cada pasta:
 - `web/` — `story.js` (planos, câmera, atores), `world.js` (cenários), `cast.js` (roupas e objetos desenhados) + motor;

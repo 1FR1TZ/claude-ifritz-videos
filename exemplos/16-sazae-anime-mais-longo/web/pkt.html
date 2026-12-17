@@ -1,0 +1,12 @@
+<html><body style="margin:0;background:#cfe0c8"><canvas id="c" width="2000" height="1500"></canvas>
+<script type="module">
+import * as K from './saz.js'; import { person } from './cast.js'; import { Pen } from './toonbase.js';
+await document.fonts.load('100px Anton').catch(()=>{});
+const c = document.getElementById('c'), g = c.getContext('2d');
+const put = (card, x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); card.draw(new Pen(g), g); g.restore(); };
+['dona','marido','vovo','menino','menina','torcedor','heroi'].forEach((k,i)=>put(person(k,{expr:'grin'}), i*250, 0, 0.75));
+put(K.device(0,{bw:true,label:'SAZAE-SAN'}),0,760,0.45); put(K.device(1,{}),420,760,0.45); put(K.device(2,{}),840,760,0.45); put(K.device(0,{yellow:true}),1260,760,0.45);
+put(K.yearCard(1969),1700,760,0.5); put(K.toyShip(),0,1180,0.4); put(K.radio(),260,1180,0.4); put(K.flag70(0.3),460,1180,0.4); put(K.vhs(20,'SAZAE-SAN'),760,1100,0.22); put(K.split3(1),900,1180,0.35);
+put(K.trophy(),1230,1150,0.45); put(K.bookClose(1),1480,1180,0.35); put(K.counter(55),1700,1050,0.35); put(K.ball(0.2),1800,1300,0.5);
+window.done = true;
+</script></body></html>
