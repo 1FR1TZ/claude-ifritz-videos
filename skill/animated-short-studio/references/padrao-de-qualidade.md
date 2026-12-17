@@ -254,9 +254,9 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 - **Causa:** a câmera termina um deslize longo sem aproximação lenta depois (push 0) numa cena sem personagem se mexendo; o verificador acusa quadro congelado.
 - **Solução:** todo movimento de câmera termina com aproximação lenta (push 0,0015–0,003) até o fim do plano; cenas só com objetos precisam de algum movimento próprio (brilho, partícula, balanço).
 
-### 30. Roupa genérica num cenário que pede figurino
-- **Causa:** figurantes com roupa padrão (camisa branca) em lugares que o público reconhece pelo uniforme (escola japonesa, escritório, hospital).
-- **Solução:** figurantes com o uniforme do lugar e da cultura da obra (escola de anime = uniforme preto: botões dourados nos meninos, lenço vermelho nas meninas).
+### 30. Estudantes sem uniforme escolar
+- **Causa:** crianças e jovens em cena de escola desenhados com roupa genérica (camisa branca), que não lembra o colégio dos animes.
+- **Solução:** só quando os figurantes forem estudantes: uniforme escolar japonês preto (botões dourados nos meninos, lenço vermelho nas meninas). Os outros figurantes seguem com roupas variadas, como antes.
 
 ## Conferência (obrigatória antes de cada entrega)
 1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.
