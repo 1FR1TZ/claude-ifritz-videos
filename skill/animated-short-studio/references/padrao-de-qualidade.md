@@ -1,6 +1,6 @@
 # Padrão de qualidade dos vídeos animados (Animezorde)
 
-Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/12/2026: problemas recorrentes generalizados, com causa e solução. Atualizado em 13/12/2026: visual calibrado pelo canal de referência (seção "Visual v2"). Atualizado em 12/12/2026: ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio do vídeo (aprovados a partir da análise dos Shorts mais vistos do canal Ricks Clips). Atualizado em 14/12/2026: correções dos vídeos do Sasuke e do treino em casa generalizadas nos grupos 14 a 26 (causa e solução).
+Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/12/2026: problemas recorrentes generalizados, com causa e solução. Atualizado em 13/12/2026: visual calibrado pelo canal de referência (seção "Visual v2"). Atualizado em 12/12/2026: ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio do vídeo (aprovados a partir da análise dos Shorts mais vistos do canal Ricks Clips). Atualizado em 14/12/2026: correções dos vídeos do Sasuke e do treino em casa generalizadas nos grupos 14 a 26 (causa e solução). Atualizado em 17/12/2026: grupos 27 a 30 (vídeo do Pikachu).
 
 ## Formato
 - Vertical 1080x1920, 30 fps, duração igual à da narração (alvo de 70 a 80 s).
@@ -267,7 +267,7 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 6. **Arquivo final:** sem quadros congelados ou pretos; render terminado (`DONE`, N quadros) antes do dissolve e da montagem (grupo 23).
 6b. **Modelos e poses:** `node tools/bbox.mjs` (grupo 14) e `node tools/pose_check.mjs` (grupo 16).
 6c. **Regressão:** depois de cada correção, folha de quadros das cenas já aprovadas que usam o mesmo código (grupo 17).
-6d. **Formato de entrega:** vídeo final em 1080×1920 (se o render saiu em 2K, reduzir no acabamento) e arquivo final sem quadro congelado (grupo 29).
+6d. **Formato de entrega:** render em 1080×1920, sem `SCALE` (ver Formato final); se algum render sair em 2K por engano, reduzir para 1080×1920 no acabamento. Arquivo final sem quadro congelado (grupo 29).
 7. **Rodadas de melhoria (2 a 3, antes do render completo):** medir com `tools/lookmatch.py` no tamanho final, corrigir só a maior diferença, registrar em `work/RODADAS.md` (antes/depois e o que não funcionou) e repetir até as metas fecharem ou a diferença restante não ter solução em código.
 8. **Revisão independente:** antes de entregar, um agente separado (que não fez o vídeo) recebe a folha de quadros e este documento e aponta o que fere as regras; os pontos válidos são corrigidos antes da entrega.
 
