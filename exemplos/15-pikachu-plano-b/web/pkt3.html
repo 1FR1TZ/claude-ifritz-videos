@@ -1,0 +1,6 @@
+<html><body style="margin:0;background:#e08a30"><canvas id="c" width="900" height="760"></canvas>
+<script type="module">
+import * as K from './pika.js'; import { Pen } from './toonbase.js';
+await document.fonts.load('100px Anton').catch(()=>{});
+const g = document.getElementById('c').getContext('2d'); K.rumorBubble().draw(new Pen(g), g); window.done = true;
+</script></body></html>

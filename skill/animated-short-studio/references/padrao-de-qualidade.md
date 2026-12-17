@@ -242,6 +242,22 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 - **Causa:** a regra geral (ex.: "nada de fundo escuro", "abertura com título") é aplicada por cima de uma decisão do usuário.
 - **Solução:** pedido explícito do usuário vale mais que a regra geral: refazer igual ao aprovado (mesma composição, câmera e texto) e anotar a exceção.
 
+### 27. Mascote, criatura ou objeto que imita algo conhecido sem copiar
+- **Causa:** o roteiro cita um personagem pelo nome, mas o desenho genérico não lembra a obra (o público não liga a cena à fala), ou o desenho fica perto demais do original.
+- **Solução:** cores fiéis à obra, forma própria (silhueta, rosto e acessórios nossos); acessório icônico só com as cores e sem logo/símbolo. A base do desenho coincide com a base do cartão e o apoio faz parte do corpo (sem pezinhos soltos colados embaixo); conferir a criatura sozinha numa prancha antes do render, em pé no chão, numa mesa e num degrau.
+
+### 28. Texto e figuras desalinhados dentro de balões e cartões
+- **Causa:** o conteúdo do cartão (título, figuras) é posicionado pelo canto, sem considerar a forma irregular do balão; o balão é posicionado pela base no cenário sem olhar o quadro.
+- **Solução:** dentro do cartão, título e figuras centralizados na área útil do balão, com pelo menos 10% de margem da borda; no cenário, o balão fica centralizado no quadro, logo acima de quem pensa e abaixo da faixa dos títulos (até ~25% do topo); conferir o cartão isolado numa prancha.
+
+### 29. Quadro parado no fim de um movimento de câmera
+- **Causa:** a câmera termina um deslize longo sem aproximação lenta depois (push 0) numa cena sem personagem se mexendo; o verificador acusa quadro congelado.
+- **Solução:** todo movimento de câmera termina com aproximação lenta (push 0,0015–0,003) até o fim do plano; cenas só com objetos precisam de algum movimento próprio (brilho, partícula, balanço).
+
+### 30. Roupa genérica num cenário que pede figurino
+- **Causa:** figurantes com roupa padrão (camisa branca) em lugares que o público reconhece pelo uniforme (escola japonesa, escritório, hospital).
+- **Solução:** figurantes com o uniforme do lugar e da cultura da obra (escola de anime = uniforme preto: botões dourados nos meninos, lenço vermelho nas meninas).
+
 ## Conferência (obrigatória antes de cada entrega)
 1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.
 2. **Folha de quadros** a cada 1,5 s (e a cada 0,5 s nos movimentos rápidos de câmera), conferindo os grupos 3, 5, 8, 9 e 10 e o mapa de zonas.
@@ -251,6 +267,7 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 6. **Arquivo final:** sem quadros congelados ou pretos; render terminado (`DONE`, N quadros) antes do dissolve e da montagem (grupo 23).
 6b. **Modelos e poses:** `node tools/bbox.mjs` (grupo 14) e `node tools/pose_check.mjs` (grupo 16).
 6c. **Regressão:** depois de cada correção, folha de quadros das cenas já aprovadas que usam o mesmo código (grupo 17).
+6d. **Formato de entrega:** vídeo final em 1080×1920 (se o render saiu em 2K, reduzir no acabamento) e arquivo final sem quadro congelado (grupo 29).
 7. **Rodadas de melhoria (2 a 3, antes do render completo):** medir com `tools/lookmatch.py` no tamanho final, corrigir só a maior diferença, registrar em `work/RODADAS.md` (antes/depois e o que não funcionou) e repetir até as metas fecharem ou a diferença restante não ter solução em código.
 8. **Revisão independente:** antes de entregar, um agente separado (que não fez o vídeo) recebe a folha de quadros e este documento e aponta o que fere as regras; os pontos válidos são corrigidos antes da entrega.
 

@@ -1,0 +1,12 @@
+<html><body style="margin:0;background:#cfe0c8"><canvas id="c" width="2000" height="1500"></canvas>
+<script type="module">
+import * as K from './pika.js';
+import { Pen } from './toonbase.js';
+await document.fonts.load('100px Anton').catch(()=>{});
+const c = document.getElementById('c'), g = c.getContext('2d');
+const put = (card, x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); card.draw(new Pen(g), g); g.restore(); };
+put(K.pinkStar({expr:'smile'}), 0, 0, 0.7); put(K.pinkStar({expr:'sad'}), 360, 0, 0.7); put(K.yelBall({expr:'smile'}), 0, 380, 0.7); put(K.yelBall({expr:'happy', wave:1}), 360, 380, 0.7);
+put(K.mangaPage(1), 740, 0, 0.6); put(K.betBoard(1), 1400, 0, 0.5); put(K.toyBox('pink'),1400,400,0.5); put(K.toyBox('yel'),1620,400,0.5); put(K.bag('yel'),1400,680,0.5); put(K.notebook('pink'),1620,680,0.5);
+put(K.tvScreen(0), 0, 800, 0.45); put(K.tvScreen(1), 380, 800, 0.45); put(K.voiceMap(0.3,1), 0, 1080, 0.4); put(K.rumorBubble(), 420, 1080, 0.45); put(K.yelGhost(1), 1400, 950, 0.5); put(K.crown(), 1650, 950, 0.5); put(K.bigStamp('BOATO'), 1400, 1250, 0.5); put(K.yearCard(), 1820, 1120, 0.3); ["fada","fogo","agua","planta","eletrico"].forEach((k,i)=>put(K.typeBadge(k), 760+i*130, 1240, 0.33));
+window.done = true;
+</script></body></html>

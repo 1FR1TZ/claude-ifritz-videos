@@ -1,0 +1,14 @@
+<html><body style="margin:0;background:#cfe0c8"><canvas id="c" width="2000" height="1000"></canvas>
+<script type="module">
+import * as K from './pika.js';
+import { person } from './cast.js';
+import { Pen } from './toonbase.js';
+await document.fonts.load('100px Anton').catch(()=>{});
+const c = document.getElementById('c'), g = c.getContext('2d');
+const put = (card, x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); card.draw(new Pen(g), g); g.restore(); };
+['trainer','kidA','kidB','kidC','kidE'].forEach((k,i)=>put(person(k,{expr:'grin'}), i*300, 0, 0.9));
+put(K.pinkStar({expr:'smile'}), 1500, 0, 0.8); put(K.pinkStar({expr:'sad'}), 1500, 450, 0.8);
+g.strokeStyle='red'; g.beginPath(); g.moveTo(1500,0.8*520); g.lineTo(1900,0.8*520); g.stroke();
+put(K.mangaPage(-1), 0, 900, 0.05);
+window.done = true;
+</script></body></html>
