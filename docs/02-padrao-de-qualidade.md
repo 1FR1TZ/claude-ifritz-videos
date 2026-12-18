@@ -289,7 +289,7 @@ por completo; cada trava existe para o erro aparecer enquanto corrigir ainda cus
 | Trava | Quando | O que vai para o usuário | Como gerar |
 |---|---|---|---|
 | **1. Roteiro** | antes da gravação | texto da voz no formato do TTS + instrução de estilo | `python3 tools/script_check.py roteiro.txt` limpo (tamanho, algarismos, frases longas e pontes conferidas uma a uma) |
-| **2. Personagens e plano** | junto com a Trava 1: o usuário confere enquanto grava | folha de personagens (expressões e pose-chave de cada um) + tabela frase × ação | `node tools/cardshot.mjs "elenco.html?k=…&expr=…&pose=…" stills/elenco.png` e `script_check.py --plano work/FRASES.md` preenchida |
+| **2. Personagens e plano** | junto com a Trava 1: o usuário confere enquanto grava | folha de personagens (expressões e pose-chave de cada um) + tabela frase × ação | `node tools/cardshot.mjs "elenco.html?mod=…&k=…&expr=…&pose=…" stills/elenco.png` e `script_check.py --plano work/FRASES.md` preenchida |
 | **3. Prévia** | depois do áudio, antes do render completo | folha frase × imagem + prévia por plano + resumo das checagens | `tools/frase_sheet.py`, `tools/triptych.py`, `qa_layout.mjs`, `dup_scenes.py`, `lookmatch.py` |
 
 **O que entra na Trava 2:**
@@ -571,7 +571,12 @@ detalhes técnicos do motor.
 - **Mudança grande** (personagem 3D, narração expressiva, 2K, kit novo): amostra de ~10 s aprovada antes. Se não
   for aprovada, voltar ao padrão sem mexer no resto.
 - **Motor:** usar só opções que existem (Parte 4 e `motor.md`).
-- **Ponto de partida:** o motor de partida é o do último vídeo finalizado, nunca o de um vídeo arquivado.
+- **Ponto de partida:** o motor de partida é o do último vídeo finalizado, nunca o de um vídeo arquivado
+  (`bash kit/new_from.sh`, que também atualiza as ferramentas do projeto copiado).
+- **Kit atualizado:** no "finalizar", as melhorias genéricas do motor feitas no vídeo (opção de roupa, pose,
+  expressão, ferramenta) voltam para o kit da skill. Um kit atrasado fez as regras pedirem opções que ele não
+  tinha (mangas, saia), e ferramentas copiadas de vídeo em vídeo levaram uma lista de números desatualizada para
+  quatro vídeos.
 
 **Teste:** diferença entre quadros seguidos nas cenas paradas (um pico isolado indica superfície coplanar),
 `finish.sh` (congelado ou preto) e o log do render com `DONE N`.

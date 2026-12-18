@@ -53,6 +53,9 @@ próximos.
 - **Sincronizar:**
   - `bash docs/sync.sh` copia o padrão para a skill e roda o `doc_check.py`, que tem de sair limpo;
   - atualizar o documento do Project `claude/padrao-de-qualidade-videos.md` com o mesmo conteúdo.
+- **Kit:** levar para `skill/animated-short-studio/kit/` as melhorias genéricas do motor feitas no vídeo (opção de
+  roupa, pose, expressão em `toonbase.js`; `HOLD`/`person` em `cast.js`; ferramentas). Não levar roupas nem cartões
+  do vídeo, nem `web/sprites/`. Testar com `bash kit/setup.sh /tmp/teste` e um render de 2 quadros.
 - **Pacote da skill:** `skill/animated-short-studio` vai num zip, `animated-short-studio.skill`, enviado ao usuário.
 
 ## 7. Resumo

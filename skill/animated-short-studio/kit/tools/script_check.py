@@ -15,7 +15,7 @@ Mostra:
 --plano escreve a tabela frase × ação (Trava 2, família E): uma linha por frase, com a coluna da ação visível
 para preencher antes de montar as cenas.
 """
-import re, sys
+import os, re, sys
 
 WPM_LOW, WPM_MID, WPM_HIGH = 163, 170, 186
 OK_MIN, OK_MAX = 195, 220
@@ -74,6 +74,7 @@ def main():
         for p in paras:
             for s in sentences(p):
                 k += 1; rows.append(f"| {k} | {s.replace('|', '/')} |  |  |")
+        if os.path.dirname(out): os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
         print(f"\ntabela frase × ação: {out} ({k} frases)")
     print(f"\n{probs} ponto(s) para conferir")

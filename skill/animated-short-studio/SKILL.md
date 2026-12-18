@@ -46,6 +46,10 @@ curiosidades). O nicho muda o roteiro, as roupas e os cenários; o processo é o
 
    Ver `references/roteiro.md`.
 3. **Roteiro → Trava 1 e Trava 2.**
+   - **Crie o projeto primeiro** (a folha de personagens e a tabela frase × ação moram nele):
+     `bash kit/new_from.sh ~/shorts/<último_finalizado> ~/shorts/<slug>`. Esse script copia o motor vivo (inclusive
+     `web/sprites/` e os links `node_modules` e `web/assets`), sem quadros, saídas e áudios, e atualiza as
+     ferramentas do kit. Sem projeto anterior, use `bash kit/setup.sh ~/shorts/<slug>`.
    - Escreva o texto da voz no formato do TTS: parágrafos curtos, cada um ligado ao anterior por uma ponte,
      terminando em "Comenta aí".
    - Salve em `roteiro.txt` e rode `python3 tools/script_check.py roteiro.txt --plano work/FRASES.md`. Corrija até
@@ -53,15 +57,12 @@ curiosidades). O nicho muda o roteiro, as roupas e os cenários; o processo é o
    - Mande ao usuário:
      - o texto, com a instrução de estilo da voz;
      - a folha de personagens: defina as roupas em `web/cast.js` e rode
-       `node tools/cardshot.mjs "elenco.html?k=<chaves>&expr=<expressões>&pose=<poses-chave>" stills/elenco.png`;
+       `node tools/cardshot.mjs "elenco.html?mod=<cartões do vídeo>.js&k=<chaves>&expr=<expressões>&pose=<poses-chave>" stills/elenco.png`;
      - um resumo da tabela frase × ação (`work/FRASES.md` preenchida).
    - O usuário grava enquanto confere.
    - Se o vídeo precisa de uma pose, roupa ou expressão que o motor não tem (Parte 4 do padrão), crie agora, antes das
      cenas.
 4. **Áudio recebido → tempo.**
-   - **Projeto novo:** copie o último projeto *finalizado*, sem `frames/`, `stills/`, `out/`, `final/`, `work/` e
-     áudios, mantendo os links `node_modules` e `web/assets`. Ou use `bash kit/setup.sh ~/shorts/<slug>`.
-   - Copie `web/sprites/` (mãos e braços do usuário) se houver close de mãos.
    - Coloque a narração como `voice.wav` e o texto final em `script.txt` (o próprio texto da voz serve) e rode:
      `python3 timing.py voice.wav script.txt --out work` → `python3 tools/beats.py`.
    - Confira os inícios de frase pelas pausas reais (família E).

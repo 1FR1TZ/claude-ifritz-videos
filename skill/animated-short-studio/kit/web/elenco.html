@@ -1,4 +1,4 @@
-<html><body style="margin:0;background:#ece6d8"><canvas id="c"></canvas>
+<html><head><meta charset="utf-8"></head><body style="margin:0;background:#ece6d8"><canvas id="c"></canvas>
 <script type="module">
 // Folha de personagens (Trava 2 do padrão de qualidade): cada personagem do vídeo em pé, com as expressões e as
 // poses-chave que o roteiro pede, para o usuário aprovar ANTES de montar as cenas.
@@ -6,10 +6,13 @@
 //   k     = chaves de O (cast.js), separadas por vírgula (padrão: todas)
 //   expr  = expressões (padrão: neutral,grin,stern,shock); as que existem estão em EXPRESSIONS (toonbase.js)
 //   pose  = lista JSON de opções extras do person() (ex.: {"oneHand":true,"hold":"pencil"}, {"prop":[0,0.9]})
+//   mod   = módulos do vídeo que acrescentam roupas a O fora do cast.js (ex.: mod=rz.js), separados por vírgula
 import { O, person } from './cast.js';
-import { Pen, EXPRESSIONS } from './toonbase.js';
+import * as TB from './toonbase.js';   // namespace import: works with older toonbase.js copies too
+const { Pen } = TB;
 await document.fonts.load('60px Anton').catch(() => {});
 const q = new URLSearchParams(location.search);
+for (const m of (q.get('mod') || '').split(',').filter(Boolean)) await import('./' + m);
 const keys = (q.get('k') || Object.keys(O).join(',')).split(',').filter(Boolean);
 const exprs = (q.get('expr') || 'neutral,grin,stern,shock').split(',').filter(Boolean);
 const poses = JSON.parse(q.get('pose') || '[]');
@@ -32,5 +35,5 @@ keys.forEach((k, r) => {
     card.draw(new Pen(g), g); g.restore();
   });
 });
-window.EXPRESSIONS = EXPRESSIONS; window.done = true;
+window.EXPRESSIONS = TB.EXPRESSIONS; window.done = true;
 </script></body></html>

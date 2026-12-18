@@ -6,8 +6,10 @@ São 30 quadros por segundo em 1080×1920, a cerca de 0,5 s por quadro (vídeo d
 Os valores de imagem, ritmo e zonas ficam em `padrao-de-qualidade.md`; aqui fica só a API.
 
 ## Onde está o motor
-- **Motor vivo:** o do último vídeo **finalizado**. Um projeto novo copia a pasta dele, sem `frames/`, `stills/`,
-  `out/`, `final/`, `work/` e áudios, mantendo os links `node_modules` e `web/assets`. Nunca se parte de um vídeo
+- **Motor vivo:** o do último vídeo **finalizado**. Projeto novo:
+  `bash kit/new_from.sh ~/shorts/<último_finalizado> ~/shorts/<slug>`. O script copia tudo, menos quadros, saídas,
+  `work/` e áudios, preserva os links `node_modules` e `web/assets` e roda o `kit/update_tools.sh`, que traz as
+  ferramentas atuais (legenda, mixagem, conferências) sem mexer no `web/*.js` do vídeo. Nunca se parte de um vídeo
   arquivado.
 - **Kit desta skill** (`kit/`, com `bash kit/setup.sh ~/shorts/<slug>`): a mesma base, sincronizada em 18/12/2026
   (mangas, cabelo comprido, rabo de cavalo, saia, objeto sobre a palma).
@@ -103,8 +105,9 @@ Para renderizar, exporte `CHROME` com o caminho do Chromium do Playwright (ex.:
 **Folha de personagens (Trava 2)**
 
 ```
-node tools/cardshot.mjs 'elenco.html?k=heroi,rival&expr=neutral,grin,stern,shock&pose=[{"prop":[0,0.9]}]' stills/elenco.png
+node tools/cardshot.mjs 'elenco.html?mod=rz.js&k=heroi,rival&expr=neutral,grin,stern,shock&pose=[{"prop":[0,0.9]}]' stills/elenco.png
 ```
+`mod` carrega os módulos do vídeo que acrescentam roupas ao `O` fora do `cast.js` (ex.: `rz.js`).
 
 ## cast.js: cartões
 - Formato: `({ key, dw, dh, res, draw: (pen, ctx) => ... })`.
