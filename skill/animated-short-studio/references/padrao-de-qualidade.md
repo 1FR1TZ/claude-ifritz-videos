@@ -270,6 +270,46 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 - **Causa:** cartões de explicação (contas, listas, "3 historinhas") colocados soltos no meio da cena, cruzando torres, móveis e TVs.
 - **Solução:** colocar a explicação numa superfície livre (parede, quadro, mesa vazia), centralizada, e levar a câmera até ela; nada atrás ou na frente do cartão no enquadramento.
 
+### 34. Efeito "incompleto" desenhado pela metade
+- **Causa:** para mostrar que uma técnica ou objeto não ficou pronto, a imagem foi cortada ao meio (meia esfera, meio objeto), o que parece erro de render.
+- **Solução:** mostrar a falha em movimento: o efeito se forma, treme e se desfaz (faíscas, fumaça, perde o brilho). Para "nunca terminado", mostrar a peça inteira com o que faltou apagado ao redor.
+
+### 35. Mão de close feia ou desalinhada com o braço
+- **Causa:** mão desenhada à mão livre com dedos de formato errado; pulso fora do centro do punho da manga.
+- **Solução:** usar o traço dos modelos de mão do canal (palma arredondada, quatro dedos com comprimentos reais, polegar ao lado, contorno grosso) e encaixar o pulso exatamente no centro do punho; conferir a junção em close antes do render.
+
+### 36. Objeto "segurado" com a mão por dentro
+- **Causa:** o objeto foi desenhado centrado no ponto da mão, então a mão aparece dentro do balão, da bola ou da esfera.
+- **Solução:** a mão fica por baixo, aberta e virada para cima, e o objeto apoiado em cima dela (a base do objeto toca a palma).
+
+### 37. Ação a dois explicada com braços longos e confusos
+- **Causa:** dois personagens de corpo inteiro tentando segurar a mesma coisa; os braços cruzam e não se entende quem faz o quê.
+- **Solução:** cortar para um close das mãos com a ação dividida (ex.: uma mão gira por baixo, duas mãos seguram pelos lados) e rótulos curtos na tela ("GIRA", "SEGURA").
+
+### 38. Braço fino de traço em personagem de corpo inteiro
+- **Causa:** braço desenhado como linha fina; cruza o corpo e parece um fio.
+- **Solução:** braço de manga grossa na cor da roupa, punho de outra cor e mão redonda (como no modelo de braços do canal), nos dois braços.
+
+### 39. Personagem que "explica" apontando para a câmera
+- **Causa:** pose de apontar para frente, que fica estranha e não mostra o assunto.
+- **Solução:** o personagem fica ao lado de um quadro com o assunto desenhado e aponta com uma vareta; o carimbo ou o destaque cai no quadro.
+
+### 40. Projétil que contorna ou atravessa o cenário
+- **Causa:** objeto arremessado com trajetória que passa por trás de morro ou árvore, ou explosão escondida atrás do relevo.
+- **Solução:** escolher um caminho livre: ou o objeto bate visivelmente num obstáculo, ou vai para uma área aberta à frente do relevo e explode ali, com a explosão inteira à vista (câmera alta sobre as árvores).
+
+### 41. Narração acelerada e imagem fora do tempo
+- **Causa:** voz gerada em ritmo acelerado e eventos posicionados por estimativa dentro das frases.
+- **Solução:** instrução de voz com "ritmo médio e bem claro, sem pressa"; marcar o início de cada frase pelas pausas reais do áudio e posicionar cada troca de cena no início da frase e cada efeito na palavra; voz 0,1 s depois da imagem. Se o áudio for trocado, realinhar frase por frase (não esticar tudo igual).
+
+### 42. Final que corta logo depois do "Comenta aí"
+- **Causa:** o vídeo termina junto com a última palavra; o público não tem tempo de pensar na resposta.
+- **Solução:** segurar 2,5–3 s depois do "Comenta aí", com a imagem final animada e a trilha seguindo, e só então escurecer.
+
+### 43. Setas de explicação fora do centro e com cores misturadas
+- **Causa:** setas de giro desenhadas acima do ponto da ação e cada uma de uma cor sem significado.
+- **Solução:** centralizar as setas no ponto onde a ação acontece (ex.: no centro da palma, onde a esfera se forma) e usar a cor do efeito em tons da mesma família.
+
 ## Conferência (obrigatória antes de cada entrega)
 1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.
 2. **Folha de quadros** a cada 1,5 s (e a cada 0,5 s nos movimentos rápidos de câmera), conferindo os grupos 3, 5, 8, 9 e 10 e o mapa de zonas.

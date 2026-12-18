@@ -1,0 +1,318 @@
+{
+ "duration": 79.29,
+ "frames": 2379,
+ "phrases": [
+  {
+   "i": 0,
+   "text": "O golpe mais famoso de Naruto nasceu incompleto.",
+   "start": 0.0,
+   "end": 2.942,
+   "f0": 0,
+   "f1": 88
+  },
+  {
+   "i": 1,
+   "text": "E quando finalmente ficou pronto,",
+   "start": 3.549,
+   "end": 5.388,
+   "f0": 106,
+   "f1": 162
+  },
+  {
+   "i": 2,
+   "text": "foi proibido.",
+   "start": 5.814,
+   "end": 6.453,
+   "f0": 174,
+   "f1": 194
+  },
+  {
+   "i": 3,
+   "text": "Pra entender,",
+   "start": 7.132,
+   "end": 7.71,
+   "f0": 214,
+   "f1": 231
+  },
+  {
+   "i": 4,
+   "text": "volta comigo pro começo.",
+   "start": 7.71,
+   "end": 9.012,
+   "f0": 231,
+   "f1": 270
+  },
+  {
+   "i": 5,
+   "text": "Tudo começou com o Minato,",
+   "start": 9.455,
+   "end": 11.471,
+   "f0": 284,
+   "f1": 344
+  },
+  {
+   "i": 6,
+   "text": "o Quarto Hokage,",
+   "start": 11.471,
+   "end": 12.68,
+   "f0": 344,
+   "f1": 380
+  },
+  {
+   "i": 7,
+   "text": "pai do Naruto.",
+   "start": 12.943,
+   "end": 13.777,
+   "f0": 388,
+   "f1": 413
+  },
+  {
+   "i": 8,
+   "text": "Ele se inspirou na bomba das bestas com cauda,",
+   "start": 13.865,
+   "end": 16.666,
+   "f0": 416,
+   "f1": 500
+  },
+  {
+   "i": 9,
+   "text": "as famosas Bijuu Damas,",
+   "start": 16.666,
+   "end": 18.16,
+   "f0": 500,
+   "f1": 545
+  },
+  {
+   "i": 10,
+   "text": "e levou três anos pra criar o Rasengan.",
+   "start": 18.59,
+   "end": 20.561,
+   "f0": 558,
+   "f1": 617
+  },
+  {
+   "i": 11,
+   "text": "A ideia parece simples:",
+   "start": 21.281,
+   "end": 22.375,
+   "f0": 638,
+   "f1": 671
+  },
+  {
+   "i": 12,
+   "text": "girar o chakra na palma da mão,",
+   "start": 22.717,
+   "end": 24.336,
+   "f0": 682,
+   "f1": 730
+  },
+  {
+   "i": 13,
+   "text": "em várias direções ao mesmo tempo,",
+   "start": 24.665,
+   "end": 26.608,
+   "f0": 740,
+   "f1": 798
+  },
+  {
+   "i": 14,
+   "text": "e comprimir tudo numa esfera.",
+   "start": 26.608,
+   "end": 28.552,
+   "f0": 798,
+   "f1": 857
+  },
+  {
+   "i": 15,
+   "text": "Sem nenhum selo de mão.",
+   "start": 29.018,
+   "end": 30.192,
+   "f0": 871,
+   "f1": 906
+  },
+  {
+   "i": 16,
+   "text": "Por isso o treino tem três etapas:",
+   "start": 30.811,
+   "end": 32.519,
+   "f0": 924,
+   "f1": 976
+  },
+  {
+   "i": 17,
+   "text": "estourar um balão de água,",
+   "start": 32.519,
+   "end": 33.916,
+   "f0": 976,
+   "f1": 1017
+  },
+  {
+   "i": 18,
+   "text": "estourar uma bola de borracha e,",
+   "start": 33.916,
+   "end": 35.779,
+   "f0": 1017,
+   "f1": 1073
+  },
+  {
+   "i": 19,
+   "text": "por último,",
+   "start": 36.175,
+   "end": 36.718,
+   "f0": 1085,
+   "f1": 1102
+  },
+  {
+   "i": 20,
+   "text": "prender toda essa força dentro de um balão de ar,",
+   "start": 36.983,
+   "end": 39.582,
+   "f0": 1109,
+   "f1": 1187
+  },
+  {
+   "i": 21,
+   "text": "sem ele estourar.",
+   "start": 39.913,
+   "end": 40.821,
+   "f0": 1197,
+   "f1": 1225
+  },
+  {
+   "i": 22,
+   "text": "O Naruto sofreu tanto que chamou um clone das sombras pra ajudar:",
+   "start": 41.448,
+   "end": 44.834,
+   "f0": 1243,
+   "f1": 1345
+  },
+  {
+   "i": 23,
+   "text": "um gira,",
+   "start": 45.383,
+   "end": 45.854,
+   "f0": 1361,
+   "f1": 1376
+  },
+  {
+   "i": 24,
+   "text": "o outro segura o formato.",
+   "start": 46.239,
+   "end": 47.578,
+   "f0": 1387,
+   "f1": 1427
+  },
+  {
+   "i": 25,
+   "text": "Mas o Minato queria mais.",
+   "start": 48.183,
+   "end": 49.76,
+   "f0": 1445,
+   "f1": 1493
+  },
+  {
+   "i": 26,
+   "text": "O plano era misturar o Rasengan com a natureza do chakra.",
+   "start": 50.159,
+   "end": 52.918,
+   "f0": 1505,
+   "f1": 1588
+  },
+  {
+   "i": 27,
+   "text": "Ele nunca conseguiu.",
+   "start": 53.502,
+   "end": 54.657,
+   "f0": 1605,
+   "f1": 1640
+  },
+  {
+   "i": 28,
+   "text": "Morreu com o golpe pela metade.",
+   "start": 55.33,
+   "end": 57.073,
+   "f0": 1660,
+   "f1": 1712
+  },
+  {
+   "i": 29,
+   "text": "Quem terminou foi o filho.",
+   "start": 57.671,
+   "end": 58.684,
+   "f0": 1730,
+   "f1": 1761
+  },
+  {
+   "i": 30,
+   "text": "O Naruto colocou o elemento vento e criou o Rasenshuriken.",
+   "start": 59.001,
+   "end": 63.043,
+   "f0": 1770,
+   "f1": 1891
+  },
+  {
+   "i": 31,
+   "text": "Só que o golpe completo machucava o próprio braço dele,",
+   "start": 63.756,
+   "end": 66.745,
+   "f0": 1913,
+   "f1": 2002
+  },
+  {
+   "i": 32,
+   "text": "por dentro.",
+   "start": 66.979,
+   "end": 67.424,
+   "f0": 2009,
+   "f1": 2023
+  },
+  {
+   "i": 33,
+   "text": "A Tsunade proibiu na hora.",
+   "start": 67.938,
+   "end": 69.476,
+   "f0": 2038,
+   "f1": 2084
+  },
+  {
+   "i": 34,
+   "text": "Ele só voltou a usar quando aprendeu a arremessar o golpe,",
+   "start": 70.192,
+   "end": 73.28,
+   "f0": 2106,
+   "f1": 2198
+  },
+  {
+   "i": 35,
+   "text": "longe do corpo.",
+   "start": 73.28,
+   "end": 74.015,
+   "f0": 2198,
+   "f1": 2220
+  },
+  {
+   "i": 36,
+   "text": "Se você pudesse colocar um elemento no Rasengan,",
+   "start": 75.048,
+   "end": 77.764,
+   "f0": 2251,
+   "f1": 2333
+  },
+  {
+   "i": 37,
+   "text": "qual seria?",
+   "start": 77.764,
+   "end": 78.216,
+   "f0": 2333,
+   "f1": 2346
+  },
+  {
+   "i": 38,
+   "text": "Comenta aí.",
+   "start": 78.822,
+   "end": 79.29,
+   "f0": 2365,
+   "f1": 2379
+  }
+ ]
+}
