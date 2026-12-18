@@ -1,365 +1,683 @@
 # Padrão de qualidade dos vídeos animados (Animezorde)
 
-Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/12/2026: problemas recorrentes generalizados, com causa e solução. Atualizado em 13/12/2026: visual calibrado pelo canal de referência (seção "Visual v2"). Atualizado em 12/12/2026: ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio do vídeo (aprovados a partir da análise dos Shorts mais vistos do canal Ricks Clips). Atualizado em 14/12/2026: correções dos vídeos do Sasuke e do treino em casa generalizadas nos grupos 14 a 26 (causa e solução). Atualizado em 17/12/2026: grupos 27 a 30 (vídeo do Pikachu) e 31 a 33 (vídeo do Sazae-san).
+Este é o documento-mestre das regras de produção. Os outros documentos (processo, skill, roteiro, motor, som e
+entrega) apontam para cá em vez de repetir valores. Quando um valor mudar, ele muda aqui, e o
+`docs/doc_check.py` acusa as cópias que ficarem diferentes.
 
-## Formato
-- Vertical 1080x1920, 30 fps, duração igual à da narração (alvo de 70 a 80 s).
-- Narração gerada no Google AI Studio, usada sem cortes nem mudança de velocidade (só se o usuário pedir).
-- Estilo: personagens 2D de cartoon (cartões com contorno) num mundo 3D colorido com contorno de nanquim e câmera sempre em movimento.
+**Revisão geral em 18/12/2026.** Os 46 grupos de problemas viraram 9 famílias de erro, organizadas pela causa e
+não pela aparência. As contradições entre documentos foram resolvidas pelo que o código e os vídeos aprovados
+mostram, e a conferência passou a ter travas de aprovação. O índice da Parte 6 mostra para onde foi cada grupo
+antigo.
 
-## Narração no Google AI Studio (padrão)
-- Voz: **Puck**.
-- Instrução de estilo base: `Narrador brasileiro empolgado, tom de conversa entre fãs de anime, ritmo médio e bem claro, sem pressa, pausas naturais no fim de cada frase, suspense na parte final` (em 18/12/2026 o "ritmo acelerado" deixou a narração rápida demais para a imagem; ver grupo 41).
-- Colar o roteiro exatamente como entregue, com números por extenso; exportar sem música. Se mudar alguma palavra na gravação, enviar o texto final junto (é ele que sincroniza cenas e legendas).
+**Como usar**
+- **Antes de cada vídeo:** ler a Parte 1 (valores) e a Parte 2 (travas).
+- **Durante a montagem:** a Parte 3 diz como cada família de erro aparece, qual é a causa e qual teste a pega. A
+  Parte 4 lista o que o motor ainda não faz.
+- **Quando o usuário corrigir algo:** registrar pela Parte 5.
 
-- **Narração expressiva (colchetes/tags):** testada em 13/12/2026 no Google AI Studio e descartada pelo usuário (ficou ruim). Padrão continua: roteiro limpo + instrução de estilo base, voz Puck.
+Referência visual aprovada: "O episódio proibido" v3 (10/12/2026), com o ritmo de 12/12 e o motor v2 de 13/12.
 
-## Imagem
-- Ver "Ritmo e narrativa visual" abaixo: a imagem muda a cada 1–2 s; nada parado por mais de 2 s.
-- Personagens e criaturas sempre originais, com roupas temáticas da série.
-- Elementos da obra são desenhos nossos.
-- Efeitos de luz lentos e suaves.
-- Cenas que soariam violentas ou estranhas viram piada visual.
-- Ver "Problemas recorrentes" e "Mapa de zonas".
+---
 
-## Ritmo e narrativa visual (aprovado em 12/12/2026)
-- **Mais trocas de imagem:** de 35 a 50 mudanças de enquadramento por vídeo (uma a cada 1–2 s), **quase todas como movimento contínuo de câmera** (deslizar, aproximar, voar para o outro lado), com no máximo ~15 cortes secos por minuto. A maioria é barata: outro ângulo ou outra distância de câmera dentro do mesmo cenário, close de rosto na reação, close bem de perto no objeto-chave (o detalhe de que a fala trata), ângulo baixo ou inclinado nos momentos de tensão. Cenários novos só quando a história muda de lugar ou de tempo. O número de quadros não muda, então o render não fica mais demorado. Os cortes continuam com a transição suave de ~0,25 s (12b).
-- **Abertura:** continua com o título. Quando o tema permitir, o primeiro quadro já mostra o personagem fazendo a ação estranha da frase de gancho, junto com a frase forte.
-- **Cenário de explicação:** quando a narração explica um mecanismo, número ou bastidor, o vídeo vai para uma cena de "explicação": corte em raio-X, corte em camadas com rótulos, interior de máquina, gráfico em 3D ou a analogia mostrada literalmente em close. Depois volta para a cena principal no clímax.
-- **Luz marcando os atos:** dia claro na apresentação; pôr do sol quente quando o personagem ou a situação entra em queda; noite azul no clímax e na explicação; volta à luz quente na recompensa final, se couber. A troca de luz acompanha a virada do roteiro, não acontece no meio de uma frase.
-- **Palavra gigante em camada:** os 2 ou 3 títulos do meio do vídeo podem virar uma palavra enorme dentro do cenário 3D, entre o fundo e o personagem, com o personagem cobrindo 10–25% das letras (nunca um dígito ou letra que mude o sentido). É a única palavra grande do plano.
-- **Um destaque por plano (em teste):** personagem principal nítido e colorido; fundo levemente mais apagado (menos saturação e contraste); no máximo 3 cores fortes por plano. Testar no próximo vídeo antes de virar regra.
-- **Batidas automáticas:** depois do `timing.py`, um script divide a narração em batidas (pausa > 0,25 s, pontuação forte ou ~2,7 s de fala) e gera o rascunho do plano com a troca de imagem na primeira palavra de cada batida e 2 a 4 acontecimentos por frase. O texto entregue para o Google AI Studio já sai com um parágrafo por batida, para as pausas da voz caírem nos cortes.
-- **Prévia por plano:** antes do render completo, uma prancha com início, meio e fim de cada plano (além da folha de quadros), para ver se a entrada, a permanência e a saída contam a ideia.
-- **Cenas repetidas:** antes do render, comparar os quadros do vídeo novo com os vídeos já entregues; cenário + ângulo muito parecidos com outro vídeo são trocados (originalidade na produção em massa).
-- **Mantidos como antes (decisão do usuário):** estrutura do roteiro do prompt mestre, final com "COMENTA AÍ" e narração no ritmo atual do Puck.
+## Parte 1 — Valores fixos
 
-## Visual v2 (aprovado em 13/12/2026)
-Metas medidas no canal de referência (estudo do repositório Animated-23D-Xavier, MIT) e implementadas no motor v2
-(`engine.js`, `camera.js`, `main.js` do kit). Conferir sempre com `python3 tools/lookmatch.py frames` antes de entregar.
-
-**Cor e luz**
-- Brilho médio (fora da faixa da legenda) entre 0,36 e 0,54; saturação mediana 0,38–0,65; pretos levemente quentes, nunca azul-preto; branco até ~0,9.
-- Presets de luz medidos em `LOOKS` (engine.js): `day` (céu #5e93d9 → horizonte #b8d0ec), `golden` (sol baixo de contraluz, horizonte pêssego, sombras violeta, nunca marrom), `night` (azul vivo, não quase preto), `interiorWarm`, `interiorNight`. Use `{ ...LOOKS.day, shadowSize: 12 }` nos LIGHTS da história.
-- Nada de fundo preto vazio ("palco" escuro): todo plano tem cenário de verdade, com céu ou parede pintada.
-- Cenários com cores saturadas e variadas (tijolo, creme, ocre, rosa, menta); prédios do kit tingidos com paleta (`color.lerp(cor, 0.55)`), nunca cinza puro.
-
-**Personagens**
-- Os cartões de personagem recebem a luz da cena: tom da luz, sombra suave do lado oposto ao sol e borda dourada no pôr do sol (automático para cartões de pessoa; `lit: false` desliga; `glow: true` faz o cartão brilhar e gerar bloom).
-- Proporção já no padrão medido: cabeça levemente mais larga que alta (0,94), 3,5 cabeças de altura, corpo de feijão, pernas e braços finos de traço.
-- Piscadas a cada 0,5–2,3 s com formato de 4 quadros (meio, fechado, fechado, meio): `blinkAt(f, seed)` de camera.js.
-- Caminhada: passo de 9–12 quadros, balanço de 3–7% da altura, pé de apoio parado no chão (`walkCycle`). Gestos com preparo e exagero (`gest`), caindo 0–3 quadros antes da palavra.
-
-**Contorno e profundidade**
-- Contorno do cenário quase preto, ~5 px perto e ~3 px longe (em 1080), também nas dobras a partir de ~35°. Personagens nunca recebem o contorno do mundo.
-- Desfoque de fundo em ~1/3 do vídeo (planos médios e fechados), no formato de lente real: cresce atrás do assunto e satura; objetos bem à frente do assunto também desfocam (primeiro plano em ~20% das cenas). Títulos e o plano do personagem ficam sempre nítidos.
-- Névoa = cor do horizonte; brilho (bloom) só em lâmpada, lua, sol, fogo e telas (`glow()` no mundo, `glow: true` em cartões).
-
-**Câmera**
-- Quase sempre em movimento (~65% dos quadros): nas pausas, aproximação lenta e contínua (0,15–0,35% por quadro); nas palavras de impacto, ~0,6%/quadro por ~35 quadros.
-- Movimentos simétricos e suaves de 18–40 quadros (`glide`), nunca solavancos de 3 quadros; inclinação de 4–8° nos momentos fortes.
-- Troca de lugar de preferência como um voo contínuo (`via` em `shotCam`); corte seco só em salto grande de lugar ou tempo.
-- Impacto: tremor de 7 quadros que troca de lado a cada quadro (`KICKS`). Nada de câmera na mão.
-- Desfoque de movimento automático nos movimentos rápidos (obturador 0,35, máximo ~22 px); títulos presos à câmera nunca borram; nada de borrão através de um corte.
-
-**Formato final**
-- Render em 1080×1920 (`node render.mjs frames "0-N"`, sem `SCALE`). O 2K (`SCALE=1.3333`) e o antisserrilhado de 4 amostras foram revertidos em 13/12/2026: deixavam o render ~2,6× mais lento sem diferença visível no celular (o contorno já esconde o serrilhado). Só usar 2K se o usuário pedir.
-
-## Títulos na tela (padrão obrigatório)
-- **Quantidade:** além do título de abertura e do "COMENTA AÍ", só 2 ou 3 títulos no meio do vídeo, nos números ou palavras mais fortes. O resto fica por conta da legenda.
-- Fonte Anton, caixa alta, **amarelo #ffd43b** com contorno escuro, todos do mesmo tamanho; a fonte diminui sozinha se o texto for largo demais.
-- **Centralizados e presos à câmera** (não ao cenário), sempre na mesma altura (cerca de 17% do topo); uma segunda linha logo abaixo quando houver dois títulos juntos.
-- Nunca cortados nem por cima de outro texto, rosto ou assunto; se colidir, move-se o elemento do cenário, não o título.
-- Exceções: o número do gancho de abertura pode ser maior; texto que faz parte da cena (relógio, placar) pode ter outra cor, mas fica na mesma faixa.
-- **"COMENTA AÍ" final:** cerca de 1,75x o tamanho dos títulos, no centro da tela (cerca de 44% do topo), acima do personagem, com pulso leve; o que estava na tela sai quando ele entra.
-- Implementação: cartões de texto a 1 m da câmera ao longo do eixo de visão, com escala proporcional a tan(fov/2). Os títulos copiam a rotação da câmera (`face: true`); se só girassem no eixo vertical, ficariam achatados e menores quando a câmera olha para cima ou para baixo.
-
-## Acabamento visual (padrão do motor)
-- **Brilho (bloom) desligado por padrão:** ligado em todo o vídeo, deixa papel, telas e paredes claras com um brilho estranho e muda o visual aprovado dos vídeos anteriores. Liga só na cena que pede (fogo, magia, explosão) com `g.bloom = 0.35`; a compressão de realces só vale junto com o bloom.
-- **Desfoque de fundo:** em cerca de um terço do vídeo (planos médios e fechados de personagem), o fundo fica levemente desfocado e o foco no personagem; planos abertos e de cenário ficam nítidos. Em cada cena, ativar com `st.dof = true` (foco automático na distância do ponto que a câmera olha). O desfoque tem que ser **sutil**: o fundo continua legível (dá para reconhecer lojas, placas, objetos), só perde um pouco de nitidez. Desfoque forte embaça a imagem e parece erro. Padrão do motor: mistura máxima de 50%, desfoque pequeno e transição longa com a distância; não aumentar sem pedido do usuário.
-- **Primeiro plano:** em cerca de um terço das cenas, um objeto do cenário passa perto da câmera numa borda do quadro (galho, lanterna, quina de móvel), para dar profundidade, sem cobrir rosto, título ou legenda.
-- O motor atualizado fica no projeto mais recente; todo vídeo novo copia o motor de lá (cópias em `claude/engine.js` e `claude/main.js` neste projeto).
-- **Objetos 3D prontos (Kenney Nature Kit, CC0):** árvores, pedras, plantas, flores, troncos, cogumelos, barracas, cercas e pontes de verdade nos cenários, no lugar de formas simples. Carregados por `kit.js` (`loadKit` + `place`), com as cores convertidas para a paleta do canal e o mesmo sombreado e contorno do resto do mundo. Arquivos em `~/shorts/assets/kenney-nature/` (link `web/assets`); se a pasta sumir do espaço de trabalho, pedir ao usuário o `kenney_nature-kit.zip` de novo. Cópia do carregador em `claude/kit.js`.
-- **Kenney Retro Fantasy Kit (CC0):** muralhas, torres, ameias, casas de madeira e pedra, telhados, barris, caixotes, docas. Peças com textura (pedra, tábuas, telhado) em `~/shorts/assets/kenney-retro/`; o `kit.js` mantém a textura com filtro suave e clareia um pouco (padrão 1,25) para não ficar escuro no sombreado do canal. Bom para vilas medievais, castelos e cidades muradas.
-- Estruturas gigantes (muralha enorme, prédio colossal) não se montam empilhando peças modulares: o empilhado parece um prédio comum. Fazer um bloco grande com a textura do kit e usar as peças só no acabamento (ameias no topo, torres, portões).
-- Árvores e plantas feitas de planos com recorte de textura ficam ruins no nosso estilo; usar as árvores 3D do Nature Kit em qualquer cenário.
-- Texturas e modelos carregados de fora precisam terminar de carregar antes do primeiro quadro (carregamento com `await`); senão a superfície sai preta no render.
-- **Kenney City Kit Commercial (CC0):** prédios comerciais e arranha-céus em `~/shorts/assets/kenney-city/` para qualquer rua ou cidade; escala ~5–7.
-- **Kenney Furniture Kit (CC0):** mesa, cadeiras, estantes, livros, plantas, abajur, lixeira, tapete etc. em `~/shorts/assets/kenney-furn/` (os .glb ficam na pasta "GLTF format" do zip). Peças pequenas: escala ~2,2 para tamanho real; a origem fica num canto, então compensar a posição.
-- **Kenney Castle Kit (CC0):** torres, muralhas, portões, bandeiras, máquinas de cerco em `~/shorts/assets/kenney-castle/`. Cores em tom areia; em escala gigante as peças ficam lisas demais, então usar como acabamento (bandeiras, portões, torres menores). Algumas peças correm no eixo z: conferir a orientação antes de enfileirar.
-- **Biblioteca 2D v2 (gerada pelo usuário em 13/12/2026, substitui as anteriores):** em `~/shorts/assets/biblioteca-2d/` com `personagens/` (mangaká concentrado/frustrado/feliz, editor sério/apontando, garoto rival, garoto protagonista; ~1030 px de altura: bons em plano médio, evitar close de corpo inteiro), `expressoes/` (cabeça do mangaká: choque, riso, raiva, nervoso com suor, orgulho, tristeza) e `objetos/` (lâmpada, rascunhos amassados, carimbo RECUSADO, prancheta, lápis e borracha, revista genérica, troféu, yin-yang, balão de pensamento, setas vermelha/verde, explosão). Recortadas e sem halo. Entram pelo `sprites.js` (`loadSprites('./assets/biblioteca-2d/objetos/', [...])` + `sprite(nome, { h })`). Usar para objetos, adesivos, reações rápidas e figurantes; personagem principal que pisca, anda e fala continua desenhado em código, usando estas figuras como modelo de roupa e cor. Na v2 o protagonista tem cabelo loiro ondulado e o rival cabelo castanho, o que os afasta do Naruto e do Sasuke; a jaqueta laranja e a gola alta azul continuam lembrando, então evitar que os dois apareçam juntos em close como "os personagens da obra": usar como garotos genéricos ou como referência de cor.
-- Kits com textura de paleta (City e Castle usam um "colormap"): carregar com `{ nearest: true, bright: 1.05 }`; filtro suave mistura as cores vizinhas da paleta.
-- Cenários com natureza (lago, floresta, vila, campo) sempre usam o kit: chão com margem de grama sob as árvores (nada "plantado" na água), objetos grandes longe da câmera e pequenos perto.
-
-## Mapa de zonas da tela (vale para todo vídeo)
-Medido de cima para baixo, no quadro 1080x1920:
-- **0–12%:** livre (barra do TikTok).
-- **12–25%:** faixa dos títulos. Nenhum outro texto ou rosto aqui.
-- **25–66%:** assunto principal, rostos e efeitos grandes. Um rosto nunca passa dos 66%, senão a legenda cobre a boca.
-- **~44%:** "COMENTA AÍ" no final; nesse momento o rosto do personagem fica abaixo dele (entre 52% e 64%).
-- **68–75%:** legendas palavra por palavra. Daqui para baixo, só corpo, chão e cenário.
-- **Bordas laterais:** nada importante a menos de 5% da borda.
-A câmera é sempre ajustada para respeitar essas zonas.
-
-## Problemas recorrentes: causa e solução
-Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como evitar**.
-
-### 1. Texto cortado, colado na borda ou largo demais
-- **Causa:** texto posicionado no cenário 3D muda de tamanho e lugar com a câmera; o quadro vertical é estreito; cartões de texto baixos cortam acentos; frases longas passam da largura.
-- **Solução:** títulos presos à câmera, na faixa fixa de títulos; fonte que diminui sozinha quando o texto passa de ~87% da largura; cartões de texto com altura ≥ 1,6x a fonte; placas e textos do cenário sempre dentro da largura visível (meia-largura = d·tan(fov/2)·0,5625).
-
-### 2. Texto sobre texto, sobre rosto ou sobre o assunto
-- **Causa:** elementos posicionados um a um, sem reservar espaço na tela; títulos, placas, balões, legendas e personagens disputando a mesma faixa.
-- **Solução:** seguir o mapa de zonas (abaixo); um texto por vez em cada faixa (um sai antes do outro entrar); elementos do cenário se movem para liberar o título, nunca o contrário; todo texto do cenário é feito como cartão, para a checagem automática enxergar; texto pequeno extra só entra se não tocar em nada.
-
-### 3. Algo na frente do assunto, ou o assunto escondido
-- **Causa:** profundidade escolhida sem olhar a linha de visão da câmera; objetos com orientação errada; trajetórias que cruzam o espaço do assunto ou do texto.
-- **Solução:** assunto pelo menos 0,3 m à frente de qualquer objeto na direção da câmera; conferir para que lado cada objeto está virado; nada passa na frente de rosto ou de texto que está sendo lido; ícones e listas ficam em área livre, nunca em volta do corpo do personagem.
-
-### 4. Elementos flutuando ou sem apoio
-- **Causa:** a altura do objeto é ajustada à mão para caber no enquadramento.
-- **Solução:** todo personagem e objeto tem apoio visível (chão, mesa, mão, pedestal) ou é claramente um efeito; para enquadrar, move-se a câmera, nunca o objeto.
-
-### 4b. Objeto na mão que flutua ou atravessa móveis
-- **Causa:** o objeto segurado (pasta, revista, folha) é um cartão separado posicionado perto da mão; com o balanço do personagem, a câmera e a perspectiva, ele descola da mão ou entra na mesa.
-- **Solução:** objeto segurado é desenhado dentro do próprio cartão do personagem, preso no ponto da mão (`hold: 'folder' | 'mag' | 'sketch0'...`), e o personagem fica atrás da mesa com folga; nunca usar cartão solto para algo que está na mão.
-
-### 4c. Personagem deitado afundando no chão
-- **Causa:** o cartão gira em torno dos pés; deitado, metade do corpo fica abaixo do piso.
-- **Solução:** ao deitar, subir o personagem na altura de meio corpo (≈ 0,12–0,2 m na escala usada) e manter a sombra no chão.
-
-### 5. Elementos 2D atravessando 3D, ou câmera dentro de objetos
-- **Causa:** personagens e adereços são planos que giram para a câmera e cortam o que está perto; o caminho da câmera passa por geometria.
-- **Solução:** folga de 0,15 m entre cartão e superfície 3D; adereços presos a objetos 3D fazem parte do próprio objeto; câmera a 1,5 m ou mais de qualquer objeto durante todo o movimento.
-
-### 6. Partes cortadas e assunto na borda
-- **Causa:** o desenho passa da área do cartão; o assunto fica perto da borda do quadro.
-- **Solução:** partes que saem do corpo (rabo, capa, armas, efeitos) cabem dentro do cartão; o assunto principal aparece inteiro, com 5% de margem; se não couber, afastar a câmera.
-- **Pedaços soltos na borda:** grupos ao lado do foco da cena (multidão, adereços) não podem aparecer como cabeças ou cantos cortados na borda enquanto a câmera mostra outra coisa; posicionar o grupo fora do quadro e levar a câmera até ele, ou mostrar o grupo inteiro.
-
-### 7. Pisca-pisca e tremor
-- **Causa:** duas superfícies no mesmo plano alternam a cada quadro; luzes rápidas viram estrobo; tremor de câmera em cena calma parece defeito.
-- **Solução:** nenhuma superfície coplanar (folga ≥ 0,02 m); mudanças de luz lentas e suaves; tremor só em impacto forte.
-- **Sombras serrilhadas e piscando em cenários grandes com sol baixo (muralhas, casas, topo de muro):** o mapa de sombras não tem resolução para áreas enormes e gera listras que mudam a cada quadro. Nesses cenários, desligar a sombra do sol (`noShadow: true` na luz) e deixar só a sombra suave sob os personagens; em cenas pequenas a sombra continua.
-
-- **Contornos tremulando em peças de kit vistas de perto:** alguns modelos prontos (ameias, grades) têm faces sobrepostas por dentro; o contorno preto calculado sobre elas muda a cada quadro e parece uma sombra tremendo. Peças que ficam perto da câmera por muito tempo (parapeito atrás do personagem) são refeitas com caixas simples; o kit fica para o fundo. Conferir com a diferença entre dois quadros seguidos: só o que se move de propósito pode aparecer.
-
-### 8. Efeitos fracos ou "feios"
-- **Causa:** efeito feito com uma forma geométrica simples (círculo, faixa, triângulos), parado e sem interação com a cena.
-- **Solução:** todo efeito tem camadas (borda escura, meio, brilho claro), movimento próprio a cada quadro, partículas (faíscas, gotas, poeira), brilho em volta e reação do cenário (luz, cor, tremor leve); efeitos de criaturas têm volume, sombreado e detalhes na cabeça; efeitos que saem do personagem vão na diagonal e deixam o rosto livre, com folga de 0,3 m de qualquer personagem; aura é brilho suave, nunca forma sólida.
-
-### 8b. Objeto-chave mal desenhado ou repetitivo
-- **Causa:** o objeto que representa a obra (página de mangá, revista, carta) feito às pressas com traço tosco, e usado voando de um lado para o outro em várias cenas.
-- **Solução:** o objeto central do vídeo recebe desenho caprichado (página com quadros, retícula, onomatopeia, personagem nosso bem resolvido) e aparece parado, firme na cena; movimento só quando conta algo (entrar na banca, sair da pasta), e no máximo uma vez.
-
-### 8c. Ação genérica ou desenhos internos pobres
-- **Causa:** reaproveitar uma pose pronta que não combina com o assunto (personagem digitando quando o tema é desenhar) e desenhos dentro de folhas, telas e quadros feitos com boneco de palito.
-- **Solução:** o personagem faz a ação real do tema (animador com lápis na mesa de luz, cozinheiro mexendo a panela...). Tudo que aparece "desenhado" dentro da cena (página, tela de TV, quadro) usa personagem do nosso traço, com cor, fundo, linhas de movimento e detalhes; nunca boneco de palito. Tela que é o gancho ocupa boa parte do quadro, inteira, com animação rica antes de pausar.
-
-### 8d. Dinheiro sem impacto
-- **Causa:** moedinhas pequenas para representar valores grandes.
-- **Solução:** valores grandes viram gráfico de crescimento (um lado disparando, outro parado) e sacos de dinheiro com cifrão; moedas só para "pingar" o pouco que sobra.
-
-### 9. Cenas literais ou sem vida
-- **Causa:** a ideia é mostrada como objeto solto (mãos soltas, ícone parado) em vez de uma ação.
-- **Solução:** sempre que possível, o personagem faz a ação, com expressão e reação (suor, olhos fechados, susto), e os objetos respondem (acendem, se mexem, voam); ideias abstratas viram metáfora visual ou piada.
-
-### 10. Detalhes que se leem errado
-- **Causa:** detalhes pequenos desenhados sem conferência no tamanho real; objetos do mundo real que se movem de forma impossível.
-- **Solução:** sem adereços ambíguos (mão vazia é melhor que objeto que não se lê); roupas coerentes com o papel do personagem; cada quadro de tirinha legível sozinho; objetos reais se movem como na vida real; elementos girando em conjunto são posicionados pelo ponto de giro (ex.: cruzamentos centralizados); texto no chão virado para a câmera; uma palavra só por placa.
-
-### 11. Semelhança com personagens protegidos
-- **Causa:** pedido de semelhança direta com personagens ou objetos famosos.
-- **Solução:** cor parecida pode; silhueta, cabelo marcante, uniforme icônico, símbolos e objetos-assinatura não; elementos da obra (armas, flores, símbolos, revistas, prêmios) sempre desenhados por nós.
-
-### 12. Áudio
-- **Trilha com cortes ou buracos.** Causa: uma camada termina antes da próxima começar (silêncio curto a cada compasso), troca de faixa no meio, cortes sem fade. Solução: uma música contínua em andamento fixo, com camadas que se sobrepõem; fade ≥ 20 ms em todo som; a trilha nunca fica abaixo de −35 dB antes do fade final.
-- **Transições bruscas.** Causa: volume da música mudando em menos de 1 s, batidas secas nas viradas, whooshes altos. Solução: toda mudança de volume da trilha com rampa ≥ 1,5 s (inclusive a volta depois de uma pausa, que costuma ficar curta demais); quedas até ~35% no máximo; viradas com som suave (drone) em vez de pancada. Nada de whoosh de ruído chiado ("fráá") nas transições: o usuário acha estranho; usar um swell suave e tonal (notas quentes com um sopro abafado), baixo. O mesmo vale para vento e ambiente de ruído contínuo (vento no alto do muro, multidão): ou bem baixo e abafado, ou nenhum.
-- **Trechos da narração mais altos que o resto.** Causa: a própria gravação varia e o limitador achata. Solução: ajuste suave só de volume no trecho, com curva de entrada e saída (~0,3 s), nunca degrau liga/desliga, sem mexer no tempo.
-- **Efeito sonoro adiantado em relação à animação.** Causa: sons espaçados por igual enquanto a animação acelera ou desacelera (curva suave), sons marcados no primeiro quadro do plano sem contar a transição de entrada, e som de impacto antes do movimento chegar ao ponto. Solução: calcular o quadro de cada som pela mesma curva da animação (um som quando cada peça aparece), começar depois da transição (~8 quadros) e pôr o impacto no quadro em que o movimento chega.
-- **Final esquisito.** Causa: som agudo (sino) no "COMENTA AÍ" e música apagando num tempo diferente da imagem. Solução: no final só um toque grave e suave, e trilha e efeitos apagam junto com o fade da imagem.
-- **Legenda ou imagem fora do tempo da fala.** Causa: o alinhamento automático erra em trechos rápidos ou com várias frases num só bloco de voz. Solução: conferir esses trechos pelas pausas reais da voz e mover legendas, textos e efeitos sonoros junto.
-- **Início acelerado.** Só se o usuário pedir: desacelerar o trecho e reajustar imagem e legendas.
-- **Trilha acelerada demais.** Causa: andamento alto (acima de ~110 BPM) somado a uma narração já rápida deixa o vídeo cansativo. Solução: trilha por volta de 96 BPM, com poucas notas por compasso; acelerar só se o tema pedir e o usuário aprovar.
-
-### 12b. Ritmo acelerado demais na imagem
-- **Causa:** cortes secos a cada 3–4 s, flash branco em quase todo corte, tremores de câmera, elementos que surgem rápido demais, fundo de raios girando rápido e movimentos de câmera curtos e fortes.
-- **Solução:** transição suave de cerca de 0,25 s nos cortes (dissolve); flash só na virada principal; tremor só em impacto forte; elementos entram em ~0,5 s; fundos animados giram devagar; movimentos de câmera longos e suaves.
-
-### 13. Capas
-- **Causa:** o quadro tirado do vídeo tem títulos do vídeo ou o assunto na parte de cima, onde entra o texto da capa.
-- **Solução:** fundo da capa renderizado à parte, sem títulos do vídeo e com a câmera reposicionada para o assunto ficar na metade de baixo (`NOHUD=1` e `CAMOVR` no render); a principal é sempre a mais chamativa (etiqueta vermelha + palavra de impacto em amarelo).
-
-### 14. Objeto 3D atravessando parede, móvel ou chão, ou flutuando
-- **Causa:** modelos prontos (Kenney e outros) têm a origem num canto ou num ponto qualquer, não no centro nem na base; a posição é chutada pelo número e não pelo tamanho real; objetos colocados sobre móveis, pistas ou calçadas sem medir a altura da superfície (tampo, assento, asfalto).
-- **Solução:** posicionar todo modelo pela caixa medida (`fit(nome, cx, y, cz, escala, giro)` no world.js: centraliza pela caixa e apoia a base na altura pedida) e conferir com `node tools/bbox.mjs`, que lista a caixa de cada peça: nada passa da parede, nada se sobrepõe, nada fica no ar. Objeto sobre superfície usa a altura medida dela (tampo da mesa, assento, pista de 8 cm da estrada da Kenney); se a caixa inteira engana (gaveta, encosto), medir só os vértices da parte de cima. Adereços montados com caixas são uma peça organizada (base no chão, partes alinhadas), longe de outros móveis e fora do tapete.
-
-### 15. Personagem 2D dentro de móvel ou sem apoio na pose
-- **Causa:** o cartão do personagem é um plano; quando ele senta, deita ou fica ao lado de um móvel, o plano corta o móvel. Personagens gigantes (monstros, robôs) colocados sem medir o piso ficam acima do chão.
-- **Solução:** sentado = cartão na frente do assento, com os pés no chão; nunca dentro do sofá ou da cadeira. Se o móvel continuar atrapalhando, trocar a cena por uma pose em pé (mais robusta). Gigantes têm os pés no nível medido do piso e sombra no chão. Objeto que o personagem usa (lâmpada de ideia, revista, pasta) é desenhado no próprio cartão, preso na mão, perto do rosto.
-
-### 16. Anatomia quebrada em poses de ação (perfil, exercício, corrida, luta, deitado)
-- **Causa:** juntas posicionadas à mão, quadro a quadro; cabeça encostada ou afundada no tronco; braços e pernas mudando de tamanho ao longo do ciclo; joelho ou cotovelo dobrando para o lado errado (direção do cálculo de junta trocada); braço e perna do mesmo lado indo juntos; poses deitadas com partes soltas; cabelo desenhado como forma fixa que não acompanha a cabeça.
-- **Solução:** braços e pernas com comprimento fixo e junta calculada (`ik`), com regras de direção: joelho para a frente, cotovelo da corrida com o antebraço para a frente, braço oposto à perna. Cabeça em cima do tronco, com a distância do pescoço. Cabelo como uma "touca" que segue o crânio. Antes do render, rodar `node tools/pose_check.mjs` (aponta cabeça afundada, membro esticando ou encolhendo, junta invertida, pé fora do chão ou atravessando, mão dentro da cabeça) e olhar a prancha de poses (`web/cardtest.html` + `tools/cardshot.mjs`). Todo boneco novo registra as juntas em `EXJ` para entrar na checagem. Preferir poses em pé para reações; deitado só quando a fala exigir. Braço perto da cabeça (mãos atrás da nuca) funde com o pescoço: usar outra posição de braço.
-
-### 17. Correção que estraga o que já estava aprovado (regressão)
-- **Causa:** ao corrigir um item, outros que não foram citados são mexidos junto (geometria compartilhada, ajuste de câmera, regra automática "consertando" algo aprovado); pedido de "mudar a cor" tratado como troca de peça; refazer do zero o que o usuário pediu para manter.
-- **Solução:** mudar só o que foi pedido. Depois de cada correção, olhar de novo as cenas já aprovadas que usam o mesmo código (folha de quadros de antes e depois). "Só a cor" muda só a cor; estrutura, peças e detalhes (faixas, botões, casaco) continuam. Quando uma checagem automática pedir mudança em algo aprovado, afrouxar a checagem, não o desenho. Quando o usuário pedir "como estava na versão X", copiar a geometria e a câmera daquela versão (guardar sempre o código das versões entregues).
-
-### 18. Movimento grande atravessando o cenário (arremessos, voos, quedas)
-- **Causa:** trajetória calculada sem olhar o que está no caminho; o objeto voa para dentro de prédios, paredes ou do chão.
-- **Solução:** a trajetória passa por um corredor livre (rua até o horizonte, céu aberto); a câmera vira para acompanhar e o objeto some ao longe (com um brilho, se couber). O personagem atingido reage no lugar por alguns quadros antes de sair (o impacto precisa ser visto).
-
-### 19. Sinais e efeitos desalinhados do personagem ("?", "!", balões, suor, estrelas)
-- **Causa:** posição chutada; o desenho do personagem não fica exatamente no centro do cartão; altura diferente a cada cena; sinal saindo da tela.
-- **Solução:** "?" e "!" centrados logo acima da cabeça (topo da cabeça medido na imagem, com a mesma correção de centro em todo o vídeo); balão de pensamento com o símbolo no centro da nuvem principal, logo acima da cabeça, fora da faixa de títulos; suor e estrelas encostados na cabeça; nada cortado na borda.
-
-### 20. Assunto cortado no enquadramento em poses largas ou em movimento
-- **Causa:** a câmera é ajustada para o personagem em pé; poses deitadas, abdominais, flexões e personagens entrando de lado são mais largas; câmeras que deslizam mostram cortes só no início ou no fim do plano.
-- **Solução:** medir a largura da pose e afastar a câmera até caber (meia-largura visível = d·tan(fov/2)·0,5625); olhar início, meio e fim de cada plano (prévia por plano), não só o meio; o `qa_layout.mjs` aponta `LADO` e `BORDA`. Em close, pode cortar o corpo, nunca a cabeça.
-
-### 21. Elementos da história que não se leem
-- **Causa:** versões de um desenho que mudam detalhes pequenos demais; etiquetas e textos sobrando; objetos temáticos reduzidos a texto; roupa temática igual demais ou diferente demais do pedido.
-- **Solução:** cada versão muda algo visível de longe (cabelo comprido x curto, idade, roupa) e o detalhe citado na fala aparece com clareza; etiqueta só quando conta algo; objeto temático com detalhes do tema (ninja: kunai, fumaça, selo); quadro de cavalete é cartão plano à frente do suporte; pilhas de livros em 3D, crescendo uma peça por vez dentro do tampo. Personagem temático pode ter cabelo de arquétipo e cores próximas da obra quando o usuário pedir (ninguém é nomeado), mas sem símbolo ou acessório-assinatura. Roupa a partir de foto de referência copia corte e cores. Em roupa escura, detalhes (botões, faixas) usam cor clara para aparecer.
-
-### 22. Gestos e interações que soam estranhos
-- **Causa:** gestos genéricos ou forçados (dedo apontado para a lente, insistência mostrada com objeto solto).
-- **Solução:** interação com o espectador com gestos naturais (acenar, mão levantada, sorriso olhando a câmera); bronca com cara séria, punho balançando, balão de grito curto e marca de raiva, abaixo da faixa de títulos.
-
-### 23. Etapas de acabamento rodando sobre quadros errados
-- **Causa:** a transição (dissolve) e a montagem rodaram antes do render terminar (espera por tempo, não pelo fim do processo); em re-render parcial, a transição usou os backups antigos (`frames/_orig`) e trouxe de volta a imagem velha.
-- **Solução:** esperar a linha `DONE` do render e conferir que o número de quadros é N antes de `dissolve.py` e `finish.sh`. Em re-render parcial, apagar os backups `_orig` dos quadros re-renderizados antes do dissolve.
-
-### 24. Mudança grande de estilo ou de tecnologia sem amostra aprovada
-- **Causa:** apostar numa troca grande (personagem 3D, narração expressiva, 2K, kit novo) direto no vídeo, ou usar código de terceiros sem ver a licença.
-- **Solução:** testar num trecho de ~10 s, comparar com a referência e só adotar depois da aprovação; se não aprovar, voltar ao padrão sem mexer no resto. Antes de usar código ou modelo de terceiros, ler a licença: o canal é monetizado, então só serve MIT, CC0 ou equivalente (ex.: OpenPose descartado por ser só para pesquisa não comercial).
-
-### 25. Narração: pronúncia errada e regravação
-- **Causa:** o TTS lê nomes estrangeiros pela grafia ("saSSUKE"); narração regravada depois do vídeo pronto muda o tempo de tudo.
-- **Solução:** no texto para o TTS, escrever o nome como se fala ("Sáske"), mantendo a grafia certa na legenda. Regravação: não refazer o plano; rodar `timing.py` na voz nova, montar `work/remap.json` (início e fim de cada frase nas duas vozes) e fazer a história e os efeitos lerem o tempo por essa tabela (`toPlan`, `fr()`); recalcular os cortes do dissolve e completar a voz com silêncio até a duração do vídeo antes da mixagem.
-
-### 26. Abertura e trechos que o usuário pede para manter
-- **Causa:** a regra geral (ex.: "nada de fundo escuro", "abertura com título") é aplicada por cima de uma decisão do usuário.
-- **Solução:** pedido explícito do usuário vale mais que a regra geral: refazer igual ao aprovado (mesma composição, câmera e texto) e anotar a exceção.
-
-### 27. Mascote, criatura ou objeto que imita algo conhecido sem copiar
-- **Causa:** o roteiro cita um personagem pelo nome, mas o desenho genérico não lembra a obra (o público não liga a cena à fala), ou o desenho fica perto demais do original.
-- **Solução:** cores fiéis à obra, forma própria (silhueta, rosto e acessórios nossos); acessório icônico só com as cores e sem logo/símbolo. A base do desenho coincide com a base do cartão e o apoio faz parte do corpo (sem pezinhos soltos colados embaixo); conferir a criatura sozinha numa prancha antes do render, em pé no chão, numa mesa e num degrau.
-
-### 28. Texto e figuras desalinhados dentro de balões e cartões
-- **Causa:** o conteúdo do cartão (título, figuras) é posicionado pelo canto, sem considerar a forma irregular do balão; o balão é posicionado pela base no cenário sem olhar o quadro.
-- **Solução:** dentro do cartão, título e figuras centralizados na área útil do balão, com pelo menos 10% de margem da borda; no cenário, o balão fica centralizado no quadro, logo acima de quem pensa e abaixo da faixa dos títulos (até ~25% do topo); conferir o cartão isolado numa prancha.
-
-### 29. Quadro parado no fim de um movimento de câmera
-- **Causa:** a câmera termina um deslize longo sem aproximação lenta depois (push 0) numa cena sem personagem se mexendo; o verificador acusa quadro congelado.
-- **Solução:** todo movimento de câmera termina com aproximação lenta (push 0,0015–0,003) até o fim do plano; cenas só com objetos precisam de algum movimento próprio (brilho, partícula, balanço).
-
-### 30. Estudantes sem uniforme escolar
-- **Causa:** crianças e jovens em cena de escola desenhados com roupa genérica (camisa branca), que não lembra o colégio dos animes.
-- **Solução:** só quando os figurantes forem estudantes: uniforme escolar japonês preto (botões dourados nos meninos, lenço vermelho nas meninas). Os outros figurantes seguem com roupas variadas, como antes.
-
-### 31. Personagem feminina que parece homem
-- **Causa:** o boneco base (corpo de feijão, cabelo curto, calça) é igual para todo mundo; sem sinais claros, a personagem feminina parece masculina.
-- **Solução:** personagem feminina com pelo menos dois sinais visíveis de longe: cabelo comprido ou rabo de cavalo (`longHair`, `ponytail`, `hairTie`) e saia com blusa (`skirt`, pernas no tom da pele com `legCol`). Conferir numa prancha de personagens antes do render; o vestido inteiriço (`dress`) vira um saco e não serve.
-
-### 32. Cartão que não mostra o estado novo (carimbo, texto, troca de imagem)
-- **Causa:** o motor reaproveita o desenho de um cartão quando a chave é a mesma; arredondar o progresso (ex.: `Math.round(t * 12)`) faz o quadro quase final e o final terem a mesma chave, e o estado novo (carimbo, número) nunca é desenhado.
-- **Solução:** a chave do cartão inclui todo estado que muda o desenho (ex.: `+ (t >= 1 ? 's' : '')`); conferir o último quadro de cada animação de cartão.
-
-### 33. Elemento explicativo flutuando por cima de outros objetos
-- **Causa:** cartões de explicação (contas, listas, "3 historinhas") colocados soltos no meio da cena, cruzando torres, móveis e TVs.
-- **Solução:** colocar a explicação numa superfície livre (parede, quadro, mesa vazia), centralizada, e levar a câmera até ela; nada atrás ou na frente do cartão no enquadramento.
-
-### 34. Efeito "incompleto" desenhado pela metade
-- **Causa:** para mostrar que uma técnica ou objeto não ficou pronto, a imagem foi cortada ao meio (meia esfera, meio objeto), o que parece erro de render.
-- **Solução:** mostrar a falha em movimento: o efeito se forma, treme e se desfaz (faíscas, fumaça, perde o brilho). Para "nunca terminado", mostrar a peça inteira com o que faltou apagado ao redor.
-
-### 35. Mão de close feia ou desalinhada com o braço
-- **Causa:** mão desenhada à mão livre com dedos de formato errado; pulso fora do centro do punho da manga.
-- **Solução:** usar o traço dos modelos de mão do canal (palma arredondada, quatro dedos com comprimentos reais, polegar ao lado, contorno grosso) e encaixar o pulso exatamente no centro do punho; conferir a junção em close antes do render.
-
-### 36. Objeto "segurado" com a mão por dentro
-- **Causa:** o objeto foi desenhado centrado no ponto da mão, então a mão aparece dentro do balão, da bola ou da esfera.
-- **Solução:** a mão fica por baixo, aberta e virada para cima, e o objeto apoiado em cima dela (a base do objeto toca a palma).
-
-### 37. Ação a dois explicada com braços longos e confusos
-- **Causa:** dois personagens de corpo inteiro tentando segurar a mesma coisa; os braços cruzam e não se entende quem faz o quê.
-- **Solução:** cortar para um close das mãos com a ação dividida (ex.: uma mão gira por baixo, duas mãos seguram pelos lados) e rótulos curtos na tela ("GIRA", "SEGURA").
-
-### 38. Braço fino de traço em personagem de corpo inteiro
-- **Causa:** braço desenhado como linha fina; cruza o corpo e parece um fio.
-- **Solução:** braço de manga grossa na cor da roupa, punho de outra cor e mão redonda (como no modelo de braços do canal), nos dois braços (`sleeve: true` e `cuff` na roupa do personagem).
-
-### 39. Personagem que "explica" apontando para a câmera
-- **Causa:** pose de apontar para frente, que fica estranha e não mostra o assunto.
-- **Solução:** o personagem fica ao lado de um quadro com o assunto desenhado e aponta com uma vareta; o carimbo ou o destaque cai no quadro.
-
-### 40. Projétil que contorna ou atravessa o cenário
-- **Causa:** objeto arremessado com trajetória que passa por trás de morro ou árvore, ou explosão escondida atrás do relevo.
-- **Solução:** escolher um caminho livre: ou o objeto bate visivelmente num obstáculo, ou vai para uma área aberta à frente do relevo e explode ali, com a explosão inteira à vista (câmera alta sobre as árvores).
-
-### 41. Narração acelerada e imagem fora do tempo
-- **Causa:** voz gerada em ritmo acelerado e eventos posicionados por estimativa dentro das frases.
-- **Solução:** instrução de voz com "ritmo médio e bem claro, sem pressa"; marcar o início de cada frase pelas pausas reais do áudio e posicionar cada troca de cena no início da frase e cada efeito na palavra; voz 0,1 s depois da imagem. Se o áudio for trocado, realinhar frase por frase (não esticar tudo igual).
-
-### 42. Final que corta logo depois do "Comenta aí"
-- **Causa:** o vídeo termina junto com a última palavra; o público não tem tempo de pensar na resposta.
-- **Solução:** segurar 2,5–3 s depois do "Comenta aí", com a imagem final animada e a trilha seguindo, e só então escurecer.
-
-### 43. Setas de explicação fora do centro e com cores misturadas
-- **Causa:** setas de giro desenhadas acima do ponto da ação e cada uma de uma cor sem significado.
-- **Solução:** centralizar as setas no ponto onde a ação acontece (ex.: no centro da palma, onde a esfera se forma) e usar a cor do efeito em tons da mesma família.
-
-## Conferência (obrigatória antes de cada entrega)
-1. **Checagem automática de layout:** `node qa_layout.mjs 3` dentro do projeto (script em `~/shorts/qa_layout.mjs`; cópia em `claude/qa_layout.mjs`). Aponta `CORTE` (texto saindo do quadro), `TEXTO` (textos sobrepostos), `TEXTxPERS` (texto sobre personagem), `BORDA` (assunto cortado na borda) e `FLUTUA` (personagem sem apoio). Tudo é corrigido ou justificado antes do render final.
-2. **Folha de quadros** a cada 1,5 s (e a cada 0,5 s nos movimentos rápidos de câmera), conferindo os grupos 3, 5, 8, 9 e 10 e o mapa de zonas.
-3. **Efeitos em tamanho grande:** cada efeito principal é olhado de perto; se parecer forma geométrica, refazer antes do render.
-4. **Pisca-pisca:** diferença entre quadros consecutivos nas cenas paradas (pico isolado = superfícies coplanares).
-5. **Áudio:** trilha sem buracos (nunca abaixo de −35 dB antes do fade), mudanças de volume com rampa ≥ 1 s, música a −6 dB da voz, volume final em torno de −14 LUFS.
-6. **Arquivo final:** sem quadros congelados ou pretos; render terminado (`DONE`, N quadros) antes do dissolve e da montagem (grupo 23).
-6b. **Modelos e poses:** `node tools/bbox.mjs` (grupo 14) e `node tools/pose_check.mjs` (grupo 16).
-6c. **Regressão:** depois de cada correção, folha de quadros das cenas já aprovadas que usam o mesmo código (grupo 17).
-6d. **Formato de entrega:** render em 1080×1920, sem `SCALE` (ver Formato final); se algum render sair em 2K por engano, reduzir para 1080×1920 no acabamento. Arquivo final sem quadro congelado (grupo 29).
-7. **Rodadas de melhoria (2 a 3, antes do render completo):** medir com `tools/lookmatch.py` no tamanho final, corrigir só a maior diferença, registrar em `work/RODADAS.md` (antes/depois e o que não funcionou) e repetir até as metas fecharem ou a diferença restante não ter solução em código.
-8. **Revisão independente:** antes de entregar, um agente separado (que não fez o vídeo) recebe a folha de quadros e este documento e aponta o que fere as regras; os pontos válidos são corrigidos antes da entrega.
-
-## Legendas
-- Sempre presentes, de 1 a 2 palavras por vez, em fonte Poppins Bold branca com contorno escuro, **menores e mais discretas** que no padrão anterior (cerca de 70% do tamanho antigo), para não competir com a imagem.
-- Cada bloco entra com um leve "pop"; sem destaque amarelo na palavra (legenda toda branca).
-- Números aparecem em algarismos (685, 1997, 220 MILHÕES); nomes não se partem ("VAZIO ROXO", "DEMON SLAYER").
-- Posição um pouco abaixo do meio da tela, longe dos botões do TikTok.
-
-## Áudio
-- Trilha sintetizada (sem direitos autorais) em 50% do volume da voz (−6 dB); efeitos nesse nível ou abaixo.
-- **Espaço para a voz:** a trilha passa por um corte suave nas frequências da fala (cerca de 300 Hz a 3,4 kHz) e evita mais de ~4 ataques por segundo, para a narração ficar clara sem mudar o nível de −6 dB.
-- **Efeitos variados:** cada repetição do mesmo efeito sai um pouco diferente (tom, duração, timbre), nunca o mesmo som copiado.
-- Transições de trilha com fade cruzado de cerca de 1 s; nada começa ou termina seco.
-- Efeitos com entrada e saída suaves, sem estalos; as batidas fortes ficam contidas.
-- A trilha some aos poucos no final; o volume final fica em torno de −14 LUFS.
-
-## Pacote de publicação
-1. **Capa** em duas opções (principal + alternativa), 1080x1920:
-   - Fundo: um quadro forte do próprio vídeo, com o topo livre para o texto (sem título do vídeo aparecendo no fundo).
-   - Padrão da principal: etiqueta vermelha (ex.: "HISTÓRIA REAL", "MISTÉRIO REAL") + título curto com a palavra de impacto em amarelo, bem maior e levemente inclinada.
-   - Título em Anton, caixa alta, branco com contorno escuro grosso e sombra; até 5 palavras.
-2. **Capa, legenda e hashtags** numa linha, neste modelo:
-   `Capa: O EPISÓDIO QUE FOI BANIDO · Legenda: 685 crianças no hospital por causa de um único episódio de anime. Você já conhecia essa história? 👇 · Hashtags: #anime #pokemon #porygon #otaku #curiosidadesanime`
-   - Mais duas opções curtas de capa para teste.
-
-## Comando "finalizar" e pastas
-Quando o usuário disser **finalizar**, gerar capas, legenda e hashtags e salvar:
-
-- **OneDrive** (`C:\Users\Luiz Felipe\OneDrive\Animezorde`): **tudo**, quando o computador estiver conectado. Se não estiver, o usuário sobe por conta própria.
-- **Google Drive** (`ANIMEZORDE › Vídeos Animados`): **tudo menos o vídeo**.
-
-| Pasta | Arquivo |
+### 1.1 Formato
+| Item | Valor |
 |---|---|
-| `Vídeos` (só OneDrive) | `<Título>.mp4` (só a versão final) |
-| `Áudios` | `Áudio - <Título>.wav` (a narração que o usuário enviou, na extensão original) |
-| `Capas` | `Capa principal - <Título>.png` e `Capa alternativa - <Título>.png` |
-| `Hashtags e Títulos` | `Hashtags e Títulos - <Título>.txt` (linha Capa · Legenda · Hashtags + opções extras de capa) |
+| Quadro | 1080×1920, 30 fps, render sem `SCALE`. O 2K foi revertido em 13/12/2026 (2,6× mais lento, sem ganho visível no celular); só com pedido do usuário. |
+| Duração | Narração + 2,5 a 3 s depois do "Comenta aí"; alvo de 70 a 80 s. |
+| Tamanho do roteiro | **195 a 220 palavras.** A voz Puck fala cerca de 170 palavras/min (medido em 11 narrações: de 163 a 186). |
+| Estilo | Personagens 2D em cartões com contorno, num mundo 3D colorido com contorno de nanquim e câmera sempre em movimento. |
+| Tempo de render | Cerca de 0,5 s por quadro em 1080 (vídeo de 80 s ≈ 20 a 25 min, em segundo plano). |
 
-- `<Título>` = título do vídeo como o usuário escreve, com acentos (ex.: `O Goku não nasceu no Japão`).
-- Google Drive: o conector aceita no máximo cerca de 7 MB por arquivo e não aceita referências de arquivos em /tmp (usar o diretório de trabalho).
-- Antes de salvar, listar as pastas: se o arquivo já existir, não duplicar; nunca sobrescrever sem pedir.
-- Terminar com um resumo curto do que foi salvo e onde.
+### 1.2 Roteiro e narração
+- **Estrutura:**
+  1. gancho de 0 a 2 s, sem saudação;
+  2. contexto em 1 ou 2 frases;
+  3. escalada com 2 a 4 momentos;
+  4. virada;
+  5. recompensa com pergunta e "Comenta aí".
+
+  Exemplos e variações em `roteiro.md`.
+- **Pontes entre parágrafos (família H):** nenhuma passagem abrupta. Vale para o gancho → 2º parágrafo, para a
+  entrada de uma explicação, de um personagem ou de uma informação nova. Cada parágrafo começa ligado ao anterior
+  por uma frase de ponte ou um conectivo. Nenhuma informação é "jogada seca".
+- **Escrita:** frases de 8 a 15 palavras; números por extenso no texto da voz. Nome estrangeiro é escrito como se
+  fala ("Sáske", "Kamerrameha", "Toriiáma"), com a grafia certa na legenda.
+- **Fatos:** verificados antes; lenda e boato são ditos como tal.
+- **Texto para o TTS:** parágrafos curtos, um por momento da história, separados por linha em branco, terminando
+  em "Comenta aí". Nunca um bloco único.
+- **Voz:** Google AI Studio, voz **Puck**, com a instrução de estilo:
+  `Narrador brasileiro empolgado, tom de conversa entre fãs de anime, ritmo médio e bem claro, sem pressa, pausas naturais no fim de cada frase, suspense na parte final`
+- **Gravação:**
+  - texto limpo, sem colchetes nem marcações (a narração expressiva foi testada em 13/12 e descartada);
+  - exportar sem música;
+  - se alguma palavra mudar na gravação, o usuário manda o texto final junto.
+- **Voz intocada:** a voz nunca é cortada nem acelerada (só com pedido); a imagem é que segue a voz. Na mixagem, a
+  voz entra 0,1 s depois da imagem (`mix.py`), e a legenda acompanha (`captions.py`).
+
+### 1.3 Ritmo, câmera e transições
+- **Trocas:** de 35 a 50 trocas de enquadramento por vídeo, uma a cada 1 a 2 s.
+  - A maioria é movimento contínuo de câmera, com no máximo 15 cortes secos por minuto.
+  - Cada corte tem dissolve de 8 quadros (~0,25 s).
+  - Nada fica parado por mais de 2 s.
+- **Abertura:** o título de abertura entra junto com a frase forte. Quando o tema permitir, o primeiro quadro já mostra
+  o personagem fazendo a ação do gancho.
+- **Cenário de explicação:** quando a narração explica um mecanismo, um número ou um bastidor, o vídeo vai para uma
+  cena de explicação (raio-X, corte em camadas com rótulos, interior de máquina, gráfico 3D ou a analogia mostrada
+  em close) e volta para a cena principal no clímax.
+- **Cenários:** cenário novo só quando a história muda de lugar ou de tempo. Dentro do mesmo cenário, varia-se
+  distância e ângulo: geral → médio → close no rosto → close no objeto citado → reação. Ângulo baixo ou inclinado
+  nos momentos de tensão.
+- **Câmera em movimento em cerca de 65% dos quadros:**
+  - nas pausas, aproximação contínua (`push` de 0,0015 a 0,0035 por quadro; o padrão do `shotCam` é 0,0025);
+  - nas palavras de impacto, ~0,6% por quadro durante ~35 quadros;
+  - deslizes de 18 a 40 quadros e inclinação de 4 a 8° nos momentos fortes;
+  - movimentos simétricos e suaves, nunca solavancos de 3 quadros; nada de câmera na mão;
+  - mudança de lugar como voo contínuo (`via`); corte seco só em salto grande de lugar ou de tempo.
+- **Efeitos de câmera:**
+  - tremor de 7 quadros, alternando o lado, só em impacto forte;
+  - flash branco só na virada principal;
+  - elementos entram em ~0,5 s e fundos animados giram devagar;
+  - desfoque de movimento automático (obturador 0,35, máximo ~22 px), nunca através de um corte; títulos presos à
+    câmera não borram.
+
+### 1.4 Luz, cor e acabamento
+- **Luz por atos:**
+  - dia na apresentação;
+  - pôr do sol quando algo dá errado;
+  - noite azul no clímax e na explicação;
+  - luz quente na recompensa, se couber.
+
+  A troca de luz acontece na virada, nunca no meio de uma frase.
+- **Presets e fundo:** presets `LOOKS` do motor (`day`, `golden`, `night`, `interiorWarm`, `interiorNight`), por
+  exemplo `{ ...LOOKS.day, shadowSize: 12 }`. Nada de fundo preto vazio: todo plano tem cenário, céu ou parede
+  pintada.
+- **Metas de imagem (`tools/lookmatch.py`):**
+  - brilho médio de 0,36 a 0,54, fora da faixa da legenda;
+  - saturação mediana de 0,38 a 0,65;
+  - pretos levemente quentes, nunca azul-preto; branco até ~0,9;
+  - brilho se ajusta com `gam` (gamma), não com exposição.
+- **Cores:** saturadas e variadas (tijolo, creme, ocre, rosa, menta). Peças de kit tingidas com a paleta
+  (`color.lerp(cor, 0.55)`), nunca cinza puro.
+- **Brilho (bloom):** no motor v2 só afeta o que é emissivo (`glow()` no mundo, `glow: true` no cartão), com
+  intensidade padrão de 0,5.
+  - Marcar como emissivo só fonte de luz real: fogo, magia, explosão, lâmpada, sol, lua, tela.
+  - Papel, parede e roupa, nunca.
+- **Desfoque de fundo:** sutil, em cerca de um terço do vídeo (planos médios e fechados), com `st.dof = true`.
+  - Mistura máxima de ~55% (`dofAmt` 0,55); o fundo continua reconhecível.
+  - Títulos e personagem sempre nítidos.
+  - Não aumentar sem pedido.
+- **Primeiro plano:** em cerca de 20% das cenas (medido no canal de referência), um objeto do cenário passa perto
+  da câmera numa borda, sem cobrir rosto, título ou legenda.
+- **Contorno e névoa:**
+  - contorno do mundo quase preto, com ~5 px perto e ~3 px longe, também nas dobras a partir de ~35°; personagens
+    não recebem o contorno do mundo;
+  - névoa na cor do horizonte.
+- **Em teste desde 12/12, ainda sem ser regra:** "um destaque por plano" (personagem nítido, fundo um pouco mais
+  apagado, até 3 cores fortes).
+
+### 1.5 Personagens
+- **Originais, com roupas temáticas da obra:**
+  - pode: cor parecida e arquétipo de cabelo quando o usuário pedir;
+  - não pode: silhueta, cabelo marcante, uniforme icônico, símbolo, logo ou objeto-assinatura (bandana com
+    símbolo de vila, letra no peito, casco de tartaruga, cabelo espetado de protagonista);
+  - acessório icônico só pela cor, sem logo.
+- **Pessoa real nomeada** (autor, editor, dublador) nunca é desenhada: aparece em placa de nome ou em texto.
+- **Corpo base:**
+  - cabeça com proporção 0,94 (largura/altura) e 3,5 cabeças de altura;
+  - **braços de manga grossa** (`sleeve: true`, `cuff`) em todo personagem de corpo inteiro; o braço fino de traço
+    foi abandonado em 18/12.
+- **O corpo se adapta ao papel (família D):**
+
+  | Papel | Sinais visíveis |
+  |---|---|
+  | Feminina | dois sinais: cabelo comprido ou rabo de cavalo + saia com blusa |
+  | Estudante | uniforme escolar japonês |
+  | Criança | `build: 'kid'` |
+  | Lutador | proporção de lutador e quimono com faixa (`sash`), nunca alças (Parte 4) |
+- **Rosto livre:** barba, cabelo e acessórios não cobrem olhos nem boca.
+- **Vida:**
+  - piscada a cada 0,5 a 2,3 s, no formato de 4 quadros: meio, fechado, fechado, meio (`blinkAt(f, seed)`);
+  - caminhada com passo de 9 a 12 quadros e balanço de 3 a 7%;
+  - gestos com preparo e exagero, chegando de 0 a 3 quadros antes da palavra.
+- **Expressões que existem:**
+  - `neutral`, `stern`, `grin`, `laugh`, `smile`, `smile_closed`, `whistle`, `nervous`, `shock`, `relief`,
+    `relief_open`, `dazed`, `pained`, `lick`;
+  - qualquer outro nome para o render com uma mensagem de erro.
+
+### 1.6 Textos na tela
+**Mapa de zonas** (de cima para baixo, no quadro 1080×1920):
+
+| Faixa | Uso |
+|---|---|
+| 0–12% | livre (barra do TikTok) |
+| 12–25% | títulos; nenhum outro texto ou rosto |
+| 25–66% | assunto, rostos e efeitos grandes; rosto nunca abaixo de 66% |
+| ~44% | "COMENTA AÍ" no final, com o rosto entre 52% e 64% |
+| 68–75% | legenda; daqui para baixo, só corpo, chão e cenário |
+| bordas laterais | nada importante a menos de 5% da borda |
+
+**Títulos**
+- **Quantidade:** o de abertura, mais 2 ou 3 no meio (nas palavras ou números mais fortes), mais o "COMENTA AÍ". O
+  resto fica com a legenda.
+- **Estilo:**
+  - Anton, caixa alta, amarelo #ffd43b com contorno escuro, todos do mesmo tamanho e centralizados;
+  - presos à câmera (`face: true`), a ~17% do topo; no motor, são cartões a 1 m da câmera com escala proporcional a
+    tan(fov/2);
+  - a fonte encolhe sozinha acima de ~87% da largura;
+  - o cartão de texto tem altura de pelo menos 1,6× a fonte (para caber os acentos).
+- **Dois títulos juntos:** a segunda linha fica logo abaixo da primeira.
+- **Exceções:** o número do gancho pode ser maior. Texto que faz parte do cenário (relógio, placar, placa) pode ter
+  outra cor, com uma palavra por placa e dentro da largura visível.
+- **Palavra gigante em camada** (opcional nos títulos do meio): a palavra fica dentro do cenário, entre o fundo e
+  o personagem. O personagem cobre de 10 a 25% das letras, nunca um dígito ou letra que mude o sentido. É a única
+  palavra grande do plano.
+- **"COMENTA AÍ":**
+  - cerca de 1,75× o tamanho dos títulos, a ~44% do topo, com pulso leve;
+  - o que estava na tela sai quando ele entra;
+  - a imagem segue animada por 2,5 a 3 s e só então escurece.
+
+**Legenda**
+- Sempre presente, com 1 a 2 palavras por vez.
+- Poppins Bold branca com contorno escuro, ~70% do tamanho antigo; cada bloco entra com um "pop" leve; sem destaque
+  amarelo (`HIGHLIGHT = False`).
+- Números em algarismos (685, 1997, 220 MILHÕES). O `captions.py` converte sozinho a partir de 10; a lista `NUM`
+  serve só para exceções (dinheiro, aproximação).
+- Nomes compostos não se partem ("VAZIO ROXO", "DEMON SLAYER").
+
+### 1.7 Som
+- **Origem:** tudo sintetizado em código (`audio.py`), sem banco de sons nem direitos autorais.
+- **Trilha:**
+  - uma música contínua, com andamento fixo de 96 a 104 BPM (acima de ~110 cansa) e poucas notas por compasso;
+  - camadas que se sobrepõem, nunca deixando buraco;
+  - escala maior para leveza, menor para drama.
+- **Níveis (`mix.py` e `finish.sh`):**
+  - música a −6 dB da voz (RMS com gate);
+  - efeitos a −6 dB ou abaixo, com pico de até 0,7× o pico da voz;
+  - volume final de ~−14 LUFS, com limitador em −1 dBFS;
+  - nenhum compressor que mude essa proporção.
+- **Espaço para a voz:**
+  - corte suave (−4 dB) na faixa da fala, dentro da trilha;
+  - até ~4 ataques por segundo de trilha sob a narração.
+- **Rampas:**
+  - toda mudança de volume da trilha tem rampa de pelo menos 1,5 s, inclusive a volta depois de uma pausa;
+  - quedas até ~35%, no máximo;
+  - a trilha nunca fica abaixo de −35 dB antes do fade final;
+  - fade de pelo menos 20 ms em todo som.
+- **Virada principal:** a trilha para ou cai para um drone grave e volta com rampa longa.
+- **Efeitos:**
+  - um por ação, e cada repetição sai diferente (`tools/sfx_vary.py`);
+  - o quadro de cada som segue a curva da animação e começa depois da transição (~8 quadros);
+  - o som de impacto cai no quadro em que o movimento chega.
+- **Sem ruído chiado:** nada de whoosh chiado ("fráá") nem vento ou multidão de ruído contínuo. Usar um swell
+  tonal suave e baixo, ou nada.
+- **Final:** só um toque grave no "COMENTA AÍ"; trilha e efeitos apagam junto com a imagem.
+- **Trecho de voz mais alto:** ajuste suave só de volume (`tools/voice_ride.py`, rampas de 0,3 s), nunca de tempo.
+
+### 1.8 Cenários, kits e licenças
+- **Kits Kenney (CC0):** ficam no repositório (`assets/kenney/`) e em `~/shorts/assets/` (ligados como
+  `web/assets`). São carregados com `await` antes do primeiro quadro, senão a superfície sai preta.
+
+  | Kit | Uso e ajustes |
+  |---|---|
+  | Nature (`kenney-nature`) | árvores (inclusive palmeiras), pedras, plantas e cercas. São as únicas árvores permitidas: planos recortados ficam ruins no nosso estilo. |
+  | Retro Fantasy (`kenney-retro`) | muralhas, casas, barris; textura com `bright` 1,25 |
+  | City Commercial (`kenney-city`) | prédios em escala 5 a 7, com `{ nearest: true, bright: 1.05 }` (paleta "colormap") |
+  | Castle (`kenney-castle`) | torres, portões, bandeiras; colormap; algumas peças correm no eixo z |
+  | Furniture (`kenney-furn`) | móveis em escala ~2,2, com a origem no canto |
+  | Food | comida e louça |
+- **Encaixe dos modelos:**
+  - todo modelo é posicionado pela caixa medida (`fit`) e conferido com `node tools/bbox.mjs`;
+  - estrutura gigante é um bloco grande com textura do kit, e as peças entram só no acabamento (ameias, torres,
+    portões);
+  - peça de kit que fica perto da câmera por muito tempo (ameia, grade) é refeita com caixas, senão o contorno
+    treme.
+- **Natureza:** chão com margem de grama sob as árvores, nada plantado na água; objetos grandes longe e pequenos
+  perto.
+- **Biblioteca do usuário:**
+  - inclui a biblioteca 2D v2 (`~/shorts/assets/biblioteca-2d/`: personagens, expressões e objetos) e os sprites de
+    mão, braço e raio-X (`web/sprites/` de cada projeto);
+  - serve para objetos, adesivos, reações rápidas, figurantes e closes de mão (`sprites.js`: `loadSprites` +
+    `sprite(nome, { h })`);
+  - as figuras de personagem têm ~1030 px de altura: boas em plano médio, ruins em close de corpo inteiro;
+  - o garoto protagonista e o rival da biblioteca ainda lembram uma obra famosa pela roupa: usar como garotos
+    genéricos ou como referência de cor, nunca os dois juntos em close como "os personagens da obra";
+  - o personagem principal continua desenhado em código;
+  - **nada disso vai para o GitHub** sem autorização (`.gitignore`).
+- **Licenças:** código ou modelo de terceiros só com MIT, CC0, OFL ou equivalente, porque o canal é monetizado.
+  Ler a licença antes de usar (ex.: OpenPose foi descartado por ser só para pesquisa não comercial).
+
+### 1.9 Publicação ("finalizar")
+- **Capas** em 1080×1920, com duas opções:
+  - fundo renderizado à parte (`NOHUD=1` e `CAMOVR`), com o assunto na metade de baixo e o topo livre;
+  - **principal** = a mais chamativa: etiqueta vermelha + título curto (até 5 palavras) em Anton branco com contorno
+    e sombra, com a palavra de impacto amarela, maior e levemente inclinada (`tools/cover_lib.py`);
+  - **alternativa** = outro ângulo do tema.
+- **Texto do post** numa linha, com 3 a 6 hashtags amplas e de nicho, mais 2 opções extras de capa. Modelo:
+  `Capa: O EPISÓDIO QUE FOI BANIDO · Legenda: 685 crianças no hospital por causa de um único episódio de anime. Você já conhecia essa história? 👇 · Hashtags: #anime #pokemon #porygon #otaku #curiosidadesanime`
+- **Pastas:**
+
+  | Pasta | Arquivo | OneDrive | Google Drive |
+  |---|---|---|---|
+  | `Vídeos` | `<Título>.mp4` (só a versão final) | sim | não |
+  | `Áudios` | `Áudio - <Título>.wav` (a narração enviada, na extensão original) | sim | sim |
+  | `Capas` | `Capa principal - <Título>.png` e `Capa alternativa - <Título>.png` | sim | sim |
+  | `Hashtags e Títulos` | `Hashtags e Títulos - <Título>.txt` | sim | sim |
+
+  - OneDrive: `C:\Users\Luiz Felipe\OneDrive\Animezorde`, quando o computador estiver conectado; se não estiver, o
+    usuário sobe por conta própria.
+  - Google Drive: `ANIMEZORDE › Vídeos Animados`.
+  - `<Título>` exatamente como o usuário escreve, com acentos.
+  - Antes de salvar, listar a pasta: não duplicar nem sobrescrever sem pedir.
+  - No Google Drive, o limite é ~7 MB por arquivo, e os arquivos devem estar no diretório de trabalho (não em
+    `/tmp`). O conector não troca o conteúdo de um arquivo: cria-se o novo e manda-se o antigo para a lixeira.
+- **Também no "finalizar":**
+  - repositório GitHub: `exemplos/NN-slug` e `videos-finais/NN - Título.mp4`, só conteúdo livre;
+  - biblioteca de cenas: `python3 tools/dup_scenes.py add <slug>`;
+  - regras novas neste documento (Parte 5);
+  - pacote da skill.
+- **Fim:** terminar com um resumo curto do que foi salvo e onde.
+
+---
+
+## Parte 2 — Travas de aprovação e conferência
+
+Nenhuma etapa cara começa sem a anterior aprovada. Os vídeos renderizados sem prévia aprovada acabaram recusados
+por completo; cada trava existe para o erro aparecer enquanto corrigir ainda custa pouco.
+
+| Trava | Quando | O que vai para o usuário | Como gerar |
+|---|---|---|---|
+| **1. Roteiro** | antes da gravação | texto da voz no formato do TTS + instrução de estilo | `python3 tools/script_check.py roteiro.txt` limpo (tamanho, algarismos, frases longas e pontes conferidas uma a uma) |
+| **2. Personagens e plano** | junto com a Trava 1: o usuário confere enquanto grava | folha de personagens (expressões e pose-chave de cada um) + tabela frase × ação | `node tools/cardshot.mjs "elenco.html?k=…&expr=…&pose=…" stills/elenco.png` e `script_check.py --plano work/FRASES.md` preenchida |
+| **3. Prévia** | depois do áudio, antes do render completo | folha frase × imagem + prévia por plano + resumo das checagens | `tools/frase_sheet.py`, `tools/triptych.py`, `qa_layout.mjs`, `dup_scenes.py`, `lookmatch.py` |
+
+**O que entra na Trava 2:**
+- **Personagens:** a pose-chave é a ação real da história (o golpe com as duas mãos, a pose de luta, o objeto
+  segurado). Se o motor não tiver a pose ou a roupa, ela é criada antes (Parte 4).
+- **Plano:** a tabela tem uma linha por frase e a ação visível de cada uma (família E).
+
+**Conferência antes da Trava 3** (tudo corrigido ou justificado antes de mandar):
+1. `node tools/qa_layout.mjs 3`: CORTE, TEXTO, TEXTxPERS, BORDA, LADO (família A) e FLUTUA (família B).
+2. Folha frase × imagem: um quadro no meio de cada frase, com o texto embaixo (família E).
+3. Prévia por plano: início, meio e fim de cada plano (famílias A e B).
+4. Cenas repetidas: `python3 tools/dup_scenes.py check` contra os vídeos já entregues.
+5. Imagem: `python3 tools/lookmatch.py stills/frases --every 1`. Fora da meta, corrigir a maior diferença e anotar
+   em `work/RODADAS.md` (antes, depois e o que não funcionou).
+6. Modelos e poses: `node tools/bbox.mjs` e `node tools/pose_check.mjs`, quando houver móveis ou poses de ação.
+7. Efeitos principais olhados em tamanho grande (família F).
+8. **Revisão por família:** responder às 9 perguntas abaixo olhando as folhas.
+
+**Revisão por família** (antes da Trava 3 e de novo antes da entrega)
+
+| | Pergunta |
+|---|---|
+| A | Algum texto, rosto ou assunto cortado, sobreposto, na borda ou escondido em algum momento do plano? |
+| B | Tudo está apoiado? Algo atravessa móvel, parede ou chão? Os objetos segurados estão sobre a palma? As trajetórias passam por caminho livre? |
+| C | As mãos e as poses são as da ação real (duas mãos quando o golpe usa duas)? Mangas grossas, pulsos alinhados? |
+| D | Cada personagem se lê de longe (papel, gênero, idade, tema) sem copiar ninguém? O rosto está livre? |
+| E | Cada frase tem sua ação na tela, no momento da palavra? As frases que relembram mostram cada item? |
+| F | Cada efeito tem camadas e movimento? A ação é real, e não um objeto solto? |
+| G | Render com `DONE` e N quadros? Sem pisca-pisca nem quadro congelado? Nada aprovado mudou sem pedido? |
+| H | Roteiro com pontes, dentro de 195 a 220 palavras e pronúncia escrita como se fala? |
+| I | Música a −6 dB, rampas longas, efeitos no quadro certo e final grave? |
+
+**Entrega**
+- Render completo (`node render.mjs frames "0-<N-1>"`) só depois da Trava 3 aprovada.
+- Esperar `DONE` e N quadros, depois `python3 tools/dissolve.py` e `bash finish.sh`.
+- Conferir `out/qa_sheet.jpg` e a folha frase × imagem do MP4 (`tools/frase_sheet.py mp4 …`): sem quadro congelado
+  nem preto, volume em ~−14 LUFS.
+- Só então mandar o vídeo.
+
+---
+
+## Parte 3 — Mapa de erros recorrentes (famílias A a I)
+
+Cada família tem: **como aparece**, **causa raiz**, **regras** e **teste que pega**. Os números entre parênteses
+são os grupos antigos (Parte 6).
+
+### A. Enquadramento e sobreposição (antigos 1, 2, 3, 6, 19, 20, 28, 33)
+**Como aparece**
+- Texto cortado ou colado na borda; texto sobre texto, sobre rosto ou sobre o assunto.
+- Assunto cortado, na borda ou escondido atrás de objeto; pedaços de grupos aparecendo na borda.
+- "?", "!", balões e suor fora da cabeça; conteúdo torto dentro de balões; cartão explicativo solto no meio da
+  cena.
+
+**Causa raiz:** elementos posicionados por número, um de cada vez, sem medir o que a câmera vê no início, no meio
+e no fim do plano.
+
+**Regras**
+- **Enquadrar pela conta:** a meia-largura visível é d·tan(fov/2)·0,5625, em que d é a distância até a câmera.
+  Afastar a câmera até o assunto caber com 5% de margem. Em close pode cortar o corpo, nunca a cabeça.
+- **Zonas:** seguir o mapa de zonas (1.6), com um texto por vez em cada faixa. Se colidir, move-se o elemento do
+  cenário, nunca o título.
+- **Linha da câmera:**
+  - o assunto fica pelo menos 0,3 m à frente de qualquer objeto na linha da câmera;
+  - nada passa na frente de rosto ou de texto sendo lido;
+  - conferir para que lado cada objeto está virado.
+- **Dentro do cartão:** partes que saem do corpo (capa, rabo, arma, efeito) cabem dentro do cartão.
+- **Grupos:** grupos ao lado do foco aparecem inteiros ou ficam fora do quadro, e a câmera vai até eles.
+- **Sinais na cabeça:**
+  - "?" e "!" centrados logo acima do topo da cabeça medido;
+  - balão de pensamento logo acima da cabeça, abaixo da faixa dos títulos, com o símbolo no centro da nuvem;
+  - suor e estrelas encostados na cabeça.
+- **Balões e cartões:** conteúdo centralizado na área útil, com pelo menos 10% de margem.
+- **Explicação** (conta, lista): numa superfície livre (parede, quadro, mesa vazia), centralizada, e a câmera vai
+  até ela.
+- **Texto do cenário:** sempre feito como cartão, para a checagem automática enxergar. Texto pequeno extra só entra se
+  não tocar em nada.
+- **Ícones e listas:** em área livre, nunca em volta do corpo do personagem.
+
+**Teste:** `node tools/qa_layout.mjs 3` e a prévia por plano (início, meio e fim, não só o meio).
+
+### B. Física e contato com o cenário (antigos 4, 4b, 4c, 5, 14, 15, 18, 36, 40)
+**Como aparece**
+- Personagem ou objeto flutuando; deitado afundando no chão.
+- Objeto segurado que descola da mão, ou com a mão por dentro dele.
+- Cartão cortando móvel; câmera atravessando objeto; modelo 3D atravessando parede ou parado no ar.
+- Projétil passando por trás do morro ou explodindo escondido.
+
+**Causa raiz:** o cartão 2D e os modelos não "sabem" onde estão o chão, o móvel e o caminho; a posição é chutada
+para caber no enquadramento.
+
+**Regras**
+- **Apoio:** todo personagem e objeto tem apoio visível (chão, mesa, mão, pedestal) ou é claramente um efeito.
+  Para enquadrar, move-se a câmera, nunca o objeto.
+- **Objeto na mão:**
+  - é desenhado dentro do cartão do personagem (`hold`), nunca como cartão solto;
+  - fica apoiado sobre a palma, com a mão por baixo e aberta para cima (`HOLD.x.palm = true`), nunca com a mão
+    dentro dele.
+- **Deitado:** o cartão sobe meia altura de corpo (≈ 0,12 a 0,2 m) e a sombra continua no chão.
+- **Sentado:** cartão na frente do assento, com os pés no chão. Se o móvel atrapalhar, usar uma pose em pé.
+- **Cartão e 3D:**
+  - folga de 0,15 m entre cartão e superfície 3D;
+  - adereço preso a um objeto 3D faz parte do próprio objeto;
+  - câmera a pelo menos 1,5 m de qualquer objeto durante todo o movimento.
+- **Modelos 3D:**
+  - posicionados pela caixa medida (`fit(nome, cx, y, cz, escala, giro)`);
+  - objeto sobre uma superfície usa a altura medida dela (tampo, assento, a pista de 8 cm da estrada da Kenney); se a
+    caixa inteira engana (gaveta, encosto), medir só os vértices da parte de cima;
+  - adereço montado com caixas é uma peça organizada (base no chão, partes alinhadas), longe de outros móveis e fora
+    do tapete;
+  - gigantes ficam com os pés no piso medido e sombra no chão.
+- **Trajetória grande** (arremesso, voo, queda):
+  - passa por um corredor livre (rua, céu, área aberta);
+  - ou bate visivelmente num obstáculo, ou explode inteira à vista (câmera alta sobre as árvores, se preciso);
+  - o atingido reage no lugar alguns quadros antes de sair.
+
+**Teste:** `node tools/bbox.mjs`, o aviso FLUTUA do `qa_layout` e a prévia por plano nos planos com contato.
+
+### C. Mãos, braços e poses (antigos 16, 22, 35, 37, 38, 39, 45)
+**Como aparece**
+- Golpe de duas mãos feito com uma; braço fino que parece fio; mão de close feia ou desalinhada com a manga.
+- Joelho ou cotovelo invertido; cabeça afundada no tronco.
+- Braços cruzados e confusos numa ação a dois; apontar para a câmera; gestos forçados.
+
+**Causa raiz:** uma pose pronta reaproveitada no lugar da pose real da ação; juntas posicionadas à mão.
+
+**Regras**
+- **Pose real:** a pose é a da fala e da obra (mãos juntas ao lado do corpo, empurrar para a frente, as duas mãos).
+  Se o motor não tiver a pose, ela é criada antes de montar as cenas (Parte 4); nunca se troca por uma pose
+  parecida.
+- **Braços:** de manga grossa (`sleeve`, `cuff`) em todo personagem de corpo inteiro.
+- **Close de mão:** usar os sprites de mão do usuário (palma arredondada, quatro dedos com comprimentos reais,
+  polegar ao lado, contorno grosso), com o pulso no centro do punho da manga.
+- **Juntas:**
+  - comprimento fixo e cálculo de junta (`ik`): joelho para a frente, braço oposto à perna;
+  - cabeça a uma distância de pescoço do tronco;
+  - braço perto da cabeça (mãos atrás da nuca) funde com o pescoço: evitar;
+  - cabelo como uma "touca" que segue o crânio;
+  - preferir poses em pé para reações; deitado só quando a fala exigir.
+- **Ação a dois:** close das mãos com rótulos curtos ("GIRA", "SEGURA").
+- **Explicar:** o personagem fica ao lado de um quadro e aponta com uma vareta, e o carimbo ou o destaque cai no
+  quadro; nunca aponta para a lente.
+- **Gestos com o público:** acenar, levantar a mão, sorrir olhando a câmera. Bronca é cara séria, punho balançando,
+  balão de grito curto e marca de raiva.
+
+**Teste:**
+- `node tools/pose_check.mjs` aponta cabeça afundada, membro esticando ou encolhendo, junta invertida, pé fora do
+  chão ou atravessando, e mão dentro da cabeça. Todo boneco novo registra as juntas em `EXJ` para entrar na
+  checagem.
+- Prancha de poses de ação (`web/cardtest.html` + `tools/cardshot.mjs`) e a pose-chave na folha de personagens
+  (Trava 2).
+
+### D. Desenho de personagem (antigos 11, 21, 27, 30, 31, 46)
+**Como aparece**
+- Lutador com corpo de feijão e alças cruzadas; mulher que parece homem; estudante sem uniforme.
+- Versões do mesmo personagem que não se distinguem.
+- Criatura genérica que não lembra a obra, ou próxima demais dela.
+- Barba ou acessório cobrindo o rosto.
+
+**Causa raiz:** um boneco base para todos os papéis e nenhuma folha de personagens aprovada antes da montagem.
+
+**Regras**
+- **Cada papel tem sinais visíveis de longe:**
+  - **feminina:** cabelo comprido ou rabo de cavalo (`longHair`, `ponytail`, `hairTie`) + saia com blusa (`skirt`,
+    pernas com `legCol`). O vestido inteiriço (`dress`) vira um saco e não serve.
+  - **estudante:** uniforme escolar japonês preto, com botões dourados nos meninos e lenço vermelho nas meninas.
+    Os outros figurantes usam roupas variadas.
+  - **lutador:** ombros, tronco e pernas com volume e quimono com gola cruzada e faixa na cintura (`sash`).
+    Atenção: `belt` desenha **alças cruzadas** de soldado, não faixa.
+  - **idoso:** cabelo e barba sem cobrir boca nem olhos.
+  - **criança:** `build: 'kid'`.
+- **Versões do mesmo personagem:** cada uma muda algo visível de longe (cabelo comprido ou curto, idade, roupa), e o
+  detalhe citado na fala aparece com clareza.
+- **Semelhança:** cores fiéis à obra e forma nossa. Personagem temático pode ter cabelo de arquétipo e cores
+  próximas da obra quando o usuário pedir, sem símbolo nem acessório-assinatura.
+- **Roupa coerente com o papel:** cada roupa diz quem é o personagem.
+- **Roupa a partir de foto de referência:** copia corte e cores. Em roupa escura, os detalhes (botões, faixas) usam
+  cor clara.
+- **Criatura ou mascote:**
+  - a base do desenho coincide com a base do cartão, e o apoio faz parte do corpo;
+  - é conferida sozinha numa prancha: no chão, numa mesa e num degrau.
+
+**Teste:** folha de personagens (`web/elenco.html`) aprovada pelo usuário na Trava 2.
+
+### E. Imagem fora da fala (antigos 12 — legenda fora do tempo, 25 — regravação, 41, 42, 44)
+**Como aparece**
+- Frase inteira com personagem parado ou com imagem genérica.
+- Ação citada ("explode", "apaga", "junta") que não acontece na palavra.
+- Legenda ou efeito fora do tempo; corte no meio da frase.
+- Vídeo que termina junto com o "Comenta aí".
+
+**Causa raiz:** plano montado por cenário e por estimativa, não frase por frase pelas pausas reais da voz.
+
+**Regras**
+- **Antes do código:** preencher a tabela frase × ação (`work/FRASES.md`).
+  - Nenhuma frase fica sem ação própria.
+  - Verbo de ação na fala = a ação acontecendo na tela no quadro da palavra.
+  - Frase que relembra várias coisas mostra um flash de cada uma.
+- **Tempo:**
+  - o início de cada frase vem das pausas reais (`timing.py`, conferido pelos silêncios);
+  - a troca de cena cai no começo da frase e o efeito, na palavra;
+  - a voz entra 0,1 s depois, com a legenda deslocada igual (automático em `mix.py` e `captions.py`).
+- **Narração regravada:** não refazer o plano.
+  1. Rodar `timing.py` na voz nova e mapear frase por frase (tempos antigo → novo; ver "Regravação" em `motor.md`).
+  2. Fazer história, efeitos e cortes lerem o tempo por essa tabela.
+  3. Recalcular o dissolve; o `mix.py` completa a voz até o fim do vídeo.
+- **Final:** 2,5 a 3 s depois do "Comenta aí", com a imagem animada e a trilha seguindo.
+
+**Teste:** `tools/frase_sheet.py` (Trava 3 e conferência final), lendo frase por frase.
+
+### F. Encenação fraca (antigos 8, 8b, 8c, 8d, 9, 10, 12b, 34, 43)
+**Como aparece**
+- Efeito de forma geométrica parada; efeito "incompleto" cortado ao meio.
+- Objeto-chave tosco ou voando de cena em cena; desenho interno de boneco de palito.
+- Personagem em ação genérica; ideia mostrada como objeto solto; dinheiro em moedinhas.
+- Detalhe que se lê errado; setas tortas; ritmo frenético.
+
+**Causa raiz:** mostrar um objeto ou uma forma no lugar da ação real, sem camadas nem reação.
+
+**Regras**
+- **Efeito:**
+  - camadas (borda escura, meio, brilho claro), movimento próprio a cada quadro, partículas, brilho em volta e
+    reação do cenário (luz, cor, tremor leve);
+  - se sai do personagem, vai na diagonal, deixa o rosto livre e tem 0,3 m de folga;
+  - aura é brilho suave, nunca forma sólida;
+  - criatura de efeito tem volume, sombreado e detalhes na cabeça.
+- **Falha:** mostrada em movimento (o efeito se forma, treme e se desfaz), nunca pela metade. Para "nunca
+  terminado", a peça aparece inteira e o que faltou fica apagado em volta.
+- **Objeto central do vídeo:** desenho caprichado e firme na cena; movimento só quando conta algo, no máximo uma
+  vez.
+- **Ação real:** o personagem faz a ação real do tema, com expressão e reação, e os objetos respondem (acendem, se
+  mexem, voam). Ideia abstrata vira metáfora visual ou piada. Cena que soaria violenta ou estranha também vira piada
+  visual.
+- **Objeto temático:** com detalhes do tema (ninja: kunai, fumaça, selo). Etiqueta só quando conta algo.
+- **Desenho dentro da cena** (página, tela, quadro): no traço do canal, com cor, fundo e detalhes, nunca boneco de
+  palito. Tela que é o gancho ocupa boa parte do quadro, inteira, com animação rica antes de pausar.
+- **Dinheiro:** valores grandes viram gráfico de crescimento e saco com cifrão; moedas só para o pouco que sobra.
+- **Leitura:**
+  - todo detalhe é legível no tamanho real; mão vazia é melhor que objeto ambíguo;
+  - cada quadro de tirinha se lê sozinho;
+  - objetos reais se movem como na vida real;
+  - elementos que giram juntos são posicionados pelo ponto de giro;
+  - texto no chão fica virado para a câmera;
+  - quadro de cavalete é cartão plano à frente do suporte; pilha de livros é 3D e cresce uma peça por vez dentro do
+    tampo.
+- **Setas de explicação:** centradas no ponto da ação, em tons da cor do efeito.
+- **Ritmo:** seguir 1.3 (dissolve, flash e tremor só onde a regra manda, entradas de ~0,5 s).
+
+**Teste:** cada efeito principal olhado em tamanho grande na Trava 3. Se parecer forma geométrica, refazer.
+
+### G. Render, técnica e processo (antigos 7, 17, 23, 24, 26, 29, 32)
+**Como aparece**
+- Pisca-pisca de superfícies, sombras serrilhadas, contorno tremendo; quadro congelado.
+- Cartão que não mostra o estado novo; dissolve feito sobre quadros velhos.
+- Correção que estraga o que já estava aprovado; troca grande de estilo direto no vídeo.
+- Regra geral atropelando um pedido do usuário; render quebrado por uma opção que não existe.
+
+**Causa raiz:** atalhos no processo (rodar antes de terminar, mexer além do pedido, apostar sem amostra) e
+detalhes técnicos do motor.
+
+**Regras**
+- **Superfícies e sombras:**
+  - nenhuma superfície coplanar (folga ≥ 0,02 m); luzes mudam devagar;
+  - em cenário grande com sol baixo, `noShadow: true`;
+  - peça de kit com faces sobrepostas perto da câmera é refeita com caixas.
+- **Quadro congelado:** todo plano termina em aproximação lenta. Nunca usar `push: 0` numa cena parada; cena só com
+  objetos precisa de movimento próprio.
+- **Chave do cartão:** inclui todo estado que muda o desenho. Arredondar o progresso (`Math.round(t * 12)`) faz o
+  quadro quase final e o final terem a mesma chave, e o estado novo (carimbo, número) nunca aparece; acrescentar o
+  estado à chave (ex.: `+ (t >= 1 ? 's' : '')`). Conferir o último quadro de cada animação de cartão.
+- **Ordem do acabamento:** esperar `DONE` e N quadros antes de `dissolve.py` e `finish.sh`. Em re-render parcial,
+  apagar antes os `frames/_orig` dos quadros refeitos.
+- **Corrigir só o que foi pedido:**
+  - "só a cor" muda só a cor;
+  - depois da correção, folha de quadros das cenas aprovadas que usam o mesmo código;
+  - se uma checagem automática pedir mudança em algo aprovado, afrouxa-se a checagem, não o desenho;
+  - guardar o código das versões entregues; quando o usuário pedir "como estava na versão X", copiar a geometria e a
+    câmera daquela versão.
+- **Pedido do usuário:** vale mais que a regra geral. Refazer igual ao aprovado e anotar a exceção.
+- **Mudança grande** (personagem 3D, narração expressiva, 2K, kit novo): amostra de ~10 s aprovada antes. Se não
+  for aprovada, voltar ao padrão sem mexer no resto.
+- **Motor:** usar só opções que existem (Parte 4 e `motor.md`).
+- **Ponto de partida:** o motor de partida é o do último vídeo finalizado, nunca o de um vídeo arquivado.
+
+**Teste:** diferença entre quadros seguidos nas cenas paradas (um pico isolado indica superfície coplanar),
+`finish.sh` (congelado ou preto) e o log do render com `DONE N`.
+
+### H. Roteiro e narração (pontes, tamanho, pronúncia; antigos 25 e 41)
+**Como aparece**
+- Passagem seca entre parágrafos: gancho → 2º parágrafo, entrada de explicação ou de personagem.
+- Informação "jogada" sem preparo.
+- Roteiro longo que passa de 80 s.
+- Nome estrangeiro lido pela grafia; voz rápida demais para a imagem.
+
+**Causa raiz:** roteiro escrito como lista de fatos e medido com uma velocidade de voz errada (150 palavras/min,
+quando a voz real fala cerca de 170).
+
+**Regras**
+- **Pontes:** cada parágrafo começa ligado ao anterior.
+  - Formas de ligar: consequência, pergunta, "e foi aí que", "só que", "por isso", "pra entender isso".
+  - Personagem novo entra apresentado pela relação com o que já foi dito.
+  - Explicação entra anunciada.
+- **Tamanho:** de 195 a 220 palavras para 70 a 80 s. Acima de 220, cortar antes de mandar.
+- **Pronúncia:** nome estrangeiro escrito como se fala no texto da voz, com a grafia certa na legenda.
+- **Voz:** instrução e texto limpo como em 1.2.
+
+**Teste:** `python3 tools/script_check.py roteiro.txt` mostra palavras, duração estimada, algarismos, frases longas,
+final em "Comenta aí" e cada junção entre parágrafos. Ler as junções uma a uma.
+
+### I. Som (antigo 12)
+**Como aparece**
+- Trilha com buracos ou cortes; volume mudando de repente.
+- Whoosh chiado; trecho de voz mais alto.
+- Efeito antes da animação; sino agudo no final; trilha rápida demais.
+
+**Causa raiz:** camadas sem sobreposição, rampas curtas e sons marcados em espaçamento fixo em vez da curva da
+animação.
+
+**Regras:** as de 1.7.
+
+**Teste:** a linha impressa pelo `mix.py` (−6 dB e ataques/s), o `finish.sh` (~−14 LUFS) e ouvir as transições e o
+final.
+
+---
+
+## Parte 4 — Limitações conhecidas do motor (e o que fazer)
+
+| O que falta ou engana | Consequência | O que fazer |
+|---|---|---|
+| Pose de golpe com as duas mãos no personagem de corpo inteiro (mãos em concha ao lado do quadril, empurrar para a frente) | o golpe sai numa mão só (`hold` com `oneHand`) | criar a pose em `toonbase.js` e aprová-la na folha de personagens antes do vídeo; enquanto não existir, mostrar o golpe em close das mãos |
+| Corpo de lutador (ombros, tronco e pernas com volume) e quimono com gola cruzada | o lutador parece o boneco base | criar e aprovar na folha de personagens; a faixa da cintura é `sash` |
+| `belt` desenha alças cruzadas (bandoleira de soldado) | parece arreio em vez de faixa | usar `sash` para faixa de cintura |
+| Expressões `proud`, `angry`, `sad` não existem | o render para com erro | orgulho: `laugh` ou `grin`; raiva: `stern`; tristeza: `pained` ou `nervous`; ou criar a expressão |
+| Vestido inteiriço (`dress`) | vira um saco | saia com blusa (`skirt`) |
+| Sprites de mão, braço e raio-X ficam fora do GitHub | em projeto novo sem `web/sprites/`, a mão sob o objeto vira um desenho simples | copiar `web/sprites/` do último projeto; se o espaço de trabalho tiver sido limpo, pedir o zip de novo ao usuário |
+| Destruição animada de construções | o prédio some de um quadro para o outro | montar a construção em peças agrupadas, animar a queda (progresso 0..1) com poeira e manter os destroços à vista |
+
+**Efeitos já feitos, para reaproveitar** (ponto de partida, não cópia):
+- **Aprovados** (`exemplos/17-…/web/rz.js`):
+  - esfera de energia com falha (`drawSphere`);
+  - shuriken de vento;
+  - mão girando energia (`spinPalm`), selos de mão e close de mãos com rótulos;
+  - quadro-negro com vareta (`board`, `stick`);
+  - raio-X em tela cheia (`xrayFull`);
+  - cúpula de vento (`windDome`).
+- **Não aprovados** (vídeo arquivado: usar só como rascunho; em `~/shorts/_arquivo/kame/web/km.js`): raio de
+  energia (`beam`), bola de ki (`drawKi`), fogo, fumaça, carro explodindo, placa de nome, contador de anos, mapa de
+  ilhas.
+
+---
+
+## Parte 5 — Como registrar um erro novo
+1. **Descrever de forma geral:** o erro tem de valer para qualquer vídeo, sem nome de vídeo.
+2. **Achar a família pela causa raiz, não pela aparência:** escrever a regra nessa família. Se a causa for nova,
+   criar uma família nova (J, K…).
+3. **Escrever o teste que pega o erro** (ferramenta ou o que olhar na folha). Regra sem teste tende a voltar.
+4. **Valor novo:** se a regra mudar um valor da Parte 1, mudar só lá (cada valor existe num lugar só).
+5. **Limite do motor:** se o erro vier de algo que o motor não faz, acrescentar a linha na Parte 4.
+6. **Sincronizar:** rodar `bash docs/sync.sh` (copia este arquivo para a skill e roda o `doc_check.py`) e atualizar
+   o documento do Project (`claude/padrao-de-qualidade-videos.md`).
+
+---
+
+## Parte 6 — Índice dos grupos antigos (até 18/12/2026)
+
+| Grupo antigo | Agora |
+|---|---|
+| 1 Texto cortado · 2 Texto sobre texto/rosto · 3 Algo na frente do assunto · 6 Partes cortadas · 19 Sinais desalinhados · 20 Assunto cortado em pose larga · 28 Conteúdo de balão · 33 Explicação flutuando | A |
+| 4 Flutuando · 4b Objeto na mão · 4c Deitado afundando · 5 2D atravessando 3D · 14 Modelo 3D atravessando · 15 Personagem dentro do móvel · 18 Movimento atravessando o cenário · 36 Mão dentro do objeto · 40 Projétil atrás do relevo | B |
+| 16 Anatomia em poses de ação · 22 Gestos estranhos · 35 Mão de close · 37 Ação a dois · 38 Braço fino · 39 Apontar para a câmera · 45 Golpe numa mão só | C |
+| 11 Semelhança com personagens protegidos · 21 Elementos que não se leem · 27 Mascote que imita · 30 Estudantes sem uniforme · 31 Feminina que parece homem · 46 Corpo de feijão em tema de luta | D |
+| 12 (legenda ou imagem fora do tempo) · 25 Pronúncia e regravação · 41 Narração acelerada · 42 Final que corta · 44 Imagem que não mostra a fala | E (pronúncia e ritmo da voz: H) |
+| 8 Efeitos fracos · 8b Objeto-chave · 8c Ação genérica · 8d Dinheiro · 9 Cenas literais · 10 Detalhes ambíguos · 12b Ritmo acelerado · 34 Efeito pela metade · 43 Setas | F |
+| 7 Pisca-pisca · 17 Regressão · 23 Acabamento sobre quadros errados · 24 Mudança sem amostra · 26 Pedido do usuário · 29 Quadro parado · 32 Cartão sem estado novo | G |
+| Transições abruptas no roteiro (antes só na memória do projeto) · tamanho do roteiro | H |
+| 12 Áudio (trilha, transições, efeitos, final, andamento) | I |
+| 13 Capas | 1.9 |
+
+---
+
+## Histórico
+- **10/12/2026:** referência aprovada ("O episódio proibido" v3).
+- **11/12:** problemas recorrentes com causa e solução.
+- **12/12:** ritmo visual, cenário de explicação, luz por atos, legenda menor e títulos no meio.
+- **13/12:** motor v2 (visual medido); 2K revertido; narração expressiva descartada.
+- **14/12:** grupos 14 a 26.
+- **17/12:** grupos 27 a 33.
+- **18/12:** grupos 34 a 46; voz em ritmo médio. Revisão geral:
+  - famílias A a I e travas de aprovação;
+  - valores únicos (roteiro de 195 a 220 palavras, trilha de 96 a 104 BPM, rampa de 1,5 s, bloom só em emissivos);
+  - limitações do motor;
+  - números da legenda convertidos sozinhos; voz +0,1 s automática.

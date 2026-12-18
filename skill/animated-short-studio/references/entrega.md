@@ -1,15 +1,17 @@
 # Entrega: comando "finalizar"
 
-Quando o usuário disser **finalizar**:
+Quando o usuário disser **finalizar**, faça tudo abaixo na ordem. As regras de capa, texto do post, pastas e nomes
+estão em `padrao-de-qualidade.md`, 1.9 (fonte única); aqui fica só o como fazer.
 
-## 1. Capas (1080×1920, duas opções)
-- Fundo renderizado à parte, sem títulos do vídeo e com o assunto na metade de baixo:
-  `NOHUD=1 CAMOVR='{"pos":[...],"look":[...],"fov":44}' node render.mjs final/bg "<quadro>"`.
-- `tools/cover_lib.py`: `cover(fundo, saída, [("TEXTO", "white"), ("IMPACTO", "impact")], "ETIQUETA")`.
-- **Principal** (sempre a mais chamativa): etiqueta vermelha ("HISTÓRIA REAL", "BASTIDORES", "MISTÉRIO REAL") +
-  título curto em Anton com a palavra de impacto amarela, maior e levemente inclinada; até 5 palavras.
-  Um carimbo ("RECUSADO", "PROIBIDO") pode entrar quando o tema pede.
-- **Alternativa**: outro ângulo do mesmo tema (número forte, comparação).
+## 1. Capas (duas opções, 1080×1920)
+1. Fundo sem títulos e com o assunto na metade de baixo:
+   `NOHUD=1 CAMOVR='{"pos":[...],"look":[...],"fov":44}' node render.mjs final/bg1 "<quadro>"`.
+2. Texto: `tools/cover_lib.py`, com
+   `cover(fundo, saída, [("TEXTO", "white"), ("IMPACTO", "impact")], "ETIQUETA")`.
+   - **Principal:** a mais chamativa (etiqueta vermelha, ex.: "VOCÊ SABIA?", "HISTÓRIA REAL", "BASTIDORES").
+   - **Alternativa:** outro ângulo do tema.
+   - Um carimbo ("RECUSADO", "PROIBIDO") pode entrar quando o tema pede.
+3. Olhe as duas antes de salvar.
 
 ## 2. Texto do post (`Hashtags e Títulos - <Título>.txt`)
 ```
@@ -19,20 +21,39 @@ Outras opções de capa:
 - 1 DESENHO = 1 COXINHA
 - QUEM DESENHA FICA SEM NADA
 ```
-3 a 6 hashtags, misturando amplas e de nicho.
 
-## 3. Pastas
-| Pasta | Arquivo | OneDrive | Google Drive |
-|---|---|---|---|
-| `Vídeos` | `<Título>.mp4` (só a final) | sim | não |
-| `Áudios` | `Áudio - <Título>.wav` (a narração enviada) | sim | sim |
-| `Capas` | `Capa principal - <Título>.png`, `Capa alternativa - <Título>.png` | sim | sim |
-| `Hashtags e Títulos` | `Hashtags e Títulos - <Título>.txt` | sim | sim |
+## 3. Pastas (OneDrive e Google Drive)
+- **Antes de salvar:** listar cada pasta de destino. Não duplicar e nunca sobrescrever sem conferir (no computador
+  do usuário, use a data de modificação esperada).
+- **OneDrive** (computador do usuário):
+  - mande cada arquivo com SendUserFile para obter o `file_uuid`;
+  - grave com `device_commit_files` nas subpastas de `C:\Users\Luiz Felipe\OneDrive\Animezorde`;
+  - se o computador não estiver conectado, avise: o usuário sobe por conta própria.
+- **Google Drive** (`ANIMEZORDE › Vídeos Animados`), tudo menos o vídeo:
+  - binários com `create_file`, usando `base64Content: sha256:<hash>:<caminho>` e
+    `disableConversionToGoogleType: true`, a partir do diretório de trabalho (não de `/tmp`);
+  - o `.txt` com `textContent`;
+  - limite de ~7 MB por arquivo;
+  - o conector não troca o conteúdo de um arquivo: para substituir, crie o novo e mande o antigo para a lixeira.
 
-- `<Título>` exatamente como o usuário escreve, com acentos.
-- Antes de salvar, listar a pasta: não duplicar e nunca sobrescrever sem conferir (no computador do usuário,
-  use a data de modificação esperada).
-- Google Drive: o conector não troca o conteúdo de um arquivo; para substituir, crie o novo e mande o antigo para a lixeira.
-  Limite prático ~7 MB por arquivo; referências de arquivo a partir do diretório de trabalho (não de /tmp).
-- Terminar com um resumo curto do que foi salvo e onde.
-- Adapte nomes de pastas ao canal; a estrutura (vídeo só no armazenamento local, o resto também na nuvem) vale para qualquer canal.
+## 4. Repositório GitHub (público: só conteúdo livre)
+- **`exemplos/NN-slug/`:**
+  - entra: `web/*.js` do vídeo, `audio.py`, roteiro, `work/` leve e `entrega/` (capas e txt);
+  - **sem** `web/sprites/` e sem a biblioteca 2D do usuário (o `.gitignore` bloqueia).
+- **`videos-finais/NN - Título.mp4`.**
+- Commit com mensagem clara e push.
+
+## 5. Biblioteca de cenas
+`python3 tools/dup_scenes.py add <slug>`: guarda os planos do vídeo para a checagem de cenas repetidas dos
+próximos.
+
+## 6. Padrão de qualidade e skill
+- **Regras novas:** cada correção pedida neste vídeo vira regra geral na família certa
+  (`docs/02-padrao-de-qualidade.md`, Parte 5).
+- **Sincronizar:**
+  - `bash docs/sync.sh` copia o padrão para a skill e roda o `doc_check.py`, que tem de sair limpo;
+  - atualizar o documento do Project `claude/padrao-de-qualidade-videos.md` com o mesmo conteúdo.
+- **Pacote da skill:** `skill/animated-short-studio` vai num zip, `animated-short-studio.skill`, enviado ao usuário.
+
+## 7. Resumo
+Terminar com um resumo curto do que foi salvo e onde (OneDrive, Google Drive, GitHub), com o que ficou pendente.

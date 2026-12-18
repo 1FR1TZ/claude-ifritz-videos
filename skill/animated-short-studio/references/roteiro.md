@@ -1,36 +1,61 @@
 # Ideias, gancho, roteiro e texto para o TTS
 
+Os valores (tamanho do roteiro, instrução da voz) estão em `padrao-de-qualidade.md`, Parte 1.2. Os erros de
+roteiro são a família H do mesmo documento.
+
 ## Ideias (sempre 10, numeradas)
 Cada ideia traz:
 - **Título** de 5 a 8 palavras, curioso e direto.
-- **Gancho falado**: a primeira frase, uma afirmação absurda dita como fato ("Quem desenhou esse quadro ganhou o preço de uma coxinha").
-- **Reviravolta / recompensa** em uma linha.
-- **2–3 momentos visuais** fortes (queda, revelação, perseguição, comparação).
-- **Classificação**: fato documentado, teoria, opinião, relato controverso ou lenda.
+- **Gancho falado:** a primeira frase, uma afirmação absurda dita como fato ("Quem desenhou esse quadro ganhou o
+  preço de uma coxinha").
+- **Reviravolta ou recompensa** em uma linha.
+- **2 ou 3 momentos visuais** fortes (queda, revelação, perseguição, comparação).
+- **Classificação:** fato documentado, teoria, opinião, relato controverso ou lenda.
 
 O que faz uma boa ideia para o formato:
-- Uma história com causa e efeito física que dá para mostrar.
-- Um personagem comum, conflito que cresce e virada no final.
-- Cenário montável com formas simples + kits 3D + personagens em cartão.
-- Variedade entre as 10: personagens, bastidores, mistérios, diferenças entre versões, números, rankings, acontecimentos recentes.
-- **Mais "punch"**: ganchos apelativos que prendem no primeiro segundo; comparações próximas do público (valores em
-  reais, coisas do dia a dia, "o preço de uma coxinha") em vez de números abstratos ou em dólar.
-- Fatos apresentados como verdadeiros são **pesquisados antes**. Boato viral não vira fato: "dizem que…", "a lenda conta…".
+- **História que se mostra:** causa e efeito físico, com um personagem comum, um conflito que cresce e uma virada
+  no final.
+- **Viável no motor:** cenário montável com formas simples, kits 3D e personagens em cartão.
+- **Variedade entre as 10:** personagens, bastidores, mistérios, diferenças entre versões, números, rankings,
+  acontecimentos recentes.
+- **"Punch":** ganchos que prendem no primeiro segundo, com comparações próximas do público brasileiro (valores em
+  reais, coisas do dia a dia) em vez de números abstratos ou em dólar.
+- **Fatos pesquisados antes:** boato viral não vira fato ("dizem que…", "a lenda conta…").
 
-## Estrutura do roteiro (padrão do canal)
-1. **Gancho (0–2 s)**: pergunta, afirmação forte, paradoxo ou promessa. Sem saudação.
-2. **Contexto** em 1–2 frases: quem, onde, quando, o detalhe que importa. Não entrega a resposta.
-3. **Escalada**: 2–4 momentos, cada um mais interessante; consequências, obstáculos, comparações, humor pontual.
-4. **Virada**: "Mas o que ninguém percebeu…", "É aí que tudo muda" — a informação que muda a percepção; analogia do dia a dia se ajudar.
+## Estrutura do roteiro
+1. **Gancho (0–2 s):** pergunta, afirmação forte, paradoxo ou promessa. Sem saudação.
+2. **Contexto** em 1 ou 2 frases: quem, onde, quando e o detalhe que importa, sem entregar a resposta.
+3. **Escalada:** 2 a 4 momentos, cada um mais interessante; consequências, obstáculos, comparações, humor pontual.
+4. **Virada:** a informação que muda a percepção ("Mas o que ninguém percebeu…", "É aí que tudo muda"), com uma
+   analogia do dia a dia se ajudar.
 5. **Recompensa** e pergunta específica para comentários, terminando em "Comenta aí".
 
-Variante testada em canais grandes (opcional, ver `aprendizados-de-referencias.md`): ação estranha → zombaria →
-zombaria maior → "You see…" com analogia → reviravolta com piada de retorno.
+Variante testada em canais grandes (opcional; ver `aprendizados-de-referencias.md`): ação estranha → zombaria →
+zombaria maior → "Sabe por quê?" com analogia → reviravolta com piada de retorno.
+
+## Pontes entre parágrafos (o erro que mais voltou)
+Nenhuma passagem pode ser abrupta. Isso vale em três pontos:
+- **Gancho → 2º parágrafo:** o 2º parágrafo retoma o gancho antes de trazer o dado novo.
+- **Entrada de explicação:** anunciada ("Pra entender por que isso é absurdo, primeiro…").
+- **Entrada de personagem ou informação nova:** apresentada pela relação com o que já foi dito, nunca "jogada
+  seca".
+
+| Seco (evitar) | Com ponte |
+|---|---|
+| "…aconteceu com o golpe mais famoso do anime." → "A criança era o Goku." | "…aconteceu com o golpe mais famoso do anime." → "E a criança dessa história é ninguém menos que o Goku." |
+| "…como esse golpe funciona." → "O mestre junta o ki nas mãos." | "…como esse golpe funciona." → "Tudo começa nas mãos: o mestre junta o ki…" |
+| "Ele mudou o nome." → "Kamehameha era um rei." | "Ele mudou o nome." → "E o nome escolhido tem história: Kamehameha foi um rei de verdade." |
+
+O `tools/script_check.py` lista cada junção (fim de um parágrafo → começo do próximo) e marca as que não começam com
+ponte. Leia todas, inclusive as não marcadas.
 
 ## Escrita
-- ~150–165 palavras por minuto (70 s ≈ 180–190 palavras; 80 s ≈ 210). A duração real vem da voz.
-- Frases de 8 a 15 palavras, números por extenso (o TTS lê melhor), nada de descrever o que a imagem já mostra.
-- Diferenciar canônico, adaptação, teoria e opinião.
+- **Tamanho:** de 195 a 220 palavras para 70 a 80 s. A voz Puck fala cerca de 170 palavras/min; acima de 220
+  palavras, cortar antes de mandar.
+- **Frases:** de 8 a 15 palavras, números por extenso (o TTS lê melhor), nada de descrever o que a imagem já mostra.
+- **Pronúncia:** nome estrangeiro escrito como se fala ("Sáske", "Kamerrameha", "Toriiáma"); a legenda usa a grafia
+  certa.
+- **Natureza da informação:** diferenciar canônico, adaptação, teoria e opinião.
 
 ## Texto para o TTS (formato obrigatório)
 Parágrafos curtos, **um por momento da história**, separados por linha em branco, terminando em "Comenta aí".
@@ -39,22 +64,22 @@ Nunca um bloco único. Exemplo real:
 ```
 Pausa o seu anime agora. Quem desenhou esse quadro ganhou o preço de uma coxinha. Talvez menos.
 
-Cada episódio tem milhares de desenhos. E boa parte deles sai da mão de alguém que você nunca vai conhecer. O animador de intervalo. Quem desenha o movimento entre uma pose e outra.
+E isso tem explicação. Cada episódio tem milhares de desenhos, e boa parte deles sai da mão de alguém que você nunca vai conhecer: o animador de intervalo, quem desenha o movimento entre uma pose e outra.
 
-Ele não ganha por hora. Ganha por desenho. E cada folha vale... uns seis reais.
+E ele não ganha por hora. Ganha por desenho. Cada folha vale... uns seis reais.
 
 ...
 
 Você sabia disso? Comenta aí.
 ```
 
-Depois de gravar, `tools/beats.py` também gera `work/voice_text.txt` com uma frase por parágrafo: serve para
-regravar trechos alinhando as pausas da voz com os cortes.
+Conferência antes de mandar: `python3 tools/script_check.py roteiro.txt --plano work/FRASES.md`. Mostra palavras,
+duração estimada, algarismos, frases longas, final e junções, e gera a tabela frase × ação da Trava 2.
 
 ## Voz (Google AI Studio, padrão do canal)
 - Voz **Puck**.
-- Instrução de estilo: `Narrador brasileiro empolgado, tom de conversa entre fãs de anime, ritmo acelerado mas claro,
-  pausas curtas no fim das frases, suspense na parte final` (troque "fãs de anime" pelo público do canal).
-- Exportar sem música. Se mudar alguma palavra ao gravar, mandar o texto final junto: é ele que sincroniza tudo.
-- **Narração expressiva (colchetes/tags):** testada em 13/12/2026 no Google AI Studio e descartada pelo usuário (ficou ruim). Padrão continua: roteiro limpo + instrução de estilo base, voz Puck.
-- Alternativa: ElevenLabs (voz de narrador, velocidade 1,05–1,1, estabilidade 45–55%).
+- Instrução de estilo: `Narrador brasileiro empolgado, tom de conversa entre fãs de anime, ritmo médio e bem claro, sem pressa, pausas naturais no fim de cada frase, suspense na parte final`
+  (troque "fãs de anime" pelo público do canal).
+- Texto limpo: a narração expressiva (com colchetes e marcações) foi testada em 13/12/2026 e descartada.
+- Exportar sem música. Se alguma palavra mudar na gravação, mandar o texto final junto: é ele que sincroniza tudo.
+- Alternativa fora do padrão: ElevenLabs (voz de narrador, velocidade 1,05–1,1, estabilidade 45–55%).

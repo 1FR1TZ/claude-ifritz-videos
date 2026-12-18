@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+mkdir -p out
 TITLE="$1"; OUT="out/${2:-video}.mp4"
 I=$(ffmpeg -hide_banner -i work/mix.wav -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
 G=$(python3 -c "print(-14 - ($I))")

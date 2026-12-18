@@ -1,0 +1,36 @@
+<html><body style="margin:0;background:#ece6d8"><canvas id="c"></canvas>
+<script type="module">
+// Folha de personagens (Trava 2 do padrão de qualidade): cada personagem do vídeo em pé, com as expressões e as
+// poses-chave que o roteiro pede, para o usuário aprovar ANTES de montar as cenas.
+// node tools/cardshot.mjs "elenco.html?k=mestre,menino&expr=neutral,grin,shock&pose=[{\"prop\":[0,0.9]}]" stills/elenco.png
+//   k     = chaves de O (cast.js), separadas por vírgula (padrão: todas)
+//   expr  = expressões (padrão: neutral,grin,stern,shock); as que existem estão em EXPRESSIONS (toonbase.js)
+//   pose  = lista JSON de opções extras do person() (ex.: {"oneHand":true,"hold":"pencil"}, {"prop":[0,0.9]})
+import { O, person } from './cast.js';
+import { Pen, EXPRESSIONS } from './toonbase.js';
+await document.fonts.load('60px Anton').catch(() => {});
+const q = new URLSearchParams(location.search);
+const keys = (q.get('k') || Object.keys(O).join(',')).split(',').filter(Boolean);
+const exprs = (q.get('expr') || 'neutral,grin,stern,shock').split(',').filter(Boolean);
+const poses = JSON.parse(q.get('pose') || '[]');
+const cols = [...exprs.map((e) => ({ label: e, o: { expr: e } })), ...poses.map((o) => ({ label: JSON.stringify(o).slice(0, 28), o: { expr: 'neutral', ...o } }))];
+const W = 300, H = 540, L = 210, T = 56;
+const c = document.getElementById('c'), g = c.getContext('2d');
+c.width = L + cols.length * W; c.height = T + keys.length * H;
+g.fillStyle = '#ece6d8'; g.fillRect(0, 0, c.width, c.height);
+g.font = '26px Anton'; g.fillStyle = '#2a1a14'; g.textAlign = 'center';
+cols.forEach((col, i) => g.fillText(col.label, L + i * W + W / 2, 38));
+keys.forEach((k, r) => {
+  const y0 = T + r * H;
+  g.fillStyle = r % 2 ? '#e4ddcc' : '#efe9dc'; g.fillRect(0, y0, c.width, H);
+  g.fillStyle = '#2a1a14'; g.textAlign = 'left'; g.font = '34px Anton'; g.fillText(k, 16, y0 + 60);
+  if (!O[k]) { g.fillStyle = '#c0353a'; g.fillText('não existe em O', 16, y0 + 110); return; }
+  cols.forEach((col, i) => {
+    // a card with a held prop is 900 wide with the body drawn 150 in: size it by the body (600) so every column matches
+    const card = person(k, col.o), dw = card.dw ?? 600, dh = card.dh ?? 1000, off = (dw - 600) / 2, s = Math.min((W - 20) / 600, (H - 30) / dh);
+    g.save(); g.translate(L + i * W + W / 2 - (600 / 2 + off) * s, y0 + H - 10 - dh * s); g.scale(s, s);
+    card.draw(new Pen(g), g); g.restore();
+  });
+});
+window.EXPRESSIONS = EXPRESSIONS; window.done = true;
+</script></body></html>

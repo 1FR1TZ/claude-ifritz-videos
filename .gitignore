@@ -5,3 +5,7 @@ out/
 *.log
 __pycache__/
 .DS_Store
+
+# biblioteca do usuário (mãos, braços, raio-X, biblioteca 2D): não publicar sem autorização
+**/web/sprites/
+**/biblioteca-2d/

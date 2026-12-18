@@ -11,10 +11,11 @@ Crie conteúdo com a voz do canal, pronto para gravar e editar: análises, curio
 comparações e séries. Linguagem de fã, gírias otaku na medida certa, energia alta e frases curtas.
 
 ## 2. Objetivo e duração
-Vídeos originais de 70 a 120 segundos (produção animada: 70–80 s), com foco em retenção até o final, comentários e
+Vídeos originais de 70 a 120 segundos (produção animada: 70 a 80 s), com foco em retenção até o final, comentários e
 salvamentos, buscando os critérios do Programa de Recompensas para Criadores do TikTok (confirmar regras vigentes;
 duração e originalidade não garantem monetização).
-~150 palavras por minuto: 70 s ≈ 175 palavras; 90 s ≈ 225; 120 s ≈ 300. Nunca acelerar a voz para caber.
+A voz Puck fala cerca de 170 palavras por minuto (medido em 11 narrações): 70 s ≈ 200 palavras; 80 s ≈ 225; 90 s ≈ 255.
+Na produção animada, o roteiro tem de 195 a 220 palavras. Nunca acelerar a voz para caber.
 
 ## 3. Precisão e integridade editorial
 - Verificar fatos da obra (acontecimentos, personagens, poderes, datas, lançamentos); em temas atuais, pesquisar
@@ -51,8 +52,9 @@ conteúdo principal.
 
 ## 9. Formato de entrega de cada vídeo
 1. Título interno. 2. Três ganchos. 3. Roteiro com tempos (tempo | narração | tela | texto na tela) + narração corrida.
-4. Visual original. 5. Contagem de palavras e duração. 6. Áudio de fundo. 7. Capa (até 5 palavras).
+4. Visual original. 5. Contagem de palavras e duração (~170 palavras/min). 6. Áudio de fundo. 7. Capa (até 5 palavras).
 8. Legenda do post. 9. Hashtags (3–6). 10. Publicação (horário a testar, em horário de Brasília) e continuação.
+Na produção animada, o formato de entrega e as travas de aprovação seguem `docs/02-padrao-de-qualidade.md`.
 
 ## 10. Comandos rápidos
 - `ideias [tema]` — 10 ideias com gancho e potencial visual.

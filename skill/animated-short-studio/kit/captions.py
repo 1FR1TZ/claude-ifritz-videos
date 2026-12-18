@@ -1,21 +1,69 @@
 #!/usr/bin/env python3
 """Word-by-word captions (ASS) from work/phrases.json. Words timed by syllables inside each phrase.
-Spoken numbers are shown as digits (edit NUM per video). Standard (12/12/2026): 1-2 words per chunk, all white
-with dark outline, ~70% of the old size, chunk pops in. Set HIGHLIGHT = True for the older look
-(active word in yellow, up to 3 words)."""
+Standard (12/12/2026): 1-2 words per chunk, all white with dark outline, ~70% of the old size, chunk pops in.
+Set HIGHLIGHT = True for the older look (active word in yellow, up to 3 words).
+Numbers: spoken numbers from 10 up are shown as digits automatically ("cinquenta anos" -> "50 ANOS",
+"mil novecentos e noventa e nove" -> "1999", "duzentos e vinte milhões" -> "220 MILHÕES"). NUM is only for
+exceptions (money, approximations). The voice enters DELAY s after the picture in mix.py, so captions shift too."""
 HIGHLIGHT = False
+DELAY = 0.1   # same as mix.py: the voice starts 0.1 s after the picture
 import json, re
 P = json.load(open('work/phrases.json'))['phrases']
+for _p in P: _p['start'] += DELAY; _p['end'] += DELAY
 V = "aeiouáéíóúâêôãõàüy"
 syl = lambda w: max(1, len(re.findall(f"[{V}]+", w.lower())))
-# spoken form -> on-screen form (longest first). Example from "Quem desenha seu anime ganha quase nada":
-NUM = [("uns seis reais", "≈ R$ 6"), ("pouco mais de seiscentos reais", "≈ R$ 600"), ("oitenta e dois", "82"), ("dois mil e quinze", "2015"), ("dois mil e vinte e cinco", "2025"), ("onze", "11"), ("vinte e oito bilhões de dólares", "US$ 28 bilhões")]
+# exceptions only (spoken form -> on-screen form, longest first), e.g. ("uns seis reais", "≈ R$ 6")
+NUM = []
+
+# ---- spoken Portuguese numbers -> digits ----
+_U = {'zero': 0, 'um': 1, 'uma': 1, 'dois': 2, 'duas': 2, 'três': 3, 'tres': 3, 'quatro': 4, 'cinco': 5, 'seis': 6,
+      'sete': 7, 'oito': 8, 'nove': 9, 'dez': 10, 'onze': 11, 'doze': 12, 'treze': 13, 'catorze': 14, 'quatorze': 14,
+      'quinze': 15, 'dezesseis': 16, 'dezessete': 17, 'dezoito': 18, 'dezenove': 19, 'vinte': 20, 'trinta': 30,
+      'quarenta': 40, 'cinquenta': 50, 'sessenta': 60, 'setenta': 70, 'oitenta': 80, 'noventa': 90, 'cem': 100,
+      'cento': 100, 'duzentos': 200, 'duzentas': 200, 'trezentos': 300, 'trezentas': 300, 'quatrocentos': 400,
+      'quatrocentas': 400, 'quinhentos': 500, 'quinhentas': 500, 'seiscentos': 600, 'seiscentas': 600,
+      'setecentos': 700, 'setecentas': 700, 'oitocentos': 800, 'oitocentas': 800, 'novecentos': 900, 'novecentas': 900}
+_BIG = {'milhão': 'MILHÃO', 'milhões': 'MILHÕES', 'bilhão': 'BILHÃO', 'bilhões': 'BILHÕES'}
+def _num_run(ws):
+    """value and display of a run of number words (no 'e' at the ends)"""
+    total, cur, big = 0, 0, None
+    for w in ws:
+        if w == 'e': continue
+        if w == 'mil': total += (cur or 1) * 1000; cur = 0
+        elif w in _BIG: big = _BIG[w]
+        else: cur += _U[w]
+    val = total + cur
+    if big: return val, f"{val} {big}"
+    if 1000 <= val <= 2100 or val < 10000: return val, str(val)
+    return val, f"{val:,}".replace(',', '.')
+def spoken_numbers(text):
+    """[(start, end, display, syllables)] of number runs worth showing as digits (value >= 10, or with milhões)"""
+    toks = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"[\wÀ-ú]+[.,;:!?…]*", text)]
+    out, i = [], 0
+    isnum = lambda w: w in _U or w == 'mil' or w in _BIG
+    while i < len(toks):
+        w = toks[i][2].lower().rstrip('.,;:!?…')
+        if not isnum(w): i += 1; continue
+        j, run = i, [w]
+        while j + 1 < len(toks) and toks[j][2][-1] not in '.,;:!?…':
+            nx = toks[j + 1][2].lower().rstrip('.,;:!?…')
+            if isnum(nx): run.append(nx); j += 1
+            elif nx == 'e' and j + 2 < len(toks) and toks[j + 1][2][-1] not in '.,;:!?…' and isnum(toks[j + 2][2].lower().rstrip('.,;:!?…')):
+                run += ['e', toks[j + 2][2].lower().rstrip('.,;:!?…')]; j += 2
+            else: break
+        val, disp = _num_run(run)
+        if val >= 10 or any(r in _BIG for r in run):
+            out.append((toks[i][0], toks[j][1], disp, sum(syl(x) for x in run)))
+        i = j + 1
+    return out
 
 def tokens(text):
     t = text
     toks = []
     for a, b in NUM:
         t = re.sub(a, lambda m, b=b, a=a: f"§{b}|{sum(syl(x) for x in a.split())}§", t, flags=re.I)
+    for a, b, d, n in reversed(spoken_numbers(t)):
+        if '§' not in t[a:b]: t = t[:a] + f"§{d}|{n}§" + t[b:]
     for part in re.findall(r"§[^§]+§|\S+", t):
         if part.startswith('§'):
             d, w = part.strip('§').split('|'); toks.append((d, int(w)))

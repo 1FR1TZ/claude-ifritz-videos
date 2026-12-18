@@ -6,4 +6,4 @@ const b = await chromium.launch({ executablePath: process.env.CHROME });
 const pg = await b.newPage({ viewport: { width: 2000, height: 1500 } });
 pg.on('pageerror', e => { console.log('[pageerror]', e.message); process.exit(1); });
 await pg.goto(`http://localhost:${srv.address().port}/web/${page}`); await pg.waitForFunction(() => window.done === true, null, { timeout: 60000 });
-await pg.screenshot({ path: out }); await b.close(); srv.close(); console.log('ok');
+await pg.screenshot({ path: out, fullPage: true }); await b.close(); srv.close(); console.log('ok');

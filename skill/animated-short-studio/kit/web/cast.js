@@ -1,6 +1,7 @@
 // Original cast for "O autor sem rosto": fans in our own hunter-style haori, photographers, publisher staff, a reader, and
 // an original crocodile-with-glasses mascot of our own design.
 import { bodyFront, INK, SKINS, fxBurst, fxPuff, fxStars } from './toonbase.js';
+import { spr } from './hands.js';
 export { bodyFront };
 
 export const O = {
@@ -30,7 +31,9 @@ export const O = {
   reader: { jacket: '#e2853c', pants: '#3a4a6a', boots: '#f1ece0', hat: 'hair', hair: '#2a1a14', skin: SKINS[2] },
 };
 // o.hold draws a prop INSIDE the character card, gripped at the raised hand, so it can never float or cut through furniture
-const HOLD = { // [card factory, scale, grip point inside the prop (fraction of its width/height)]
+// HOLD.x.palm = true: the prop rests ON an open hand turned palm-up (never with the hand inside it). The hand is the
+// user's hand sprite (web/sprites, kept out of GitHub); without the sprites a simple drawn palm is used.
+export const HOLD = { // [card factory, scale, grip point inside the prop (fraction of its width/height)]
   folder: () => [folder(0), 0.3, 0.5, 0.06], mag: () => [mag(1, 2), 0.32, 0.1, 0.45], magThin: () => [mag(0, 5), 0.4, 0.1, 0.45],
   pencil: () => [pencil(), 0.5, 0.6, 0.38], sheet0: () => [sheet(0), 0.36, 0.08, 0.42], sheet1: () => [sheet(1), 0.36, 0.08, 0.42], sheet2: () => [sheet(2), 0.36, 0.08, 0.42], badge: () => [badge(), 0.5, 0.15, 0.2], phone: () => [phone(1, 1), 0.3, 0.1, 0.5],
   sketch0: () => [sketch(0), 0.34, 0.08, 0.42], sketch1: () => [sketch(1), 0.34, 0.08, 0.42], sketch2: () => [sketch(2), 0.34, 0.08, 0.42],
@@ -42,8 +45,10 @@ export const person = (k, o = {}) => {
     g.save(); g.translate(150, 0); const out = {};
     bodyFront(p, O[k], { mode: 'stand', seed: k.length * 5 + k.charCodeAt(1), ...oo, out });
     const [card, s, gx, gy] = HOLD[hold](), [hx, hy] = out.hand;
+    const palm = HOLD[hold].palm, sk = O[k].skin ?? '#f2c8a0';
+    if (palm && !spr(g, 'hands_15', hx + 4, hy + 6, 120, -Math.PI / 2)) { p.ell(hx + 4, hy + 8, 34, 13, sk, 6); for (let i = 0; i < 4; i++) p.ell(hx + 30 + i * 2, hy + 1 + i * 5, 12, 5, sk, 4); }
     g.save(); g.translate(hx - card.dw * s * gx, hy - card.dh * s * gy); g.scale(s, s); card.draw(new p.constructor(g), g); g.restore();
-    p.dot(hx, hy, 13); g.restore(); } };
+    if (!palm) p.dot(hx, hy, 13); g.restore(); } };
 };
 
 const txtDraw = (g, s, x, y, size, col, stroke = 18) => { g.font = `${size}px Anton`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = stroke; g.strokeStyle = INK; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); };
