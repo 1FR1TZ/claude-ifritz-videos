@@ -9,7 +9,7 @@ Referência aprovada: "O episódio proibido" v3 (10/12/2026). Atualizado em 11/1
 
 ## Narração no Google AI Studio (padrão)
 - Voz: **Puck**.
-- Instrução de estilo base: `Narrador brasileiro empolgado, tom de conversa entre fãs de anime, ritmo acelerado mas claro, pausas curtas no fim das frases, suspense na parte final` (versões curtas são aceitas; acrescentar só o ponto de suspense do roteiro).
+- Instrução de estilo base: `Narrador brasileiro empolgado, tom de conversa entre fãs de anime, ritmo médio e bem claro, sem pressa, pausas naturais no fim de cada frase, suspense na parte final` (em 18/12/2026 o "ritmo acelerado" deixou a narração rápida demais para a imagem; ver grupo 41).
 - Colar o roteiro exatamente como entregue, com números por extenso; exportar sem música. Se mudar alguma palavra na gravação, enviar o texto final junto (é ele que sincroniza cenas e legendas).
 
 - **Narração expressiva (colchetes/tags):** testada em 13/12/2026 no Google AI Studio e descartada pelo usuário (ficou ruim). Padrão continua: roteiro limpo + instrução de estilo base, voz Puck.
@@ -288,7 +288,7 @@ Regras gerais. Cada item diz **o problema**, **por que ele acontece** e **como e
 
 ### 38. Braço fino de traço em personagem de corpo inteiro
 - **Causa:** braço desenhado como linha fina; cruza o corpo e parece um fio.
-- **Solução:** braço de manga grossa na cor da roupa, punho de outra cor e mão redonda (como no modelo de braços do canal), nos dois braços.
+- **Solução:** braço de manga grossa na cor da roupa, punho de outra cor e mão redonda (como no modelo de braços do canal), nos dois braços (`sleeve: true` e `cuff` na roupa do personagem).
 
 ### 39. Personagem que "explica" apontando para a câmera
 - **Causa:** pose de apontar para frente, que fica estranha e não mostra o assunto.
