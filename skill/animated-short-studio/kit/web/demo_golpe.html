@@ -1,0 +1,33 @@
+<html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="module">
+// Demonstração de golpe com as peças novas juntas (modelo para os vídeos de golpe): pose de perfil (acao.js) com
+// preparação e exagero (anim.js golpeT), energia nas mãos e raio (fx.js), achatar/esticar no disparo e linhas de
+// concentração. Desenha os quadros em grade (para virar vídeo: cortar a grade e juntar a 30 quadros/s).
+// node tools/cardshot.mjs 'demo_golpe.html?k=lutador' stills/demo_golpe.png
+import { exFig, maosDe } from './acao.js';
+import { golpeT, achata } from './anim.js';
+import { raio, velocidade, impacto, ANCORA } from './fx.js';
+import { Pen } from './toonbase.js';
+const q = new URLSearchParams(location.search), k = q.get('k') || 'lutador', N = Number(q.get('n') || 96), COLS = Number(q.get('cols') || 12), W = 540, H = 960;
+const c = document.getElementById('c'), g = c.getContext('2d'); c.width = COLS * W; c.height = Math.ceil(N / COLS) * H;
+const F_CARGA = [12, 50], F_DISP = 64; // carga de 12 a 50; disparo no quadro 64 (preparação nos 6 quadros antes)
+for (let f = 0; f < N; f++) {
+  const x0 = (f % COLS) * W, y0 = Math.floor(f / COLS) * H;
+  g.save(); g.beginPath(); g.rect(x0, y0, W, H); g.clip(); g.translate(x0, y0);
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1a2140'); bg.addColorStop(1, '#3a3060'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#2a2236'; g.fillRect(0, 700, W, H - 700);
+  const disp = f >= F_DISP - 6, tipo = disp ? 'disparo' : 'carga';
+  const t = disp ? golpeT(f, F_DISP, 12, 6) : Math.max(0, Math.min(1, (f - F_CARGA[0]) / (F_CARGA[1] - F_CARGA[0])));
+  const forca = disp ? 1 : 0.25 + 0.75 * t, o = { roupa: k, expr: 'determined', energia: { s: f / 30, forca } };
+  const fig = exFig(tipo, t, o), s = 0.4, [sx, sy] = achata(f, F_DISP + 4, 0.1);
+  const ox = 200 - (fig.dw / 2) * s, oy = 700 - 1000 * s; // base do personagem em (200, 700)
+  if (f >= F_DISP && f < F_DISP + 10) { const v = velocidade(f / 30, { tipo: 'radial', forca: 1.1, centro: [540, 900] }); g.save(); g.globalAlpha = 0.55; g.scale(W / 1080, H / 1920); v.draw(new Pen(g), g); g.restore(); }
+  if (f >= F_DISP + 2) { const m = maosDe(tipo, t, o), b = raio(f / 30, Math.min(1, (f - F_DISP - 2) / 10)), [ax, ay] = ANCORA.raio, kb = 0.75;
+    g.save(); g.translate(ox + m[0] * s - ax * kb * s, oy + m[1] * s - ay * kb * s); g.scale(kb * s, kb * s); b.draw(new Pen(g), g); g.restore(); }
+  g.save(); g.translate(200, 700); g.scale(sx, sy); g.translate(-200, -700); g.translate(ox, oy); g.scale(s, s); fig.draw(new Pen(g), g); g.restore();
+  if (f >= F_DISP + 1 && f < F_DISP + 13) { const im = impacto((f - F_DISP - 1) / 12, { semente: 3 }), m = maosDe(tipo, t, o), ki = 0.22;
+    g.save(); g.translate(ox + m[0] * s - 550 * ki, oy + m[1] * s - 550 * ki); g.scale(ki, ki); im.draw(new Pen(g), g); g.restore(); }
+  g.restore();
+}
+window.done = true;
+</script></body></html>

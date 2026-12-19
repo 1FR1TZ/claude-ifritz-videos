@@ -13,7 +13,12 @@ Mostra:
     começam com ponte ou conectivo (família H: nenhuma passagem abrupta);
   - se termina em "Comenta aí".
 --plano escreve a tabela frase × ação (Trava 2, família E): uma linha por frase, com a coluna da ação visível
-para preencher antes de montar as cenas.
+para preencher antes de montar as cenas e a coluna de riscos.
+
+Detector de risco: cada frase recebe as famílias de erro que ela tende a acionar (por palavras-chave), para os
+riscos aparecerem antes de qualquer cena: mãos e golpes → C; explosão, queda, arremesso → B e F; efeito de
+energia → F; explicação → A e F; verbo de ação → E (a ação tem de acontecer na palavra); nome próprio → D
+(personagem nosso com roupa temática; pessoa real só em placa); número → A (título ou legenda).
 """
 import os, re, sys
 
@@ -26,6 +31,31 @@ PONTES = ('e ', 'e,', 'mas ', 'só que', 'então', 'aí ', 'e aí', 'por isso', 
           'no fim', 'no final', 'resultado', 'ou seja', 'quer dizer', 'aliás', 'afinal', 'porém', 'só ', 'tem mais',
           'e tem', 'o motivo', 'o detalhe', 'o problema', 'a diferença', 'o segredo', 'a resposta', 'qual ', 'quem ',
           'por que', 'como ', 'sabe ', 'imagina', 'olha', 'dito isso', 'mais do que', 'antes ')
+
+
+RISCOS = [  # (regex, famílias, rótulo)
+    (r'\bm[ãa]os?\b|palma|dedo|bra[çc]o|segur|junt(a|ou|am) as m|selo|soco|chute|empurr|pose', 'C', 'mãos/pose'),
+    (r'explo|arremess|\bjog(a|ou|am)\b|\bca(i|iu|íram)\b|queda|\bvo(a|ou|am)\b|\bbat(e|eu|em|ia|endo)\b|atravess|destr[oó]|desmoron|derrub|quebr', 'B,F', 'física/impacto'),
+    (r'energia|chakra|\bki\b|raio|fogo|inc[êe]ndio|fuma[çc]a|aura|brilh|transform|magia|explos', 'F', 'efeito'),
+    (r'pra entender|para entender|funciona|o segredo|o motivo|por que|a ideia|explica|ou seja', 'A,F', 'explicação'),
+    (r'\bmesa\b|cadeira|sof[aá]|cama|\bsenta|\bdeita|carro|castelo|pr[ée]dio|casa\b', 'B', 'cenário/objeto'),
+]
+VERBOS = r'\b(explode\w*|apag\w*|junta\b|juntou|juntam|gir\w*|grit\w*|sai\b|saiu|ca[iu]\b|quebr\w*|corr\w*|pul\w*|voa\w*|acend\w*|some\b|sumiu|aparec\w*|cresc\w*|desmoron\w*|escrev\w*|desenh\w*|arremess\w*|dispar\w*|bate\b|bateu|abr(e|iu)\b|fech(a|ou)\b|chor\w*|ri\b|riu|segur\w*|empurr\w*|lan[çc]\w*|estour\w*|copi\w*|transform\w*|vir[ao]u?\b)'
+NUMS = r'\b(\d+|dez|onze|doze|treze|catorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos|mil|milh[õo]es|bilh[õo]es|meio s[ée]culo)\b'
+
+
+def riscos(frase, primeira=False):
+    """famílias de risco, verbos de ação e nomes próprios de uma frase"""
+    f = frase.lower(); fam, rot = set(), []
+    for rx, fs, r in RISCOS:
+        if re.search(rx, f): fam |= set(fs.split(',')); rot.append(r)
+    verbos = sorted({m.group(1) for m in re.finditer(VERBOS, f)})
+    if verbos: fam.add('E')
+    if re.search(NUMS, f): fam.add('A'); rot.append('número')
+    palavras = re.findall(r"[\wÀ-ú]+", frase)
+    nomes = sorted({w for i, w in enumerate(palavras) if i > 0 and w[:1].isupper() and w.lower() not in ('é', 'e', 'o', 'a', 'os', 'as', 'eu', 'comenta')})
+    if nomes: fam.add('D')
+    return sorted(fam), rot, verbos, nomes
 
 
 def sentences(text):
@@ -64,16 +94,32 @@ def main():
         if not ok: probs += 1
         print(f"\n {i}→{i + 1} {'' if ok else '[CONFERIR PONTE]'}\n   …{prev[-110:]}\n   → {cur[:110]}")
 
+    print("\nRISCOS POR FRASE (famílias do padrão de qualidade; conferir na folha de personagens e no plano)")
+    cont = {}
+    for p in paras:
+        for k, sen in enumerate(sentences(p)):
+            fam, rot, verbos, nomes = riscos(sen, primeira=(k == 0))
+            for x in fam: cont[x] = cont.get(x, 0) + 1
+            if fam:
+                det = []
+                if verbos: det.append('ação na palavra: ' + ', '.join(verbos))
+                if nomes: det.append('nomes: ' + ', '.join(nomes))
+                if rot: det.append(', '.join(dict.fromkeys(rot)))
+                print(f"  [{','.join(fam)}] {sen[:70]}{'…' if len(sen) > 70 else ''}  ({'; '.join(det)})")
+    if cont: print('  total por família: ' + ' · '.join(f'{k} {v}' for k, v in sorted(cont.items())))
+
     if '--plano' in sys.argv:
         out = sys.argv[sys.argv.index('--plano') + 1]
         rows = ["# Frase × ação visível (Trava 2)", "",
                 "Cada frase precisa de uma ação própria na tela. Verbo de ação na fala = a ação acontecendo na palavra.",
                 "Frase que relembra várias coisas mostra um flash de cada uma.", "",
-                "| # | Frase | Ação visível (o que acontece na tela) | Cenário / plano |", "|---|---|---|---|"]
+                "| # | Frase | Riscos | Ação visível (o que acontece na tela) | Cenário / plano |", "|---|---|---|---|---|"]
         k = 0
         for p in paras:
-            for s in sentences(p):
-                k += 1; rows.append(f"| {k} | {s.replace('|', '/')} |  |  |")
+            for j, s in enumerate(sentences(p)):
+                k += 1; fam, rot, verbos, nomes = riscos(s, primeira=(j == 0))
+                tag = ','.join(fam) + (f" ({', '.join(verbos)})" if verbos else '')
+                rows.append(f"| {k} | {s.replace('|', '/')} | {tag} |  |  |")
         if os.path.dirname(out): os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
         print(f"\ntabela frase × ação: {out} ({k} frases)")

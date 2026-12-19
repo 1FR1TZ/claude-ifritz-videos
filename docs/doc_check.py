@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Confere a documentação do repositório: as cópias do padrão são iguais, a instrução da voz é a mesma em todo
 lugar, e nenhum valor antigo ou contraditório voltou (ex.: "ritmo acelerado mas claro", "150 palavras/min",
-render de "2 a 4 h", expressão `proud`).
+render de "2 a 4 h", expressões dadas como inexistentes).
 
 uso (na raiz do repositório):  python3 docs/doc_check.py      -> sai com código 1 se houver problema
 Rodado pelo docs/sync.sh. Quando um valor mudar de propósito, atualize a lista ANTIGOS abaixo junto.
@@ -22,7 +22,9 @@ ANTIGOS = [
     (r'150 ?palavras ?(/|por) ?min|150[–-]165|~ ?150 palavras|\(150 palavras', 'velocidade de voz antiga (a real é ~170 palavras/min)', ['quando a voz real', 'velocidade de voz errada']),
     (r'2 ?(a|–|-) ?4 ?h|3[–-]10 s por quadro', 'tempo de render antigo (hoje ~0,5 s por quadro)', []),
     (r'SCALE=1[.,]3333', '2K como padrão (revertido em 13/12)', ['só com pedido', 'só se', 'revert']),
-    (r'`proud`|`angry`|\bproud\b', 'expressão que não existe no motor', ['não existe', 'para o render', 'qualquer outra']),
+    (r'(`proud`|`angry`|`sad`)[^|]*não exist', 'expressão que passou a existir em 18/12 (proud, angry, sad, determined, cry, scared)', []),
+    (r'cardtest\.html', 'prancha antiga de poses (hoje web/acoes.html, conferida pelo web/cardcheck.html)', []),
+    (r'[Pp]ose de golpe com as duas mãos no personagem de corpo inteiro', 'limitação antiga (de perfil já existe: acao.js)', []),
     (r'palavra falada em amarelo', 'legenda antiga (hoje toda branca)', []),
     (r'\b60 a 80 s\b|60[–-]80 s', 'duração antiga (alvo de 70 a 80 s)', []),
     (r'~/shorts/qa_layout\.mjs|node qa_layout\.mjs', 'caminho antigo (use node tools/qa_layout.mjs 3)', []),

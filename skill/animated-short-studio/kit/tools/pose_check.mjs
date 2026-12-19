@@ -1,6 +1,6 @@
 // Anatomy check for the side-view figures (our own rules; no third-party code): runs every exFig pose over its cycle and
 // reports: head sunk into the torso, limb segments stretched/shrunk, knees or elbows bending the wrong way, feet off the
-// floor or through it, hands inside the head. usage: node tools/pose_check.mjs
+// floor or through it, hands inside the head, the front arm crossing the face. usage: node tools/pose_check.mjs
 import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path';
 const root = path.resolve('.'); const T = { '.html': 'text/html', '.js': 'text/javascript' };
 const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
@@ -28,11 +28,14 @@ for (const { kind, t, segs } of R) {
       // elbows bend backward (the forearm ends in front of the upper arm) when the hand is below the shoulder line
       if (s.type === 'arm' && kind === 'run' && c[0] < m[0] - 10) flag(kind, t, `antebraço ${s.far ? 'de trás' : 'da frente'} apontando para trás`);
       if (head && d(c, head.c) < head.r * 0.6 && kind !== 'sit') flag(kind, t, 'mão dentro da cabeça');
+      // a front arm passing over the face hides the expression (família C): upper arm or forearm too close to the head centre
+      if (s.type === 'arm' && !s.far && head) { const fc = [head.c[0] + 0.35 * head.r, head.c[1] + 0.05 * head.r]; // the face is on the +x side in profile
+        if (Math.min(segDist(fc, a, m), segDist(fc, m, c)) < head.r * 0.6 || Math.min(segDist(head.c, a, m), segDist(head.c, m, c)) < head.r * 0.7) flag(kind, t, 'braço da frente cruzando o rosto'); }
     }
     if (s.type === 'leg') { const ft = s.pts.reduce((m2, pp) => (pp[1] > m2[1] ? pp : m2)); if (ft[1] > FL + 25) flag(kind, t, 'pé atravessando o chão'); }
   }
   const feet = segs.filter((q) => q.type === 'leg').map((q) => Math.max(...q.pts.map((pp) => pp[1])));
-  if (feet.length && kind !== 'run' && Math.max(...feet) < FL - 60) flag(kind, t, 'nenhum pé no chão');
+  if (feet.length && kind !== 'run' && kind !== 'salto' && Math.max(...feet) < FL - 60) flag(kind, t, 'nenhum pé no chão');
   if (head && head.c[1] + head.r * 1.05 > FL + 15) flag(kind, t, 'cabeça atravessando o chão');
 }
 if (!bad.size) console.log('OK: nenhum problema de anatomia nas poses');

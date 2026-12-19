@@ -57,7 +57,13 @@ Para renderizar, exporte `CHROME` com o caminho do Chromium do Playwright (ex.:
     é o "COMENTA AÍ". Para a palavra gigante em camada, use um cartão de texto no mundo, entre o fundo e o
     personagem.
   - **Grade:** `st.dof = true` liga o desfoque sutil de fundo. `st.grade = { sat, vig, gam, expo, bloom, tint,
-    tintAmt, flash, fade }` (padrões: sat 1,12 × 1,12, vig 0,22, bloom 0,5 só em emissivos).
+    tintAmt, flash, fade, impact, impactCol }` (padrões: sat 1,12 × 1,12, vig 0,22, bloom 0,5 só em emissivos).
+  - **Clarão e quadro de impacto:** `FLASHES = [quadros]` (clarão branco de 5 quadros) e `IMPACTOS = [quadros]`
+    (imagem invertida em duas cores por 2 quadros, cor da tinta em `impactCol`). No máximo 3 por segundo somados.
+  - **Efeitos de tela inteira:** `TELA = [{ f0, f1, card: (f) => velocidade(f / 30, { tipo: 'radial' }) }]` põe um
+    cartão 1080×1920 entre a câmera e a cena, cobrindo o quadro (linhas de velocidade e de concentração).
+  - **Achatar e esticar:** campo `stretch: [sx, sy]` em qualquer ator (a base fica no chão); valores de
+    `achata(f, f0)` do `anim.js`.
 - **Personagem sentado:** `SEAT`. **Objeto na mão:** `hold: 'pencil' | 'folder' | 'mag' | 'sheet0' …`, desenhado
   dentro do cartão do personagem, nunca como cartão solto.
 
@@ -65,9 +71,13 @@ Para renderizar, exporte `CHROME` com o caminho do Chromium do Playwright (ex.:
 **Opções de pose (`person`)**
 - `expr`: só as que existem em `EXPRESSIONS`:
   - `neutral`, `stern`, `grin`, `laugh`, `smile`, `smile_closed`, `whistle`, `nervous`, `shock`, `relief`,
-    `relief_open`, `dazed`, `pained`, `lick`;
-  - qualquer outra (`proud`, `angry`, `sad`…) para o render com a lista das que existem;
-  - equivalências: orgulho → `laugh` ou `grin`; raiva → `stern`; tristeza → `pained` ou `nervous`.
+    `relief_open`, `dazed`, `pained`, `lick`, `proud` (orgulho), `angry` (raiva), `sad` (tristeza),
+    `determined` (decidido), `cry` (choro), `scared` (medo);
+  - qualquer outro nome para o render com a lista das que existem.
+- `react`: reação de anime sobre o rosto, uma ou uma lista: `gota`, `veia`, `brilho`, `lagrimas`, `rubor`,
+  `sombra` (ex.: `{ expr: 'cry', react: 'lagrimas' }`).
+- `vento`: −1 a 1, balanço da barra do casaco, da saia e do rabo de cavalo (use `balanco(f, f0)` do `anim.js`
+  depois de um movimento).
 - `mode`: `stand`, `stroll` (com `phase: walkCycle(f, f0).phase`), `march`, `push`, `sit`, `swing`, `fall`.
 - **Braços:**
   - `prop: [a, b]` levanta braço ou mão;
@@ -76,14 +86,13 @@ Para renderizar, exporte `CHROME` com o caminho do Chromium do Playwright (ex.:
 - **Rosto e piscada:** `look` (direção do olhar), `blink: blinkAt(f, seed)`.
 - **Objeto na mão:** `hold: '<nome>'` (mapa `HOLD` em `cast.js`). `HOLD.x.palm = true` apoia o objeto **sobre a
   palma aberta** (bola, esfera, balão), nunca com a mão dentro dele.
-- **Ainda não existe:** pose de golpe com as duas mãos no corpo inteiro (Parte 4 do padrão). Crie em
-  `toonbase.js` e aprove na folha de personagens antes de usar.
+- **Golpe de duas mãos:** de frente ainda não existe (Parte 4 do padrão); de perfil, use `exFig` (abaixo).
 
 **Peças de roupa (`O.<nome> = { … }`)**
 | Opção | O que desenha |
 |---|---|
 | `jacket`, `pants`, `boots`, `skin` | cores do tronco, das pernas, dos pés e da pele (`SKINS[0..3]`) |
-| `build` | porte: `adult`, `stout`, `kid` |
+| `build` | porte: `adult`, `stout`, `kid`, `fighter` (ombros, tronco em V, pernas e braços grossos), `elder` (mais baixo e magro) |
 | `sleeve: true`, `cuff` | **braço de manga grossa** na cor do `jacket`, com punho colorido e mão redonda (padrão para corpo inteiro) |
 | `armCol`, `legCol` | cor do braço fino e das pernas (`legCol` no tom da pele para pernas de fora com saia) |
 | `hat` | `hair` (cabelo), `cap`, `shako`, `shako_tall`, `tophat`, `bonnet` ou nada |
@@ -94,6 +103,9 @@ Para renderizar, exporte `CHROME` com o caminho do Chromium do Playwright (ex.:
 | `band`, `circlet`, `mask`, `glasses`, `moustache`, `noBrows` | faixa na testa (com placa nossa), tiara, máscara, óculos, bigode, sem sobrancelha |
 | `belt` | **alças cruzadas** (bandoleira de soldado), não faixa de cintura |
 | `sash` | **faixa horizontal na cintura**, com ponta (quimono, uniforme) |
+| `gi: { gola, faixa, inner }` | quimono: gola cruzada (cor `gola`), camiseta por baixo (`inner`) e faixa com nó (`faixa`), sem botões |
+| `beard`, `beardLen` | barba (cor) em volta do queixo, abaixo da boca; `beardLen` 0,4 a 1,2 |
+| `browCol` | cor das sobrancelhas (branca no idoso) |
 | `buttons`, `noButtons` | botões do tronco e sua cor |
 | `suit`, `shirt`, `tie` | terno com camisa e gravata |
 | `tee`, `scarf` | camiseta, cachecol |
@@ -109,6 +121,44 @@ node tools/cardshot.mjs 'elenco.html?mod=rz.js&k=heroi,rival&expr=neutral,grin,s
 ```
 `mod` carrega os módulos do vídeo que acrescentam roupas ao `O` fora do `cast.js` (ex.: `rz.js`).
 
+## Poses de ação de perfil (`web/acao.js`)
+- `exFig(tipo, t, { roupa, expr, blink, lado, shake, energia })` → cartão de 1000×1000 (carga e disparo: 1300 de
+  largura, base no meio do personagem). Tipos: `carga`, `disparo`, `soco`, `chute`, `defesa`, `salto`, `corrida`,
+  `flexao`, `abdominal`, `agachamento`, `deitado`. Vale para qualquer roupa de `O` (saia, cabelo comprido, rabo de
+  cavalo, barba e quimono aparecem de perfil).
+- `t`: 0 a 1 ao longo da ação. No disparo, valores abaixo de 0 são a preparação e acima de 1 o exagero: passe
+  `golpeT(f, quadro_do_disparo, duração)` do `anim.js`.
+- `lado: -1` espelha. `energia: { s: f / 30, forca, cor }` desenha a energia entre as mãos (na carga, com as
+  partículas entrando).
+- `maosDe(tipo, t, opções)` → ponto entre as mãos, em unidades do cartão (para encostar o raio com `noPonto`).
+- Salto: o desenho fica dentro do cartão; a altura do pulo é o `y` do ator (`altura × sin(π·t)`).
+- Prancha: `node tools/cardshot.mjs "acoes.html?k=lutador,moca&p=carga:1,disparo:-0.12,disparo:1,chute:1&fx=1" stills/acoes.png`.
+  Anatomia: `node tools/pose_check.mjs` (lê `web/cardcheck.html`).
+
+## Animação secundária (`web/anim.js`)
+| Função | Devolve | Uso |
+|---|---|---|
+| `golpeT(f, a, dur, prep, recuo, exagero)` | progresso com preparação (negativo antes de `a`) e exagero (passa de 1) | `t` das poses de golpe |
+| `achata(f, f0, forca)` | `[sx, sy]` que achata no impacto e assenta com mola | campo `stretch` do ator |
+| `balanco(f, f0, forca)` | −1 a 1, oscilação que some | opção `vento` do corpo |
+| `tremor(f, f0, dur, amp)` | `[dx, dy]` em metros | ator atingido (não a câmera) |
+| `entra(f, a, dur)` | escala 0 → 1 com exagero | entrada de objeto ou título |
+
+## Efeitos (`web/fx.js`)
+- Contínuos, com `s` em segundos (`f / 30`): `energia(s, forca, { cor, suga })`, `raio(s, comprimento, { cor,
+  some })`, `relampago(s, { cor, de, ate })`, `fogo(s, forca, { cores })`, `fumaca(s, forca, { cor })`, `aura(s,
+  { cor, forca })` (atrás do personagem, mesma posição e escala), `brilhos(s, { cor, n })`, `velocidade(s, { tipo:
+  'radial' | 'reto', cor, forca, centro, dir })` (tela inteira, por `TELA`).
+- De uma vez, com `pr` de 0 a 1: `explosao(pr)` (~30 quadros), `poeira(pr)`, `impacto(pr, { cor, semente })`
+  (~12 quadros), `onda(pr)`.
+- Posição: `noPonto(cartao, ANCORA.<efeito>, [x, y, z], escala, posição_da_câmera)` devolve `{ x, y, z, scale }`
+  para o ponto-âncora do efeito cair no ponto do mundo. Ex.: `A.push({ id: 'ex', ...explosao(p), ...noPonto(c,
+  ANCORA.explosao, [0, 0, -3], 1.2, cam.pos), glow: true })`.
+- `glow: true` só nos que emitem luz (energia, raio, relâmpago, fogo, explosão, aura, brilhos).
+- Folha: `node tools/cardshot.mjs "efeitos.html" stills/efeitos.png` (`e=` escolhe, `cor=` testa outra cor).
+- Golpe completo como modelo: `web/demo_golpe.html` (carga, preparação, disparo, impacto, raio, linhas de
+  concentração e achatar/esticar).
+
 ## cast.js: cartões
 - Formato: `({ key, dw, dh, res, draw: (pen, ctx) => ... })`.
 - **A `key` muda quando, e só quando, o desenho muda.** Inclua todo estado visível e arredonde o tempo
@@ -116,7 +166,7 @@ node tools/cardshot.mjs 'elenco.html?mod=rz.js&k=heroi,rival&expr=neutral,grin,s
 - Desenho com `Pen`: `p.ol` (espessura do contorno), `p.poly`, `p.ell`, `p.line`, `p.stroke`, `p.band`, `p.rect`.
   Contorno escuro `INK`.
 - Cartões de pessoa recebem a luz da cena sozinhos: `lit: false` desliga e `glow: true` faz brilhar (bloom).
-- **Efeitos já feitos:** ver a Parte 4 do padrão (aprovados em `exemplos/17-…/web/rz.js`).
+- **Efeitos já feitos:** a biblioteca `web/fx.js` (acima) e os da Parte 4 do padrão (`exemplos/17-…/web/rz.js`).
 
 ## world.js e kits 3D
 - `tbox(w, h, d, cor/textura)`, `add(...)` e texturas pintadas em canvas para chão, paredes, madeira e pedra.

@@ -63,11 +63,12 @@ Uma ideia boa tem:
 - Cada parágrafo se liga ao anterior por uma ponte: nenhuma informação "jogada seca".
 - O texto vem **pronto para colar na ferramenta de voz**: parágrafos curtos, um por momento da história, separados
   por linha em branco.
-- Uma ferramenta confere o tamanho, os números e cada junção entre parágrafos antes de o roteiro chegar a você.
+- Uma ferramenta confere o tamanho, os números e cada junção entre parágrafos antes de o roteiro chegar a você, e
+  marca em cada frase os riscos conhecidos (mãos, impacto, efeito, explicação, cenário, nome, verbo de ação).
 
 **Junto com o roteiro, você recebe:**
-- **a folha de personagens:** cada personagem do vídeo com as expressões e a pose principal (o golpe, a ação). Erro
-  de personagem se corrige aqui, antes de qualquer cena;
+- **a folha de personagens:** cada personagem do vídeo com as expressões, as reações e a pose principal (o golpe,
+  a ação), e a prancha das poses de luta quando houver. Erro de personagem se corrige aqui, antes de qualquer cena;
 - **a tabela frase × ação:** o que aparece na tela em cada frase.
 
 ### Etapa 3: Narração
@@ -91,6 +92,10 @@ A voz nunca é cortada nem acelerada: **a imagem é que segue a voz**.
 - **Luz por atos:** dia na apresentação, pôr do sol quando algo dá errado, noite azul no clímax e na explicação.
 - **Explicação:** quando o roteiro explica um mecanismo, o vídeo vai para um cenário de explicação (raio-X, corte
   em camadas, gráfico ou a analogia em close).
+- **Peças prontas primeiro:** cenários já aprovados (catálogo), poses de ação, efeitos (energia, raio, explosão,
+  poeira, impacto, aura, linhas de velocidade…) e sons de golpe vêm das bibliotecas do kit.
+- **Cena piloto (trava 2,5):** quando o vídeo tem pose, efeito ou modelo novo, a cena mais difícil chega pronta,
+  com som e legenda, antes de montar o resto.
 
 ### Etapa 5: Prévia e conferência (trava 3)
 Antes do render completo, o Claude manda:
@@ -112,14 +117,20 @@ Você aprova ou pede ajuste. Corrigir aqui custa um quadro; depois do render, cu
 - **Render:** completo em cerca de 20 a 25 minutos, em segundo plano. Depois vêm a transição suave em cada corte, a
   junção de imagem, som e legenda e a conferência final (sem quadro congelado ou preto, volume certo, nova folha
   frase × imagem do vídeo pronto).
-- O MP4 é enviado para você assistir.
+- **Revisão pré-publicação (trava 4):** uma ferramenta confere duração, final, volume, legenda, imagem, clarões
+  por segundo e planos, e monta uma folha do vídeo do tamanho de um celular. Nada com sinal vermelho segue.
+- O MP4 é enviado para você assistir, com os avisos amarelos que sobraram.
 
 ### Etapa 7: "finalizar"
 Quando você diz **finalizar**:
 - **duas capas:** a principal é sempre a mais chamativa, com etiqueta vermelha e palavra de impacto em amarelo;
 - **texto do post** numa linha, `Capa · Legenda · Hashtags`, mais opções extras de capa;
 - **salvamento:** o OneDrive recebe tudo; o Google Drive recebe tudo menos o vídeo **[ajuste por canal]**;
-- repositório, biblioteca de cenas e padrão de qualidade atualizados com as regras novas.
+- repositório, biblioteca de cenas e padrão de qualidade atualizados com as regras novas;
+- cada pedido de correção anotado no registro de retrabalho, para a próxima melhoria atacar o erro que mais custa.
+
+Depois de publicado, se você mandar a curva de retenção do TikTok, o Claude aponta em que frase e plano o público
+saiu e transforma a causa em regra.
 
 ---
 
@@ -164,7 +175,7 @@ Todo o resto (travas, tempo, batidas, ritmo, conferências, som, render, entrega
 ## 7. Onde está cada coisa neste repositório
 | Pasta | Conteúdo |
 |---|---|
-| `docs/` | este documento, o padrão de qualidade, o prompt mestre e as ferramentas de sincronia (`sync.sh`, `doc_check.py`) |
+| `docs/` | este documento, o padrão de qualidade, o prompt mestre, o registro de retrabalho (`registro-de-retrabalho.md`, `retrabalho.py`), a galeria do "não" e as ferramentas de sincronia (`sync.sh`, `doc_check.py`) |
 | `skill/animated-short-studio/` | a skill (instruções e kit com motor e ferramentas) |
 | `modelos/` | narrações enviadas, roteiros e textos de post usados como modelo |
 | `exemplos/` | o projeto completo de cada vídeo produzido, com capas e prévias |

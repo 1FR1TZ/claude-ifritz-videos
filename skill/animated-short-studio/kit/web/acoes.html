@@ -1,0 +1,35 @@
+<html><head><meta charset="utf-8"></head><body style="margin:0;background:#ece6d8"><canvas id="c"></canvas>
+<script type="module">
+// Folha de poses de ação (Trava 2): cada personagem nas poses de perfil que o roteiro pede, para aprovação.
+// node tools/cardshot.mjs 'acoes.html?k=lutador&p=carga:0.6,disparo:0.3,disparo:1,soco:1,chute:1,defesa:0,salto:0.5,corrida:0.25' stills/acoes.png
+//   k = roupas de O; p = lista tipo:t; mod = módulos do vídeo com roupas fora do cast.js; fx=1 desenha a energia nas mãos
+import { O } from './cast.js';
+import { exFig } from './acao.js';
+import * as TB from './toonbase.js';
+const { Pen } = TB;
+await document.fonts.load('60px Anton').catch(() => {});
+const q = new URLSearchParams(location.search);
+for (const m of (q.get('mod') || '').split(',').filter(Boolean)) await import('./' + m);
+const fx = q.get('fx') ? await import('./fx.js').catch(() => null) : null;
+const keys = (q.get('k') || Object.keys(O)[0]).split(',');
+const poses = (q.get('p') || 'carga:0.7,disparo:1,soco:1,chute:1,defesa:0,salto:0.5').split(',').map((s) => { const [k, t] = s.split(':'); return [k, Number(t ?? 0)]; });
+const W = 440, H = 360, L = 190, T = 50, c = document.getElementById('c'), g = c.getContext('2d');
+c.width = L + poses.length * W; c.height = T + keys.length * H;
+g.fillStyle = '#ece6d8'; g.fillRect(0, 0, c.width, c.height);
+g.font = '26px Anton'; g.fillStyle = '#2a1a14'; g.textAlign = 'center';
+poses.forEach(([k, t], i) => g.fillText(`${k} ${t}`, L + i * W + W / 2, 34));
+keys.forEach((k, r) => {
+  const y0 = T + r * H; g.fillStyle = r % 2 ? '#e4ddcc' : '#efe9dc'; g.fillRect(0, y0, c.width, H);
+  g.fillStyle = '#2a1a14'; g.textAlign = 'left'; g.font = '32px Anton'; g.fillText(k, 14, y0 + 50);
+  poses.forEach(([kind, t], i) => {
+    const s = (H - 20) / 1000, golpe = kind === 'carga' || kind === 'disparo', o = { roupa: k, expr: golpe ? 'determined' : 'stern' };
+    if (fx && golpe) o.energia = { s: 1.3, forca: kind === 'disparo' ? 1 : 0.5 + 0.5 * Math.max(0, Math.min(1, t)) };
+    const fig = exFig(kind, t, o);
+    g.save(); g.beginPath(); g.rect(L + i * W, y0, W, H); g.clip();
+    g.translate(L + i * W + W / 2 - (fig.dw / 2) * s, y0 + 10); g.scale(s, s);
+    fig.draw(new Pen(g), g);
+    g.restore();
+  });
+});
+window.done = true;
+</script></body></html>

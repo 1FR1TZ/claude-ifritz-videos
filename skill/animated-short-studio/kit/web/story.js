@@ -63,6 +63,11 @@ export const SHOT_LIST = SHOTS;
 const MC = document.createElement('canvas').getContext('2d');
 const HUD_K = 0.21, HUD_Y = 0.66, HUD_GAP = 0.2;
 const FLASHES = [1258];
+// quadros de impacto (imagem invertida em duas cores por 2 quadros, no instante do golpe). Regra de fotossensibilidade:
+// no máximo 3 clarões ou impactos por segundo somados, e só nos golpes de verdade (padrão 4.2). Ex.: [1192]
+const IMPACTOS = [];
+// efeitos na tela inteira (linhas de velocidade/concentração do fx.js), de f0 a f1: { f0, f1, card: (f) => velocidade(f / 30) }
+const TELA = [];
 const KICKS = [[1258, 0.015]];
 const walk = (f, f0, f1, x0, x1) => { const t = prog(f, f0, f1); return { x: lerp(x0, x1, t), moving: f > f0 && f < f1, phase: ((f - f0) * 0.045) % 1 }; };
 const AX = 1.4, AZ = -2.05, SEAT = -0.2; // seated behind the desk: the card sinks so hands reach the desk top // the animator's desk spot (front row) in the studio
@@ -214,8 +219,12 @@ export const state = (f) => {
       const yc = (big ? 0.12 : sm ? -0.17 : HUD_Y - slot * HUD_GAP) * d * th - card.dh * 0.00225 * sc / 2;
       A.push({ id: 'hud' + slot + s, x: pos[0] + fx * d + ux * yc, y: pos[1] + fy * d + uy * yc, z: pos[2] + fz * d + uz * yc, scale: sc, blob: false, fog: false, order: 8, face: true, ...card });
     });
+    // efeitos de tela inteira (cartão 1080×1920): ocupam o quadro todo, entre a câmera e a cena
+    TELA.forEach(({ f0, f1, card }, i) => { if (f < f0 || f > f1) return; const c = card(f), dt = 0.6, sc = (2 * dt * th) / (c.dh * 0.00225), yb = -dt * th;
+      A.push({ id: 'tela' + i, x: pos[0] + fx * dt + ux * yb, y: pos[1] + fy * dt + uy * yb, z: pos[2] + fz * dt + uz * yb, scale: sc, blob: false, fog: false, order: 7, face: true, ...c }); });
   }
   for (const fl of FLASHES) if (f >= fl && f < fl + 5) g.flash = Math.max(g.flash, 0.45 * (1 - (f - fl) / 5));
+  for (const im of IMPACTOS) if (f >= im && f < im + 2) { g.impact = 1; g.flash = 0; }
   st.center = [look[0], st.cy ?? 0, look[2]];
   return st;
 };

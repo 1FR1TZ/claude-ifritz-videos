@@ -4,6 +4,21 @@ Tudo sintetizado em código (`audio.py`), sem bancos de som com direitos. Escrev
 `work/sfx.wav` (48 kHz mono). O picture lock vem antes: mudou o tempo da imagem, refaz o som. Os valores (níveis,
 rampas, andamento) estão em `padrao-de-qualidade.md`, 1.7; os erros de som são a família I.
 
+## Biblioteca `tools/sons.py`
+```python
+import sys; sys.path.insert(0, 'tools'); from sons import *
+put(sfx, impacto3(1.0), fr(1192), 0.5)        # golpe que acerta: estalo + corpo + cauda
+put(sfx, swell(1.2), fr(1192) - 1.2, 0.3)     # subida que termina no quadro do impacto
+mus = tema('shonen', DUR)                     # ou tema('misterio' | 'comedia' | 'drama' | 'japones', DUR, stems=True)
+```
+- Golpes: `impacto3(forca, peso)`, `golpe_ar()`, `passo()`, `pouso()`.
+- Um som para cada efeito do `fx.js`: `carga(d)`, `disparo(d)`, `explosao_som()`, `relampago_som()`,
+  `poeira_som()`, `fogo_som(d)`, `fumaca_som(d)`, `aura_som(d)`, `brilho_som()`, `onda_som()`, `velocidade_som(d)`.
+- Cada função devolve um array mono a 48 kHz com pico perto de 1: o volume fica no `put` e no `mix.py`.
+- Amostra para ouvir tudo: `python3 tools/sons.py` → `out/sons_amostra.wav` e `out/sons_amostra.txt` (tempos).
+- Som novo entra na biblioteca (com o nome do efeito) e na amostra, não solto no `audio.py`.
+- Celular: o alto-falante quase não toca abaixo de ~200 Hz; o peso do golpe vem do estalo e dos médios.
+
 ## Trilha
 - Uma música contínua, com andamento fixo de 96 a 104 BPM (acima de ~110 cansa) e camadas que entram e saem com
   sobreposição, nunca deixando buraco. Escala maior para leveza, menor para drama.
@@ -14,6 +29,8 @@ rampas, andamento) estão em `padrao-de-qualidade.md`, 1.7; os erros de som são
 
 ## Efeitos
 - Um efeito por ação, **cada repetição diferente**: `from tools.sfx_vary import vary` e `put(sfx, vary(som(), rng), t)`.
+- Golpe que acerta: `impacto3` no quadro do contato; antes dele, `golpe_ar` no movimento ou `swell` terminando no
+  quadro do impacto. Na carga e no disparo, `carga` e `disparo` seguem a energia da imagem.
 - O quadro de cada som segue a **mesma curva da animação** (quando a peça aparece, quando o movimento chega) e começa
   depois da transição (~8 quadros após o corte).
 - Nada de whoosh de ruído chiado ("fráá") nem vento contínuo: use swell tonal suave e baixo.

@@ -74,7 +74,10 @@ Você sabia disso? Comenta aí.
 ```
 
 Conferência antes de mandar: `python3 tools/script_check.py roteiro.txt --plano work/FRASES.md`. Mostra palavras,
-duração estimada, algarismos, frases longas, final e junções, e gera a tabela frase × ação da Trava 2.
+duração estimada, algarismos, frases longas, final e junções, e gera a tabela frase × ação da Trava 2. Também marca
+os **riscos por frase** pelas famílias do padrão: mãos e poses (C), física e impacto (B, F), efeito (F), número ou
+explicação (A, F), cenário ou objeto (B), nome próprio (D) e verbo de ação (E). A frase com mais riscos é a
+candidata à cena piloto (Trava 2,5).
 
 ## Voz (Google AI Studio, padrão do canal)
 - Voz **Puck**.

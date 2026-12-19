@@ -9,6 +9,13 @@ não pela aparência. As contradições entre documentos foram resolvidas pelo q
 mostram, e a conferência passou a ter travas de aprovação. O índice da Parte 6 mostra para onde foi cada grupo
 antigo.
 
+**Ferramentas de prevenção (18/12/2026, noite):** detector de riscos no roteiro, cena piloto, revisão
+pré-publicação com semáforo, teste de celular, registro de retrabalho, galeria do "não" e leitura da retenção
+(Parte 2 e Parte 5). Peças novas do motor: expressões e reações, corpos por papel, poses de ação de perfil,
+animação secundária, biblioteca de efeitos e de sons, quadro de impacto e catálogo de cenários (1.5, 1.7, 1.8 e
+Parte 4). As peças visuais novas foram mandadas ao usuário em folhas de aprovação; até a resposta, valem como
+"em aprovação".
+
 **Como usar**
 - **Antes de cada vídeo:** ler a Parte 1 (valores) e a Parte 2 (travas).
 - **Durante a montagem:** a Parte 3 diz como cada família de erro aparece, qual é a causa e qual teste a pega. A
@@ -78,6 +85,9 @@ Referência visual aprovada: "O episódio proibido" v3 (10/12/2026), com o ritmo
 - **Efeitos de câmera:**
   - tremor de 7 quadros, alternando o lado, só em impacto forte;
   - flash branco só na virada principal;
+  - quadro de impacto (imagem invertida em duas cores por 2 quadros, `IMPACTOS` no `story.js`) só no golpe que
+    acerta, no máximo um por golpe;
+  - **fotossensibilidade:** no máximo 3 clarões ou quadros de impacto por segundo, somados (o `revisao.py` confere);
   - elementos entram em ~0,5 s e fundos animados giram devagar;
   - desfoque de movimento automático (obturador 0,35, máximo ~22 px), nunca através de um corte; títulos presos à
     câmera não borram.
@@ -135,16 +145,29 @@ Referência visual aprovada: "O episódio proibido" v3 (10/12/2026), com o ritmo
   | Feminina | dois sinais: cabelo comprido ou rabo de cavalo + saia com blusa |
   | Estudante | uniforme escolar japonês |
   | Criança | `build: 'kid'` |
-  | Lutador | proporção de lutador e quimono com faixa (`sash`), nunca alças (Parte 4) |
+  | Lutador | `build: 'fighter'` (ombros, tronco em V, pernas e braços grossos) + quimono `gi: { gola, faixa, inner }` (gola cruzada, faixa com nó), nunca `belt` |
+  | Idoso | `build: 'elder'` + barba e sobrancelhas brancas (`beard`, `beardLen`, `browCol`), com a boca livre |
 - **Rosto livre:** barba, cabelo e acessórios não cobrem olhos nem boca.
 - **Vida:**
   - piscada a cada 0,5 a 2,3 s, no formato de 4 quadros: meio, fechado, fechado, meio (`blinkAt(f, seed)`);
   - caminhada com passo de 9 a 12 quadros e balanço de 3 a 7%;
-  - gestos com preparo e exagero, chegando de 0 a 3 quadros antes da palavra.
+  - gestos com preparo e exagero, chegando de 0 a 3 quadros antes da palavra;
+  - **animação secundária** (`web/anim.js`): preparação e exagero no golpe (`golpeT`), achatar e esticar no
+    impacto (`achata` → campo `stretch` do cartão, base no chão), roupa, saia e rabo de cavalo balançando depois
+    do movimento (`balanco` → opção `vento` do corpo), entrada com exagero (`entra`) e tremor do ator atingido
+    (`tremor`).
 - **Expressões que existem:**
   - `neutral`, `stern`, `grin`, `laugh`, `smile`, `smile_closed`, `whistle`, `nervous`, `shock`, `relief`,
-    `relief_open`, `dazed`, `pained`, `lick`;
+    `relief_open`, `dazed`, `pained`, `lick`, e desde 18/12 `proud` (orgulho), `angry` (raiva), `sad` (tristeza),
+    `determined` (decidido), `cry` (choro) e `scared` (medo);
   - qualquer outro nome para o render com uma mensagem de erro.
+- **Reações de anime sobre o rosto** (`react`, uma ou uma lista): `gota` (gota de suor), `veia` (marca de
+  raiva), `brilho` (olhos brilhando), `lagrimas`, `rubor` e `sombra` (desânimo). Combinar com a expressão
+  (`cry` + `lagrimas`, `angry` + `veia`, `nervous` + `gota`).
+- **Poses de ação de perfil** (`web/acao.js`, `exFig(tipo, t, opções)`): `carga` (mãos em concha atrás do
+  quadril), `disparo` (as duas mãos empurrando para a frente), `soco`, `chute`, `defesa`, `salto`, `corrida` e
+  as de exercício. Valem para qualquer roupa de `O` (com saia, cabelo comprido e barba de perfil), `lado: -1`
+  espelha, e `energia: { s, forca, cor }` desenha a energia do golpe entre as mãos, dentro do próprio cartão.
 
 ### 1.6 Textos na tela
 **Mapa de zonas** (de cima para baixo, no quadro 1080×1920):
@@ -187,7 +210,13 @@ Referência visual aprovada: "O episódio proibido" v3 (10/12/2026), com o ritmo
 - Nomes compostos não se partem ("VAZIO ROXO", "DEMON SLAYER").
 
 ### 1.7 Som
-- **Origem:** tudo sintetizado em código (`audio.py`), sem banco de sons nem direitos autorais.
+- **Origem:** tudo sintetizado em código (`audio.py`), sem banco de sons nem direitos autorais. A biblioteca
+  `tools/sons.py` tem os sons prontos (amostra: `python3 tools/sons.py` → `out/sons_amostra.wav`):
+  - golpe em três camadas (`impacto3`: estalo + corpo + cauda), ar cortado (`golpe_ar`), passo e pouso;
+  - um som para cada efeito do `fx.js`: `carga`, `disparo`, `explosao_som`, `relampago_som`, `poeira_som`,
+    `fogo_som`, `fumaca_som`, `aura_som`, `brilho_som`, `onda_som`, `velocidade_som`;
+  - subida tonal (`swell`) que termina no quadro do impacto;
+  - trilha por gênero (`tema`: `shonen`, `misterio`, `comedia`, `drama`, `japones`), contínua e com stems.
 - **Trilha:**
   - uma música contínua, com andamento fixo de 96 a 104 BPM (acima de ~110 cansa) e poucas notas por compasso;
   - camadas que se sobrepõem, nunca deixando buraco;
@@ -209,13 +238,19 @@ Referência visual aprovada: "O episódio proibido" v3 (10/12/2026), com o ritmo
 - **Efeitos:**
   - um por ação, e cada repetição sai diferente (`tools/sfx_vary.py`);
   - o quadro de cada som segue a curva da animação e começa depois da transição (~8 quadros);
-  - o som de impacto cai no quadro em que o movimento chega.
+  - o som de impacto cai no quadro em que o movimento chega;
+  - **celular:** o alto-falante quase não toca abaixo de ~200 Hz. O peso do golpe vem do estalo e dos médios
+    (corpo saturado), não só do grave; o `impacto3` já é feito assim.
 - **Sem ruído chiado:** nada de whoosh chiado ("fráá") nem vento ou multidão de ruído contínuo. Usar um swell
   tonal suave e baixo, ou nada.
 - **Final:** só um toque grave no "COMENTA AÍ"; trilha e efeitos apagam junto com a imagem.
 - **Trecho de voz mais alto:** ajuste suave só de volume (`tools/voice_ride.py`, rampas de 0,3 s), nunca de tempo.
 
 ### 1.8 Cenários, kits e licenças
+- **Reaproveitar antes de construir:** antes de criar um cenário, olhar o catálogo dos cenários aprovados
+  (`python3 tools/catalogo_cenarios.py` → `~/shorts/_catalogo/cenarios.jpg` e `cenarios.md`, com o projeto, a
+  luz e o quadro de cada um) e copiar o código do `world.js` indicado. Reaproveita-se o código, não a cena: o
+  enquadramento muda (`dup_scenes.py` confere). O catálogo usa quadros finais e fica fora do GitHub.
 - **Kits Kenney (CC0):** ficam no repositório (`assets/kenney/`) e em `~/shorts/assets/` (ligados como
   `web/assets`). São carregados com `await` antes do primeiro quadro, senão a superfície sai preta.
 
@@ -249,6 +284,7 @@ Referência visual aprovada: "O episódio proibido" v3 (10/12/2026), com o ritmo
   Ler a licença antes de usar (ex.: OpenPose foi descartado por ser só para pesquisa não comercial).
 
 ### 1.9 Publicação ("finalizar")
+- **Antes do "finalizar":** a revisão pré-publicação (Trava 4, Parte 2) sem nenhum vermelho.
 - **Capas** em 1080×1920, com duas opções:
   - fundo renderizado à parte (`NOHUD=1` e `CAMOVR`), com o assunto na metade de baixo e o topo livre;
   - **principal** = a mais chamativa: etiqueta vermelha + título curto (até 5 palavras) em Anton branco com contorno
@@ -278,6 +314,9 @@ Referência visual aprovada: "O episódio proibido" v3 (10/12/2026), com o ritmo
   - regras novas neste documento (Parte 5);
   - pacote da skill.
 - **Fim:** terminar com um resumo curto do que foi salvo e onde.
+- **Depois de publicado** (2 a 3 dias): se o usuário mandar a curva de retenção, `python3 tools/retencao.py
+  "0:100,3:78,…"` mostra a queda no gancho e as quatro maiores quedas com o plano e a frase de cada uma
+  (`out/retencao.md`, `stills/retencao.jpg`). A causa vira regra pela Parte 5.
 
 ---
 
@@ -288,14 +327,30 @@ por completo; cada trava existe para o erro aparecer enquanto corrigir ainda cus
 
 | Trava | Quando | O que vai para o usuário | Como gerar |
 |---|---|---|---|
-| **1. Roteiro** | antes da gravação | texto da voz no formato do TTS + instrução de estilo | `python3 tools/script_check.py roteiro.txt` limpo (tamanho, algarismos, frases longas e pontes conferidas uma a uma) |
-| **2. Personagens e plano** | junto com a Trava 1: o usuário confere enquanto grava | folha de personagens (expressões e pose-chave de cada um) + tabela frase × ação | `node tools/cardshot.mjs "elenco.html?mod=…&k=…&expr=…&pose=…" stills/elenco.png` e `script_check.py --plano work/FRASES.md` preenchida |
-| **3. Prévia** | depois do áudio, antes do render completo | folha frase × imagem + prévia por plano + resumo das checagens | `tools/frase_sheet.py`, `tools/triptych.py`, `qa_layout.mjs`, `dup_scenes.py`, `lookmatch.py` |
+| **1. Roteiro** | antes da gravação | texto da voz no formato do TTS + instrução de estilo | `python3 tools/script_check.py roteiro.txt` limpo (tamanho, algarismos, frases longas e pontes conferidas uma a uma) e os **riscos por frase** lidos |
+| **2. Personagens e plano** | junto com a Trava 1: o usuário confere enquanto grava | folha de personagens (expressões e pose-chave de cada um) + prancha das poses de ação + tabela frase × ação | `node tools/cardshot.mjs "elenco.html?mod=…&k=…&expr=…&pose=…" stills/elenco.png`, `acoes.html?k=…&p=carga:1,disparo:1&fx=1` e `script_check.py --plano work/FRASES.md` preenchida |
+| **2,5. Cena piloto** | depois do áudio, quando o vídeo tiver pose, efeito ou modelo novo | a cena mais difícil completa, com som e legenda (~3 a 6 s) + 3 quadros de estilo | `bash tools/piloto.sh <início_s> <fim_s>` → `out/piloto.mp4`; `bash tools/piloto.sh estilo q1,q2,q3` → `stills/estilo.jpg` |
+| **3. Prévia** | depois do áudio (e da piloto), antes do render completo | folha frase × imagem + prévia por plano + resumo das checagens | `tools/frase_sheet.py`, `tools/triptych.py`, `qa_layout.mjs`, `dup_scenes.py`, `lookmatch.py` |
+| **4. Revisão pré-publicação** | com o MP4 pronto, antes de mandar e antes do "finalizar" | `out/revisao.md` (semáforo por família + veredito) + teste de celular | `python3 tools/revisao.py "out/<Título>.mp4" --layout` (no "finalizar", `--entrega final` confere capas e txt) |
+
+**O que entra na Trava 1:** o `script_check.py` marca, frase por frase, os riscos conhecidos: mãos e poses (C),
+física e impacto (B, F), efeito (F), número ou explicação (A, F), cenário ou objeto (B), nome próprio (D) e verbo
+de ação (E). A coluna "Riscos" do `work/FRASES.md` diz o que planejar com cuidado.
 
 **O que entra na Trava 2:**
 - **Personagens:** a pose-chave é a ação real da história (o golpe com as duas mãos, a pose de luta, o objeto
   segurado). Se o motor não tiver a pose ou a roupa, ela é criada antes (Parte 4).
 - **Plano:** a tabela tem uma linha por frase e a ação visível de cada uma (família E).
+
+**O que entra na Trava 2,5:** a cena que concentra os riscos novos sai pronta (render final, som e legenda) antes
+do resto do vídeo, junto com 3 quadros de estilo de cenas diferentes. Se não for aprovada, corrige-se só ela.
+
+**O que entra na Trava 4:** o `revisao.py` confere sozinho a duração, a segurada depois do "Comenta aí", o tamanho
+do roteiro, volume e pico, quadro congelado ou preto, mixagem atualizada, ataques da trilha, legenda (números,
+palavras por bloco e atraso), planos e títulos, `push: 0`, as metas de imagem, clarões por segundo e, no
+"finalizar", capas, txt e nomes de arquivo. Depois é preciso olhar `stills/revisao/frase_sheet.jpg` e
+`stills/revisao/celular.jpg` (8 quadros na largura de um celular, 390 px) e responder às perguntas por família e à
+do celular no próprio `out/revisao.md`. Vermelho = corrigir antes de mandar; amarelo = mandar com o aviso.
 
 **Conferência antes da Trava 3** (tudo corrigido ou justificado antes de mandar):
 1. `node tools/qa_layout.mjs 3`: CORTE, TEXTO, TEXTxPERS, BORDA, LADO (família A) e FLUTUA (família B).
@@ -304,7 +359,8 @@ por completo; cada trava existe para o erro aparecer enquanto corrigir ainda cus
 4. Cenas repetidas: `python3 tools/dup_scenes.py check` contra os vídeos já entregues.
 5. Imagem: `python3 tools/lookmatch.py stills/frases --every 1`. Fora da meta, corrigir a maior diferença e anotar
    em `work/RODADAS.md` (antes, depois e o que não funcionou).
-6. Modelos e poses: `node tools/bbox.mjs` e `node tools/pose_check.mjs`, quando houver móveis ou poses de ação.
+6. Modelos e poses: `node tools/bbox.mjs` e `node tools/pose_check.mjs`, quando houver móveis ou poses de ação
+   (o `web/cardcheck.html` roda todas as poses do `acao.js`).
 7. Efeitos principais olhados em tamanho grande (família F).
 8. **Revisão por família:** responder às 9 perguntas abaixo olhando as folhas.
 
@@ -319,6 +375,7 @@ por completo; cada trava existe para o erro aparecer enquanto corrigir ainda cus
 | E | Cada frase tem sua ação na tela, no momento da palavra? As frases que relembram mostram cada item? |
 | F | Cada efeito tem camadas e movimento? A ação é real, e não um objeto solto? |
 | G | Render com `DONE` e N quadros? Sem pisca-pisca nem quadro congelado? Nada aprovado mudou sem pedido? |
+| Celular | Na folha do celular, título, legenda, rosto e a ação principal se leem sem ampliar? |
 | H | Roteiro com pontes, dentro de 195 a 220 palavras e pronúncia escrita como se fala? |
 | I | Música a −6 dB, rampas longas, efeitos no quadro certo e final grave? |
 
@@ -327,11 +384,15 @@ por completo; cada trava existe para o erro aparecer enquanto corrigir ainda cus
 - Esperar `DONE` e N quadros, depois `python3 tools/dissolve.py` e `bash finish.sh`.
 - Conferir `out/qa_sheet.jpg` e a folha frase × imagem do MP4 (`tools/frase_sheet.py mp4 …`): sem quadro congelado
   nem preto, volume em ~−14 LUFS.
-- Só então mandar o vídeo.
+- Trava 4: `python3 tools/revisao.py "out/<Título>.mp4" --layout` sem vermelho e as perguntas respondidas.
+- Só então mandar o vídeo, com os amarelos que sobraram ditos em uma linha.
 
 ---
 
 ## Parte 3 — Mapa de erros recorrentes (famílias A a I)
+
+Exemplos em imagem do que não fazer, por família: `docs/galeria-do-nao/`. Quantas vezes cada família já gerou
+retrabalho: `python3 docs/retrabalho.py` (na revisão de 18/12: H 9, C 8, E 4, F 3, D 3, B 3).
 
 Cada família tem: **como aparece**, **causa raiz**, **regras** e **teste que pega**. Os números entre parênteses
 são os grupos antigos (Parte 6).
@@ -419,6 +480,10 @@ para caber no enquadramento.
 - **Pose real:** a pose é a da fala e da obra (mãos juntas ao lado do corpo, empurrar para a frente, as duas mãos).
   Se o motor não tiver a pose, ela é criada antes de montar as cenas (Parte 4); nunca se troca por uma pose
   parecida.
+- **Golpe de duas mãos:** de perfil, `exFig('carga' | 'disparo', t, { energia })` (`acao.js`). A energia é
+  desenhada dentro do cartão do personagem, presa às mãos (`maosDe` dá o ponto para encostar o raio). O `t` do
+  disparo vem de `golpeT` (preparação antes, exagero depois). De frente, o corpo inteiro ainda segura com uma mão:
+  usar o perfil ou o close das mãos.
 - **Braços:** de manga grossa (`sleeve`, `cuff`) em todo personagem de corpo inteiro.
 - **Close de mão:** usar os sprites de mão do usuário (palma arredondada, quatro dedos com comprimentos reais,
   polegar ao lado, contorno grosso), com o pulso no centro do punho da manga.
@@ -436,9 +501,9 @@ para caber no enquadramento.
 
 **Teste:**
 - `node tools/pose_check.mjs` aponta cabeça afundada, membro esticando ou encolhendo, junta invertida, pé fora do
-  chão ou atravessando, e mão dentro da cabeça. Todo boneco novo registra as juntas em `EXJ` para entrar na
-  checagem.
-- Prancha de poses de ação (`web/cardtest.html` + `tools/cardshot.mjs`) e a pose-chave na folha de personagens
+  chão ou atravessando, mão dentro da cabeça e braço da frente cruzando o rosto. Todo boneco novo registra as
+  juntas em `EXJ` para entrar na checagem.
+- Prancha de poses de ação (`web/acoes.html` + `tools/cardshot.mjs`) e a pose-chave na folha de personagens
   (Trava 2).
 
 ### D. Desenho de personagem (antigos 11, 21, 27, 30, 31, 46)
@@ -456,9 +521,11 @@ para caber no enquadramento.
     pernas com `legCol`). O vestido inteiriço (`dress`) vira um saco e não serve.
   - **estudante:** uniforme escolar japonês preto, com botões dourados nos meninos e lenço vermelho nas meninas.
     Os outros figurantes usam roupas variadas.
-  - **lutador:** ombros, tronco e pernas com volume e quimono com gola cruzada e faixa na cintura (`sash`).
-    Atenção: `belt` desenha **alças cruzadas** de soldado, não faixa.
-  - **idoso:** cabelo e barba sem cobrir boca nem olhos.
+  - **lutador:** `build: 'fighter'` (ombros, tronco em V, pernas e braços grossos) e quimono com gola cruzada e
+    faixa com nó (`gi: { gola, faixa, inner }`; só a faixa: `sash`). Atenção: `belt` desenha **alças cruzadas**
+    de soldado, não faixa.
+  - **idoso:** `build: 'elder'`, barba (`beard`, `beardLen`) e sobrancelhas (`browCol`) sem cobrir boca nem
+    olhos.
   - **criança:** `build: 'kid'`.
 - **Versões do mesmo personagem:** cada uma muda algo visível de longe (cabelo comprido ou curto, idade, roupa), e o
   detalhe citado na fala aparece com clareza.
@@ -471,7 +538,8 @@ para caber no enquadramento.
   - a base do desenho coincide com a base do cartão, e o apoio faz parte do corpo;
   - é conferida sozinha numa prancha: no chão, numa mesa e num degrau.
 
-**Teste:** folha de personagens (`web/elenco.html`) aprovada pelo usuário na Trava 2.
+**Teste:** folha de personagens (`web/elenco.html`) aprovada pelo usuário na Trava 2, com as expressões e as
+reações (`react`) que o roteiro pede.
 
 ### E. Imagem fora da fala (antigos 12 — legenda fora do tempo, 25 — regravação, 41, 42, 44)
 **Como aparece**
@@ -509,6 +577,11 @@ para caber no enquadramento.
 **Causa raiz:** mostrar um objeto ou uma forma no lugar da ação real, sem camadas nem reação.
 
 **Regras**
+- **Biblioteca de efeitos** (`web/fx.js`, folha `web/efeitos.html`): energia, raio, relâmpago, fogo, fumaça,
+  explosão, poeira, estrela de impacto, onda de choque, aura, brilhos e linhas de velocidade (radial ou reta, na
+  tela inteira por `TELA` no `story.js`). Efeito novo entra na biblioteca e na folha, não solto no vídeo.
+  `noPonto(cartão, ANCORA.x, ponto, escala, câmera)` encosta o efeito no lugar certo; `glow: true` só nos que
+  emitem luz.
 - **Efeito:**
   - camadas (borda escura, meio, brilho claro), movimento próprio a cada quadro, partículas, brilho em volta e
     reação do cenário (luz, cor, tremor leve);
@@ -535,6 +608,9 @@ para caber no enquadramento.
   - quadro de cavalete é cartão plano à frente do suporte; pilha de livros é 3D e cresce uma peça por vez dentro do
     tampo.
 - **Setas de explicação:** centradas no ponto da ação, em tons da cor do efeito.
+- **Golpe completo** (modelo em `web/demo_golpe.html`): carga com a energia crescendo → preparação → disparo com
+  exagero → estrela de impacto e linhas de concentração no quadro do disparo → raio saindo da mão → achatar e
+  esticar no impacto; o som segue as mesmas marcas (`carga`, `swell`, `impacto3`, `disparo`).
 - **Ritmo:** seguir 1.3 (dissolve, flash e tremor só onde a regra manda, entradas de ~0,5 s).
 
 **Teste:** cada efeito principal olhado em tamanho grande na Trava 3. Se parecer forma geométrica, refazer.
@@ -612,10 +688,11 @@ final em "Comenta aí" e cada junção entre parágrafos. Ler as junções uma a
 **Causa raiz:** camadas sem sobreposição, rampas curtas e sons marcados em espaçamento fixo em vez da curva da
 animação.
 
-**Regras:** as de 1.7.
+**Regras:** as de 1.7. Som de ação sai da biblioteca `tools/sons.py`, com o mesmo nome do efeito; som novo entra
+na biblioteca e na amostra.
 
-**Teste:** a linha impressa pelo `mix.py` (−6 dB e ataques/s), o `finish.sh` (~−14 LUFS) e ouvir as transições e o
-final.
+**Teste:** a linha impressa pelo `mix.py` (−6 dB e ataques/s), o `finish.sh` (~−14 LUFS), o `revisao.py` (mix
+atualizado, ataques da trilha) e ouvir as transições e o final.
 
 ---
 
@@ -623,15 +700,16 @@ final.
 
 | O que falta ou engana | Consequência | O que fazer |
 |---|---|---|
-| Pose de golpe com as duas mãos no personagem de corpo inteiro (mãos em concha ao lado do quadril, empurrar para a frente) | o golpe sai numa mão só (`hold` com `oneHand`) | criar a pose em `toonbase.js` e aprová-la na folha de personagens antes do vídeo; enquanto não existir, mostrar o golpe em close das mãos |
-| Corpo de lutador (ombros, tronco e pernas com volume) e quimono com gola cruzada | o lutador parece o boneco base | criar e aprovar na folha de personagens; a faixa da cintura é `sash` |
-| `belt` desenha alças cruzadas (bandoleira de soldado) | parece arreio em vez de faixa | usar `sash` para faixa de cintura |
-| Expressões `proud`, `angry`, `sad` não existem | o render para com erro | orgulho: `laugh` ou `grin`; raiva: `stern`; tristeza: `pained` ou `nervous`; ou criar a expressão |
+| Golpe de duas mãos **de frente** (corpo inteiro com `bodyFront`) | o `hold` segura com uma mão só | de perfil já existe (`acao.js`: `carga`, `disparo`); de frente, usar o close das mãos até a pose frontal ser criada e aprovada |
+| `exFig` é desenho de perfil | visto de frente ou de cima, o cartão fica achatado | câmera de lado (até ~30° fora do perfil); para frente, `person()` |
+| `belt` desenha alças cruzadas (bandoleira de soldado) | parece arreio em vez de faixa | `gi` (quimono com gola) ou `sash` (só a faixa) |
 | Vestido inteiriço (`dress`) | vira um saco | saia com blusa (`skirt`) |
 | Sprites de mão, braço e raio-X ficam fora do GitHub | em projeto novo sem `web/sprites/`, a mão sob o objeto vira um desenho simples | copiar `web/sprites/` do último projeto; se o espaço de trabalho tiver sido limpo, pedir o zip de novo ao usuário |
 | Destruição animada de construções | o prédio some de um quadro para o outro | montar a construção em peças agrupadas, animar a queda (progresso 0..1) com poeira e manter os destroços à vista |
 
 **Efeitos já feitos, para reaproveitar** (ponto de partida, não cópia):
+- **Biblioteca `web/fx.js`** (18/12, em aprovação): os doze efeitos da família F, com a folha `web/efeitos.html`.
+  Os sons correspondentes estão em `tools/sons.py`.
 - **Aprovados** (`exemplos/17-…/web/rz.js`):
   - esfera de energia com falha (`drawSphere`);
   - shuriken de vento;
@@ -639,9 +717,9 @@ final.
   - quadro-negro com vareta (`board`, `stick`);
   - raio-X em tela cheia (`xrayFull`);
   - cúpula de vento (`windDome`).
-- **Não aprovados** (vídeo arquivado: usar só como rascunho; em `~/shorts/_arquivo/kame/web/km.js`): raio de
-  energia (`beam`), bola de ki (`drawKi`), fogo, fumaça, carro explodindo, placa de nome, contador de anos, mapa de
-  ilhas.
+- **Não aprovados** (vídeo arquivado; em `~/shorts/_arquivo/kame/web/km.js`): raio, bola de energia, fogo e
+  fumaça foram refeitos no `fx.js`; carro explodindo, placa de nome, contador de anos e mapa de ilhas servem só
+  como rascunho.
 
 ---
 
@@ -652,7 +730,12 @@ final.
 3. **Escrever o teste que pega o erro** (ferramenta ou o que olhar na folha). Regra sem teste tende a voltar.
 4. **Valor novo:** se a regra mudar um valor da Parte 1, mudar só lá (cada valor existe num lugar só).
 5. **Limite do motor:** se o erro vier de algo que o motor não faz, acrescentar a linha na Parte 4.
-6. **Sincronizar:** rodar `bash docs/sync.sh` (copia este arquivo para a skill e roda o `doc_check.py`) e atualizar
+6. **Registrar o retrabalho:** uma linha em `docs/registro-de-retrabalho.md` (data, vídeo, pedido, família) e
+   `python3 docs/retrabalho.py` para ver qual família mais custa. A família que lidera ganha a próxima
+   ferramenta ou checagem.
+7. **Galeria do "não":** se o erro se mostra em imagem, acrescentar um caso em `docs/galeria-do-nao/` (quadro
+   refeito sem material do usuário, com a família e a regra).
+8. **Sincronizar:** rodar `bash docs/sync.sh` (copia este arquivo para a skill e roda o `doc_check.py`) e atualizar
    o documento do Project (`claude/padrao-de-qualidade-videos.md`).
 
 ---
@@ -686,3 +769,10 @@ final.
   - valores únicos (roteiro de 195 a 220 palavras, trilha de 96 a 104 BPM, rampa de 1,5 s, bloom só em emissivos);
   - limitações do motor;
   - números da legenda convertidos sozinhos; voz +0,1 s automática.
+- **18/12 (noite):** prevenção e acabamento:
+  - Trava 2,5 (cena piloto e quadros de estilo) e Trava 4 (revisão pré-publicação com semáforo e teste de
+    celular); detector de riscos por frase; registro de retrabalho; galeria do "não"; leitura da retenção;
+  - motor: seis expressões novas, reações de anime, corpos `fighter` e `elder`, quimono `gi`, barba, poses de
+    ação de perfil com energia nas mãos, animação secundária, quadro de impacto, efeitos de tela inteira;
+  - bibliotecas de efeitos (`fx.js`) e de sons (`sons.py`), demo de golpe completo e catálogo de cenários;
+  - checagem nova: braço da frente cruzando o rosto; regra de fotossensibilidade.

@@ -16,7 +16,7 @@ for (const m of (q.get('mod') || '').split(',').filter(Boolean)) await import('.
 const keys = (q.get('k') || Object.keys(O).join(',')).split(',').filter(Boolean);
 const exprs = (q.get('expr') || 'neutral,grin,stern,shock').split(',').filter(Boolean);
 const poses = JSON.parse(q.get('pose') || '[]');
-const cols = [...exprs.map((e) => ({ label: e, o: { expr: e } })), ...poses.map((o) => ({ label: JSON.stringify(o).slice(0, 28), o: { expr: 'neutral', ...o } }))];
+const cols = [...exprs.map((e) => ({ label: e, o: { expr: e } })), ...poses.map((o) => ({ label: o.label ?? (o.react ? [].concat(o.react).join(' + ') : JSON.stringify(o).slice(0, 22)), o: { expr: 'neutral', ...o } }))];
 const W = 300, H = 540, L = 210, T = 56;
 const c = document.getElementById('c'), g = c.getContext('2d');
 c.width = L + cols.length * W; c.height = T + keys.length * H;

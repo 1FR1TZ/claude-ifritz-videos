@@ -150,12 +150,13 @@ const compMat = new THREE.ShaderMaterial({
     sat: { value: 1.25 }, gain: { value: 1.0 }, lift: { value: 0.0 }, vig: { value: 0.22 }, gam: { value: 1.12 }, expo: { value: 1.15 },
     blackLift: { value: new THREE.Color(35 / 255, 19 / 255, 20 / 255) }, blackAmt: { value: 0.3 },
     tint: { value: new THREE.Color(0, 0, 0) }, tintAmt: { value: 0 }, flash: { value: 0 }, fade: { value: 0 },
+    impact: { value: 0 }, impactCol: { value: new THREE.Color(0.08, 0.03, 0.05) }, // quadro de impacto (imagem em duas cores, invertida)
     inkOn: { value: 1 },
     tBloom: { value: rtB1.texture }, tSoft: { value: rtD1.texture }, bloom: { value: 0.5 }, dofFocus: { value: 0 }, dofAmt: { value: 0.55 }, dofK: { value: 1.3 },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
   fragmentShader: `
-  uniform sampler2D tCol, tND, tBloom, tSoft; uniform vec2 px, inkFar; uniform float inkR, sat, gain, lift, vig, gam, expo, blackAmt, tintAmt, flash, fade, inkOn, bloom, dofFocus, dofAmt, dofK;
+  uniform sampler2D tCol, tND, tBloom, tSoft; uniform vec2 px, inkFar; uniform float inkR, sat, gain, lift, vig, gam, expo, blackAmt, tintAmt, flash, fade, inkOn, bloom, dofFocus, dofAmt, dofK, impact; uniform vec3 impactCol;
   uniform vec3 inkCol, tint, blackLift; varying vec2 vUv;
   float L(vec3 c){ return dot(c, vec3(0.2126,0.7152,0.0722)); }
   vec3 toSRGB(vec3 c){ c = max(c, 0.0); return mix(12.92*c, 1.055*pow(c, vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }
@@ -199,6 +200,8 @@ const compMat = new THREE.ShaderMaterial({
     c = c * gain + lift;
     c = mix(c, c * (0.55 + 0.9 * tint) + tint * 0.08, tintAmt);
     vec2 q = vUv - 0.5; c *= 1.0 - vig * smoothstep(0.25, 0.85, length(q * vec2(1.0, 0.75)) * 1.6);
+    // quadro de impacto (anime): o que é claro vira tinta escura e o que é escuro vira papel branco, em duas cores só
+    if (impact > 0.0) { float m = smoothstep(0.3, 0.38, L(c)); c = mix(c, mix(vec3(1.0), impactCol, m), impact); }
     c = mix(c, vec3(1.0), flash);
     c = mix(c, vec3(0.0), fade);
     vec3 o = pow(toSRGB(c), vec3(1.0 / gam));          // gamma lifts the mids without washing the top (not exposure)
@@ -294,7 +297,7 @@ export class Card {
 const blobTex = ctex('blob', 128, 128, (g) => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(0,0,0,0.75)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
 const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: 0.5 });
 const pool = new Map(); const blobs = new Map();
-// actor: { id, x,y,z, scale, key, draw(pen,g), dw, dh, roll, yawOff, color, blob:bool, flat:{rx,ry,rz}, face, lit, glow }
+// actor: { id, x,y,z, scale, stretch:[sx,sy], key, draw(pen,g), dw, dh, roll, yawOff, color, blob:bool, flat:{rx,ry,rz}, face, lit, glow }
 // lit: take the scene light (characters; default for person-sized cards). glow: emissive (fire, magic) -> bloom.
 export const drawActors = (actors) => {
   for (const c of pool.values()) c.mesh.visible = false;
@@ -305,7 +308,7 @@ export const drawActors = (actors) => {
     c.draw(a.key, a.draw);
     const m = c.mesh; m.visible = true;
     const s = a.scale ?? 1;
-    m.scale.set(c.dw * SU * s, c.dh * SU * s, 1);
+    m.scale.set(c.dw * SU * s * (a.stretch?.[0] ?? 1), c.dh * SU * s * (a.stretch?.[1] ?? 1), 1); // stretch: [sx, sy] achatar/esticar (a base fica no chão)
     m.position.set(a.x, a.y ?? 0, a.z);
     if (a.face) { m.quaternion.copy(camera.quaternion); } // screen titles: always square to the lens, even when the camera tilts
     else if (a.flat) { m.rotation.set(a.flat.rx ?? 0, a.flat.ry ?? 0, a.flat.rz ?? 0, 'XYZ'); }

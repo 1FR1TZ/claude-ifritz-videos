@@ -11,8 +11,8 @@ documento, rode `bash docs/sync.sh`: ele copia o padrão para a skill e acusa va
 ## Pastas
 | Pasta | O que tem |
 |---|---|
-| [`docs/`](docs/) | o processo completo, o padrão de qualidade, o prompt mestre do canal e a conferência da documentação (`sync.sh`, `doc_check.py`) |
-| [`skill/animated-short-studio/`](skill/animated-short-studio/) | a skill: instruções (`SKILL.md`), referências e o **kit** (motor 3D, ferramentas de tempo, som, legenda, render, conferência e capas) |
+| [`docs/`](docs/) | o processo completo, o padrão de qualidade, o prompt mestre do canal, o registro de retrabalho, a galeria do "não" e a conferência da documentação (`sync.sh`, `doc_check.py`) |
+| [`skill/animated-short-studio/`](skill/animated-short-studio/) | a skill: instruções (`SKILL.md`), referências e o **kit** (motor 3D, poses de ação, efeitos, animação secundária, sons, ferramentas de tempo, legenda, render, conferência, revisão pré-publicação, retenção e capas) |
 | [`modelos/`](modelos/) | o material enviado: narrações, kits 3D originais, pacote do primeiro vídeo |
 | [`exemplos/`](exemplos/) | os projetos de vídeo produzidos, com prévias, capas e texto do post |
 | [`referencias/`](referencias/) | análises dos canais e repositórios estudados (só texto e links) |
