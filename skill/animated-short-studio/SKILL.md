@@ -66,6 +66,9 @@ curiosidades). O nicho muda o roteiro, as roupas e os cenários; o processo é o
        (reações: `pose=[{"react":"gota","expr":"nervous"}]`);
      - se houver luta ou golpe, a prancha das poses de perfil:
        `node tools/cardshot.mjs "acoes.html?k=<chaves>&p=carga:1,disparo:1,soco:1&fx=1" stills/acoes.png`;
+     - **anatomia antes de mandar qualquer folha com pose:** `node tools/pose_check.mjs` sem apontamentos e a
+       pergunta "onde está a ponta de cada cotovelo e de cada joelho?" olhando a folha (cotovelo sempre para trás,
+       joelho para a frente; família C);
      - um resumo da tabela frase × ação (`work/FRASES.md` preenchida).
    - O usuário grava enquanto confere.
    - Se o vídeo precisa de uma pose, roupa ou expressão que o motor não tem (Parte 4 do padrão), crie agora, antes das
@@ -98,7 +101,7 @@ curiosidades). O nicho muda o roteiro, as roupas e os cenários; o processo é o
    - cenas repetidas: render rápido dos planos (50% e 85%) e `python3 tools/dup_scenes.py check`;
    - imagem: `python3 tools/lookmatch.py stills/frases --every 1` (fora da meta: corrigir a maior diferença e anotar
      em `work/RODADAS.md`);
-   - móveis e poses: `node tools/bbox.mjs` e `node tools/pose_check.mjs`, quando houver;
+   - móveis: `node tools/bbox.mjs`; poses: `node tools/pose_check.mjs` sempre que houver personagem com pose (cotovelo para trás, joelho para a frente);
    - revisão por família (as 9 perguntas da Parte 2 do padrão).
 
    Mande a folha frase × imagem e a prévia por plano, com uma linha por plano e o resultado das checagens. **Espere

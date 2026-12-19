@@ -15,6 +15,7 @@ e braços), que não vai para o GitHub.
 | [03 Castelo some](03-castelo-some.jpg) | E | "O castelo vai junto": o castelo some de um quadro para o outro. | A ação da fala acontece na tela, na palavra; destruição em peças, com queda e poeira. |
 | [04 Explosão no canto](04-explosao-no-canto.jpg) | E, F | "Explode o carro": carro pequeno na borda, ainda inteiro na palavra. | A ação principal ocupa o quadro e cai no quadro da palavra. |
 | [05 Frase sem ação](05-frase-sem-acao.jpg) | E | "Não gostava de batizar os golpes" com uma folha em branco. | Cada frase tem ação própria na tabela frase × ação. |
+| [06 Cotovelo invertido](06-cotovelo-invertido.jpg) | C | Na carga do golpe de duas mãos, os cotovelos dobravam para a frente (o braço de perfil andando também, no balanço para trás). | O cotovelo dobra sempre para trás (de perfil, a ponta fica atrás e embaixo da linha ombro–mão); o joelho, para a frente. `pose_check` confere toda pose. |
 
 ## Sem imagem (correções do Rasengan, já resolvidas no vídeo final)
 | Caso | Família | O que deu errado | Regra |

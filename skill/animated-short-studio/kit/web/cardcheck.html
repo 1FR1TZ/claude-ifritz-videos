@@ -1,14 +1,41 @@
 <html><head><meta charset="utf-8"></head><body><script type="module">
-// Página do tools/pose_check.mjs: roda cada pose de acao.js ao longo do ciclo e guarda as juntas (EXJ).
+// Página do tools/pose_check.mjs: roda cada pose ao longo do ciclo e guarda as juntas.
+//   poses de perfil do acao.js (EXJ), corpo de perfil andando e corpo de frente do toonbase.js (JOINTS)
+// O pose_check falha se alguma pose daqui não registrar juntas (conferência vazia não pode passar como "OK").
 import { exFig, EXJ } from './acao.js';
 import { O } from './cast.js';
-import { Pen } from './toonbase.js';
+import { Pen, JOINTS, bodySide, bodyFront } from './toonbase.js';
 const c = document.createElement('canvas'); c.width = 1000; c.height = 1000; const g = c.getContext('2d');
 const roupa = new URLSearchParams(location.search).get('k') || Object.keys(O)[0];
-const out = [];
-for (const kind of ['carga', 'disparo', 'punch', 'chute', 'defesa', 'salto', 'run', 'push', 'sit', 'squat', 'lie']) for (let i = 0; i <= 20; i++) {
-  const t = kind === 'disparo' ? -0.15 + 1.3 * i / 20 : i / 20; // o disparo também é conferido na preparação e no exagero g.clearRect(0, 0, 1000, 1000); exFig(kind, t, { roupa, expr: 'stern' }).draw(new Pen(g), g);
-  out.push({ kind, t, segs: JSON.parse(JSON.stringify(EXJ.segs)) });
+const out = [], pen = () => new Pen(g);
+const recEX = (kind, t) => out.push({ kind, t, segs: JSON.parse(JSON.stringify(EXJ.segs)) });
+const recJ = (kind, t) => out.push({ kind, t, segs: JSON.parse(JSON.stringify(JOINTS.segs)) });
+const PERFIL = ['carga', 'disparo', 'punch', 'chute', 'defesa', 'salto', 'run', 'push', 'sit', 'squat', 'lie'];
+for (const kind of PERFIL) for (let i = 0; i <= 20; i++) {
+  // o disparo também é conferido na preparação (t < 0) e no exagero (t > 1)
+  const t = kind === 'disparo' ? -0.15 + (1.3 * i) / 20 : i / 20;
+  g.clearRect(0, 0, 1000, 1000);
+  exFig(kind, t, { roupa, expr: 'stern' }).draw(pen(), g);
+  recEX(kind, t);
+  if (kind === 'carga' || kind === 'disparo') { exFig(kind, t, { roupa, expr: 'stern', lado: -1 }).draw(pen(), g); recEX(kind + ' espelhado', t); }
+}
+for (let i = 0; i <= 20; i++) {
+  const t = i / 20; g.clearRect(0, 0, 1000, 1000);
+  bodySide(pen(), O[roupa], { mode: 'march', phase: t }); recJ('perfil andando', t);
+  bodySide(pen(), O[roupa], { mode: 'push', pose: t }); recJ('perfil empurrando', t);
+  bodyFront(pen(), O[roupa], { mode: 'march', phase: t }); recJ('frente andando', t);
+  bodyFront(pen(), O[roupa], { mode: 'stand', armsUp: t }); recJ('frente braços para cima', t);
+  bodyFront(pen(), O[roupa], { mode: 'stand', wave: Math.sin(t * 6.283) }); recJ('frente acenando', t);
+  bodyFront(pen(), O[roupa], { mode: 'stand', prop: ['x', t] }); recJ('frente segurando', t);
+  bodyFront(pen(), O[roupa], { mode: 'stand', type: 2, tap: t }); recJ('frente digitando', t);
+}
+for (const [nome, op] of [['perfil parado', { mode: 'stand' }], ['perfil braços para cima', { mode: 'swing' }], ['frente sentado', { mode: 'sit' }],
+  ['frente caindo', { mode: 'fall' }], ['frente abraçando', { mode: 'stand', hug: true }], ['frente selo', { mode: 'stand', seal: 0 }],
+  ['frente uma mão', { mode: 'stand', oneHand: true }], ['frente apontando', { mode: 'stand', pointCam: true }],
+  ['frente sorvete', { mode: 'stand', prop: 'icecream' }], ['frente digitando 1', { mode: 'stand', type: 1 }]]) {
+  g.clearRect(0, 0, 1000, 1000);
+  (nome.startsWith('perfil') ? bodySide : bodyFront)(pen(), O[roupa], op);
+  recJ(nome, 0);
 }
 window.result = out; window.done = true;
 </script></body></html>

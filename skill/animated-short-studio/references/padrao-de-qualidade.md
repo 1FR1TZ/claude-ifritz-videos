@@ -359,8 +359,8 @@ do celular no próprio `out/revisao.md`. Vermelho = corrigir antes de mandar; am
 4. Cenas repetidas: `python3 tools/dup_scenes.py check` contra os vídeos já entregues.
 5. Imagem: `python3 tools/lookmatch.py stills/frases --every 1`. Fora da meta, corrigir a maior diferença e anotar
    em `work/RODADAS.md` (antes, depois e o que não funcionou).
-6. Modelos e poses: `node tools/bbox.mjs` e `node tools/pose_check.mjs`, quando houver móveis ou poses de ação
-   (o `web/cardcheck.html` roda todas as poses do `acao.js`).
+6. Modelos e poses: `node tools/bbox.mjs` quando houver móveis, e `node tools/pose_check.mjs` sempre que houver
+   personagem com pose (o `web/cardcheck.html` roda as poses do `acao.js` e os corpos de perfil e de frente).
 7. Efeitos principais olhados em tamanho grande (família F).
 8. **Revisão por família:** responder às 9 perguntas abaixo olhando as folhas (a do celular é da Trava 4).
 
@@ -370,7 +370,7 @@ do celular no próprio `out/revisao.md`. Vermelho = corrigir antes de mandar; am
 |---|---|
 | A | Algum texto, rosto ou assunto cortado, sobreposto, na borda ou escondido em algum momento do plano? |
 | B | Tudo está apoiado? Algo atravessa móvel, parede ou chão? Os objetos segurados estão sobre a palma? As trajetórias passam por caminho livre? |
-| C | As mãos e as poses são as da ação real (duas mãos quando o golpe usa duas)? Mangas grossas, pulsos alinhados? |
+| C | As mãos e as poses são as da ação real (duas mãos quando o golpe usa duas)? Cotovelos dobrando para trás e joelhos para a frente, sem membro encolhendo? Mangas grossas, pulsos alinhados? |
 | D | Cada personagem se lê de longe (papel, gênero, idade, tema) sem copiar ninguém? O rosto está livre? |
 | E | Cada frase tem sua ação na tela, no momento da palavra? As frases que relembram mostram cada item? |
 | F | Cada efeito tem camadas e movimento? A ação é real, e não um objeto solto? |
@@ -471,10 +471,12 @@ para caber no enquadramento.
 ### C. Mãos, braços e poses (antigos 16, 22, 35, 37, 38, 39, 45)
 **Como aparece**
 - Golpe de duas mãos feito com uma; braço fino que parece fio; mão de close feia ou desalinhada com a manga.
-- Joelho ou cotovelo invertido; cabeça afundada no tronco.
+- Joelho ou cotovelo invertido (o caso mais recente: cotovelos dobrando para a frente na carga do golpe e no braço
+  de perfil andando); braço que encolhe no meio do movimento; cabeça afundada no tronco.
 - Braços cruzados e confusos numa ação a dois; apontar para a câmera; gestos forçados.
 
-**Causa raiz:** uma pose pronta reaproveitada no lugar da pose real da ação; juntas posicionadas à mão.
+**Causa raiz:** uma pose pronta reaproveitada no lugar da pose real da ação; juntas posicionadas à mão ou com o
+lado da dobra escolhido pose a pose (sem regra fixa); conferência de anatomia que não via todas as poses.
 
 **Regras**
 - **Pose real:** a pose é a da fala e da obra (mãos juntas ao lado do corpo, empurrar para a frente, as duas mãos).
@@ -484,6 +486,18 @@ para caber no enquadramento.
   desenhada dentro do cartão do personagem, presa às mãos (`maosDe` dá o ponto para encostar o raio). O `t` do
   disparo vem de `golpeT` (preparação antes, exagero depois). De frente, o corpo inteiro ainda segura com uma mão:
   usar o perfil ou o close das mãos.
+- **Anatomia das juntas (regra fixa, vale para todo personagem novo, pose nova e animação):**
+  - **cotovelo dobra sempre para trás:** o antebraço fecha para a frente do braço. De perfil (personagem virado para
+    +x), a ponta do cotovelo fica atrás e embaixo da linha ombro–mão: braço para a frente, cotovelo para baixo; mãos
+    na cintura atrás, cotovelo para trás; braço para cima, cotovelo para a frente. No `ik(...)`, braço usa `1` e
+    perna usa `-1`;
+  - **joelho dobra para a frente;**
+  - **de frente,** o cotovelo aponta para fora (ou para baixo, com a mão na altura do ombro), nunca para o meio do
+    corpo;
+  - **nunca esticar além do reto:** cotovelo e joelho não dobram ao contrário nem no balanço da caminhada;
+  - **comprimento fixo:** braço e perna animam girando os ossos, não arrastando cotovelo e mão; nenhum membro
+    encolhe ou estica no meio do movimento;
+  - deitado de costas com a cabeça para +x é um corpo espelhado: as duas regras de perfil se invertem.
 - **Braços:** de manga grossa (`sleeve`, `cuff`) em todo personagem de corpo inteiro.
 - **Close de mão:** usar os sprites de mão do usuário (palma arredondada, quatro dedos com comprimentos reais,
   polegar ao lado, contorno grosso), com o pulso no centro do punho da manga.
@@ -500,11 +514,16 @@ para caber no enquadramento.
   balão de grito curto e marca de raiva.
 
 **Teste:**
-- `node tools/pose_check.mjs` aponta cabeça afundada, membro esticando ou encolhendo, junta invertida, pé fora do
-  chão ou atravessando, mão dentro da cabeça e braço da frente cruzando o rosto. Todo boneco novo registra as
-  juntas em `EXJ` para entrar na checagem.
+- `node tools/pose_check.mjs` em **toda** pose e corpo novos, antes da folha de aprovação: roda as poses de perfil
+  (`acao.js`), o corpo de perfil andando e o corpo de frente em todas as poses de braço, e aponta cotovelo dobrando
+  para a frente, cotovelo de frente apontando para dentro, joelho para trás, membro esticando ou encolhendo,
+  cabeça afundada, pé fora do chão ou atravessando, mão dentro da cabeça e braço da frente cruzando o rosto.
+  Todo boneco novo registra as juntas (`EXJ` no `acao.js`, `JOINTS` no `toonbase.js`) e entra no
+  `web/cardcheck.html`; se alguma pose não registrar juntas, a conferência **falha** (conferência vazia não passa
+  como "OK", como aconteceu em 18/12).
 - Prancha de poses de ação (`web/acoes.html` + `tools/cardshot.mjs`) e a pose-chave na folha de personagens
-  (Trava 2).
+  (Trava 2), olhadas com a pergunta: "onde está a ponta de cada cotovelo e de cada joelho?" antes de mandar.
+- Exemplo do erro: `docs/galeria-do-nao/06-cotovelo-invertido.jpg`.
 
 ### D. Desenho de personagem (antigos 11, 21, 27, 30, 31, 46)
 **Como aparece**
@@ -776,3 +795,8 @@ atualizado, ataques da trilha) e ouvir as transições e o final.
     ação de perfil com energia nas mãos, animação secundária, quadro de impacto, efeitos de tela inteira;
   - bibliotecas de efeitos (`fx.js`) e de sons (`sons.py`), demo de golpe completo e catálogo de cenários;
   - checagem nova: braço da frente cruzando o rosto; regra de fotossensibilidade.
+- **18/12 (retorno do usuário):** cotovelos invertidos na carga do golpe de duas mãos e no braço de perfil andando
+  (balanço para trás). Regra fixa de anatomia das juntas na família C; `pose_check` passou a conferir o cotovelo
+  de perfil e de frente, o comprimento dos membros e os corpos do `toonbase.js`, e a falhar quando não vê nenhuma
+  junta (uma edição tinha comentado a linha que desenhava as poses e a conferência passava vazia). Braços para cima
+  de frente passaram a girar os ossos em vez de encolher.

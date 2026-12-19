@@ -15,6 +15,8 @@ import { drawEnergia } from './fx.js';
 const lerpN = (a, b, t) => a + (b - a) * t;
 const D2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const ease = (t) => t * t * (3 - 2 * t);
+// junta do meio de um membro de dois ossos. Personagem virado para +x: BRAÇO usa dir = 1 (a ponta do cotovelo fica atrás
+// e embaixo da linha ombro-mão; o antebraço fecha para a frente) e PERNA usa dir = -1 (o joelho aponta para a frente).
 export const ik = (a, c, l1, l2, dir = 1) => {
   const dd = D2(a, c) || 1, d = Math.min(dd, l1 + l2 - 0.01), ux = (c[0] - a[0]) / dd, uy = (c[1] - a[1]) / dd;
   const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
@@ -117,11 +119,11 @@ export const exFig = (tipo, t, o = {}) => {
         const G = geo(kind, t), { hip, sh, M } = G, aberta = kind === 'disparo' && G.k > 0.6;
         twoLegs(hip, G.ft2, G.ft1);
         const sh2 = [sh[0] - 14, sh[1] - 6], h1 = aberta ? [M[0], M[1] - 26] : [M[0] + 8, M[1] + 14], h2 = aberta ? [M[0] - 6, M[1] + 30] : [M[0] - 8, M[1] - 16];
-        const el2 = ik(sh2, h2, 150, 150, kind === 'carga' ? -1 : 1);
+        const el2 = ik(sh2, h2, 150, 150, 1); // cotovelo sempre para trás (ik com 1 nos braços, -1 nas pernas)
         arm([sh2, el2, h2], true, aberta ? 'palma' : 'concha');
         torso(hip, sh);
         const hc = headAt(hip, sh, 0.12); scarf(sh, hc); head(hc);
-        const el1 = ik(sh, h1, 150, 150, kind === 'carga' ? -1 : 1);
+        const el1 = ik(sh, h1, 150, 150, 1);
         arm([sh, [el1[0] + jit(2), el1[1]], h1], false, aberta ? 'palma' : 'concha');
       } else if (kind === 'chute') { // t 0 = joelho erguido, 1 = perna esticada na altura do quadril
         const k = ease(Math.min(1, t)), hip = [430, FL - 410], sh = [hip[0] - 20, hip[1] - 248], ftS = [400, FL - 22];

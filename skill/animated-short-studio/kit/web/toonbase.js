@@ -481,6 +481,8 @@ const footStroke = (p     , a    , b    , w        , col        ) => {
 };
 
 let VENTO = 0; // set by bodyFront (opts.vento) and read by hatOn, so the ponytail swings with the clothes
+// joints of the last body drawn (arms), read by tools/pose_check.mjs through web/cardcheck.html (anatomy, família C)
+export const JOINTS = { segs: [] };
 export const bodyFront = (p     , o        , opts           ) => {
   VENTO = opts?.vento ?? 0;
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
@@ -554,15 +556,22 @@ export const bodyFront = (p     , o        , opts           ) => {
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
                                                    
   const arms        = [];
-  if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+  if (mode === "sit") for (const side of [-1, 1]) { const S = sh(side), Hs = [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]; // hands on the lap: elbow halfway
+    arms.push({ pts: [S, [tcx + side * (1.16 * T.a + 8 * u), (S[1] + Hs[1]) / 2 + 0.04 * HH], Hs], front: false }); }
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else if (opts.armsUp !== undefined) { // both arms raised (stretch, cheer, lifting overhead): 0 hanging .. 1 straight up
     const k = clamp(opts.armsUp, 0, 1);
     for (const side of [-1, 1]) { const S = sh(side), Hg = hang(side, 0), Up = [S, [tcx + side * (1.15 * T.a + 10 * u), S[1] - 0.55 * HH], [tcx + side * (1.0 * T.a + 8 * u), S[1] - 1.22 * HH]];
-      arms.push({ pts: [S, lerp2(Hg[1], Up[1], k), lerp2(Hg[2], Up[2], k)], front: k > 0.3 }); }
+      // the bones ROTATE outward from hanging to raised (lengths blend), so the arm never shrinks halfway (família C)
+      const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]), len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const turn = (a0, a1) => { let d = a1 - a0; while (side > 0 ? d > 0 : d < 0) d -= side * 2 * Math.PI; return a0 + d * k; }; // outward way round
+      const l1 = len(S, Hg[1]) + (len(S, Up[1]) - len(S, Hg[1])) * k, l2 = len(Hg[1], Hg[2]) + (len(Up[1], Up[2]) - len(Hg[1], Hg[2])) * k;
+      const t1 = turn(ang(S, Hg[1]), ang(S, Up[1])), t2 = turn(ang(Hg[1], Hg[2]), ang(Up[1], Up[2]));
+      const E = [S[0] + Math.cos(t1) * l1, S[1] + Math.sin(t1) * l1], Hd = [E[0] + Math.cos(t2) * l2, E[1] + Math.sin(t2) * l2];
+      arms.push({ pts: [S, E, Hd], front: k > 0.3 }); }
   }
   else if (opts.hug) { // arms wrapped around the chest (cold, shivering)
-    for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.12 * T.a + 6 * u), chin + 0.52 * HH], [tcx - side * 0.42 * T.a, chin + 0.34 * HH]], front: true });
+    for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.12 * T.a + 6 * u), chin + 0.6 * HH], [tcx - side * 0.42 * T.a, chin + 0.34 * HH]], front: true });
   }
   else if (opts.type) { // typing at a desk: hands low in front of the belly (type 1 = one finger pecking, 2 = both hands flying)
     const hy = chin + 0.98 * HH, tap = opts.tap ?? 0;
@@ -595,6 +604,7 @@ export const bodyFront = (p     , o        , opts           ) => {
       arms.push({ pts: [S, E, Hd], front: true });
     } else arms.push({ pts: hang(1, sw), front: false });
   }
+  JOINTS.segs = arms.map((a) => ({ type: 'armF', tcx, pts: a.pts.map((q) => [...q]) }));
   const drawArm = (a     ) => {
     if (o.sleeve) { // thick sleeved arm (the user's modular arm sheet): jacket-colour tube, cobalt cuff, round skin hand
       const c = curve(a.pts[0], a.pts[1], a.pts[2]), n = c.length, hx = a.pts[2][0], hy = a.pts[2][1];
@@ -908,13 +918,14 @@ export const bodySide = (p     , o        , opts          ) => {
   const armCol = mix(o.jacket, INK, 0.5), farArm = mix(o.jacket, INK, 0.68);
   const S     = [tcx + 0.05 * T.a, chin + 0.14 * HH], aLen = 0.95 * HH;
   const swingArm = (ang        )               => {
-    const e     = [S[0] + Math.sin(ang) * aLen * 0.5, S[1] + Math.cos(ang) * aLen * 0.5], a2 = ang + rad(16) * Math.sign(ang || 1);
+    const e     = [S[0] + Math.sin(ang) * aLen * 0.5, S[1] + Math.cos(ang) * aLen * 0.5], a2 = ang + rad(16); // the forearm always folds forward (elbow tip backward), also on the back swing
     return [S, e, [e[0] + Math.sin(a2) * aLen * 0.5, e[1] + Math.cos(a2) * aLen * 0.5]];
   };
   const rifle = !!o.rifle && (mode === "march" || mode === "stand");
   const B0     = [tcx + 0.72 * T.a, chin + 0.58 * HH], B1     = [tcx - 0.95 * T.a - 22 * u, crown - 0.4 * HH];
   let near              , far                     ;
-  if (mode === "swing") { near = [S, [S[0] + 12 * u, S[1] - 0.16 * HH], [300 + 6 * u, chin - 0.3 * HH]]; far = [S, [S[0] + 8 * u, S[1] - 0.18 * HH], [300 + 2 * u, chin - 0.36 * HH]]; }
+  if (mode === "swing") { const hn = [300 + 6 * u, chin - 0.3 * HH], hf = [300 + 2 * u, chin - 0.36 * HH]; // raised arms: elbow halfway up and in front (equal bones)
+    near = [S, [(S[0] + hn[0]) / 2 + 14 * u, (S[1] + hn[1]) / 2], hn]; far = [S, [(S[0] + hf[0]) / 2 + 10 * u, (S[1] + hf[1]) / 2], hf]; }
   else if (mode === "push") {
     const reach = 0.55 * HH + 0.45 * HH * pose;
     let hN     = [S[0] + reach, S[1] + 0.06 * HH];
@@ -925,9 +936,10 @@ export const bodySide = (p     , o        , opts          ) => {
       hN = [hN[0] + (tg[0] - hN[0]) * pose, hN[1] + (tg[1] - hN[1]) * pose];
     }
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
-    far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
+    far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 + 0.03 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]]; // elbow below the line, like the near arm
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
   else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
+  JOINTS.segs = [{ type: 'arm', src: 'lado', far: false, pts: near.map((q) => [...q]) }].concat(far ? [{ type: 'arm', src: 'lado', far: true, pts: far.map((q) => [...q]) }] : []);
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
   p.clip(tp, () => {

@@ -132,6 +132,11 @@ node tools/cardshot.mjs 'elenco.html?mod=rz.js&k=heroi,rival&expr=neutral,grin,s
   partículas entrando).
 - `maosDe(tipo, t, opções)` → ponto entre as mãos, em unidades do cartão (para encostar o raio com `noPonto`).
 - Salto: o desenho fica dentro do cartão; a altura do pulo é o `y` do ator (`altura × sin(π·t)`).
+- **Anatomia ao criar ou mudar uma pose:** `ik(ombro, mão, l1, l2, 1)` nos braços (a ponta do cotovelo fica atrás e
+  embaixo da linha ombro–mão) e `ik(quadril, pé, l1, l2, -1)` nas pernas (joelho para a frente). Pose nova registra
+  as juntas (`EXJ` no `acao.js`, `JOINTS` no `toonbase.js`), entra no `web/cardcheck.html` e passa no
+  `node tools/pose_check.mjs` antes de ir para a folha. Membro anima girando os ossos, nunca arrastando cotovelo e
+  mão (o braço encolhe no meio).
 - Prancha: `node tools/cardshot.mjs "acoes.html?k=lutador,moca&p=carga:1,disparo:-0.12,disparo:1,chute:1&fx=1" stills/acoes.png`.
   Anatomia: `node tools/pose_check.mjs` (lê `web/cardcheck.html`).
 
