@@ -362,7 +362,7 @@ do celular no próprio `out/revisao.md`. Vermelho = corrigir antes de mandar; am
 6. Modelos e poses: `node tools/bbox.mjs` e `node tools/pose_check.mjs`, quando houver móveis ou poses de ação
    (o `web/cardcheck.html` roda todas as poses do `acao.js`).
 7. Efeitos principais olhados em tamanho grande (família F).
-8. **Revisão por família:** responder às 9 perguntas abaixo olhando as folhas.
+8. **Revisão por família:** responder às 9 perguntas abaixo olhando as folhas (a do celular é da Trava 4).
 
 **Revisão por família** (antes da Trava 3 e de novo antes da entrega)
 
@@ -375,9 +375,9 @@ do celular no próprio `out/revisao.md`. Vermelho = corrigir antes de mandar; am
 | E | Cada frase tem sua ação na tela, no momento da palavra? As frases que relembram mostram cada item? |
 | F | Cada efeito tem camadas e movimento? A ação é real, e não um objeto solto? |
 | G | Render com `DONE` e N quadros? Sem pisca-pisca nem quadro congelado? Nada aprovado mudou sem pedido? |
-| Celular | Na folha do celular, título, legenda, rosto e a ação principal se leem sem ampliar? |
 | H | Roteiro com pontes, dentro de 195 a 220 palavras e pronúncia escrita como se fala? |
 | I | Música a −6 dB, rampas longas, efeitos no quadro certo e final grave? |
+| Celular | Na folha do celular, título, legenda, rosto e a ação principal se leem sem ampliar? (só na Trava 4) |
 
 **Entrega**
 - Render completo (`node render.mjs frames "0-<N-1>"`) só depois da Trava 3 aprovada.
