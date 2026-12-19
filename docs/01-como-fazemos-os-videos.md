@@ -34,8 +34,9 @@ Por que esse formato funciona:
 | Escolhe a ideia | Propõe 10 ideias, pesquisa e confere os fatos |
 | **Aprova o roteiro e a folha de personagens** (travas 1 e 2) | Escreve o roteiro, confere tamanho e pontes, desenha os personagens e a tabela frase × ação |
 | Gera a narração no Google AI Studio e envia o áudio | Monta o plano, o mundo, os personagens e a animação |
+| **Aprova a cena piloto** (trava 2,5), quando o vídeo tem algo novo | Manda a cena mais difícil pronta, com som e legenda, e três quadros de estilo |
 | **Aprova a prévia** (trava 3) | Manda a folha frase × imagem, a prévia por plano e o resultado das checagens |
-| Assiste e dá retorno | Faz o som, a legenda, o render completo e a conferência final |
+| Assiste e dá retorno | Faz o som, a legenda, o render completo, a conferência final e a revisão pré-publicação (trava 4) |
 | Diz "finalizar" e publica | Gera capas, legenda do post e hashtags, e salva tudo nas pastas |
 
 Cada retorno seu vira uma **regra geral** no padrão de qualidade, dentro de uma das famílias de erro (A a I), com o
