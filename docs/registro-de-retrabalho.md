@@ -39,6 +39,7 @@ da fala · F encenação e efeitos · G render e processo · H roteiro e narraç
 | 18/12/2026 | Kamehameha | modelo dos personagens ruim | D | 1 |
 | 18/12/2026 | Kamehameha | vídeo recusado e arquivado | — | 1 |
 | 18/12/2026 | Folhas de aprovação (poses de ação) | cotovelos invertidos na carga do golpe de duas mãos; cuidado com a anatomia em todas as animações | C | aprovação |
+| 19/12/2026 | Folhas de aprovação (poses de ação) | na carga, as mãos se juntam ao lado do corpo, não atrás; atenção a esses detalhes | C | aprovação |
 
 Antes de 18/12 (só o resumo, a partir do histórico do padrão): grupos 14 a 26 (vídeos do Sasuke e do treino em
 casa), 27 a 30 (Pikachu) e 31 a 33 (Sazae-san).

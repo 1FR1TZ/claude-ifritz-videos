@@ -164,7 +164,7 @@ Referência visual aprovada: "O episódio proibido" v3 (10/12/2026), com o ritmo
 - **Reações de anime sobre o rosto** (`react`, uma ou uma lista): `gota` (gota de suor), `veia` (marca de
   raiva), `brilho` (olhos brilhando), `lagrimas`, `rubor` e `sombra` (desânimo). Combinar com a expressão
   (`cry` + `lagrimas`, `angry` + `veia`, `nervous` + `gota`).
-- **Poses de ação de perfil** (`web/acao.js`, `exFig(tipo, t, opções)`): `carga` (mãos em concha atrás do
+- **Poses de ação de perfil** (`web/acao.js`, `exFig(tipo, t, opções)`): `carga` (mãos em concha ao lado do
   quadril), `disparo` (as duas mãos empurrando para a frente), `soco`, `chute`, `defesa`, `salto`, `corrida` e
   as de exercício. Valem para qualquer roupa de `O` (com saia, cabelo comprido e barba de perfil), `lado: -1`
   espelha, e `energia: { s, forca, cor }` desenha a energia do golpe entre as mãos, dentro do próprio cartão.
@@ -482,6 +482,10 @@ lado da dobra escolhido pose a pose (sem regra fixa); conferência de anatomia q
 - **Pose real:** a pose é a da fala e da obra (mãos juntas ao lado do corpo, empurrar para a frente, as duas mãos).
   Se o motor não tiver a pose, ela é criada antes de montar as cenas (Parte 4); nunca se troca por uma pose
   parecida.
+- **Referência antes da pose:** pose de golpe ou gesto conhecido começa pela descrição da referência real em
+  palavras (onde as mãos começam, por onde passam, onde terminam, para onde o corpo gira), conferida em imagem da
+  obra ou em descrição confiável, e essa descrição vai junto da prancha na Trava 2. Ex.: no golpe de energia de
+  duas mãos, as mãos se juntam em concha **ao lado** do quadril, não atrás (corrigido em 19/12).
 - **Golpe de duas mãos:** de perfil, `exFig('carga' | 'disparo', t, { energia })` (`acao.js`). A energia é
   desenhada dentro do cartão do personagem, presa às mãos (`maosDe` dá o ponto para encostar o raio). O `t` do
   disparo vem de `golpeT` (preparação antes, exagero depois). De frente, o corpo inteiro ainda segura com uma mão:
@@ -522,7 +526,8 @@ lado da dobra escolhido pose a pose (sem regra fixa); conferência de anatomia q
   `web/cardcheck.html`; se alguma pose não registrar juntas, a conferência **falha** (conferência vazia não passa
   como "OK", como aconteceu em 18/12).
 - Prancha de poses de ação (`web/acoes.html` + `tools/cardshot.mjs`) e a pose-chave na folha de personagens
-  (Trava 2), olhadas com a pergunta: "onde está a ponta de cada cotovelo e de cada joelho?" antes de mandar.
+  (Trava 2), olhadas com as perguntas: "onde está a ponta de cada cotovelo e de cada joelho?" e "as mãos começam,
+  passam e terminam onde a referência mostra?" antes de mandar.
 - Exemplo do erro: `docs/galeria-do-nao/06-cotovelo-invertido.jpg`.
 
 ### D. Desenho de personagem (antigos 11, 21, 27, 30, 31, 46)
@@ -800,3 +805,6 @@ atualizado, ataques da trilha) e ouvir as transições e o final.
   de perfil e de frente, o comprimento dos membros e os corpos do `toonbase.js`, e a falhar quando não vê nenhuma
   junta (uma edição tinha comentado a linha que desenhava as poses e a conferência passava vazia). Braços para cima
   de frente passaram a girar os ossos em vez de encolher.
+- **19/12:** na carga do golpe de duas mãos as mãos ficavam atrás do quadril; o golpe real junta as mãos ao lado
+  do corpo. Regra nova na família C: descrever a referência real da pose antes de desenhá-la e mandar a descrição
+  junto da prancha.

@@ -32,14 +32,14 @@ const ALIAS = { soco: 'punch', corrida: 'run', flexao: 'push', abdominal: 'sit',
 const geo = (kind, t) => {
   if (kind === 'carga' || kind === 'disparo') {
     // base larga: pé da frente adiante, pé de trás atrás, joelhos dobrados; na carga o tronco gira para trás e as
-    // mãos se juntam em concha atrás do quadril; no disparo as mãos vão juntas para a frente, na altura do peito
+    // mãos se juntam em concha AO LADO do quadril (como no golpe real, não atrás); no disparo as mãos vão juntas para a frente, na altura do peito
     // t do disparo pode sair de 0..1 (anim.js golpeT): abaixo de 0 é a PREPARAÇÃO (as mãos recuam mais) e acima de 1 é o
     // EXAGERO (o corpo passa do ponto e volta; as mãos ficam no alcance do braço)
     const c = kind === 'carga' ? ease(Math.max(0, Math.min(1, t))) : 1, kr = kind === 'disparo' ? t : 0;
     const k = kr < 0 || kr > 1 ? kr : ease(kr), kh = Math.min(1, k);
     const hip = [470 + 30 * k, FL - 395 + 45 * c - 20 * kh], lean = (-8 * (1 - k) + 12 * k) * Math.PI / 180;
     const sh = [hip[0] + 250 * Math.sin(lean), hip[1] - 250 * Math.cos(lean)];
-    const back = [hip[0] - 70, hip[1] - 25], front = [sh[0] + 285, sh[1] + 45];
+    const back = [hip[0] - 12, hip[1] - 18], front = [sh[0] + 285, sh[1] + 45];
     const M = [lerpN(back[0], front[0], kh), lerpN(back[1], front[1], kh)];
     return { hip, sh, ft1: [660, FL - 22], ft2: [270, FL - 22], M, k: kh };
   }
