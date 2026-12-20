@@ -37,11 +37,13 @@ const geo = (kind, t) => {
     // EXAGERO (o corpo passa do ponto e volta; as mãos ficam no alcance do braço)
     const c = kind === 'carga' ? ease(Math.max(0, Math.min(1, t))) : 1, kr = kind === 'disparo' ? t : 0;
     const k = kr < 0 || kr > 1 ? kr : ease(kr), kh = Math.min(1, k);
-    const hip = [470 + 30 * k, FL - 395 + 45 * c - 20 * kh], lean = (-8 * (1 - k) + 12 * k) * Math.PI / 180;
+    // referência (figura enviada pelo usuário em 19/12): base bem larga e baixa, coxas quase na horizontal, tronco
+    // inclinado para a frente, mãos em concha AO LADO do quadril de trás, palmas uma de frente para a outra
+    const hip = [470 + 30 * k, FL - 395 + 115 * c - 20 * kh], lean = ((2 + 8 * c) * (1 - k) + 14 * k) * Math.PI / 180;
     const sh = [hip[0] + 250 * Math.sin(lean), hip[1] - 250 * Math.cos(lean)];
-    const back = [hip[0] - 12, hip[1] - 18], front = [sh[0] + 285, sh[1] + 45];
+    const back = [hip[0] - 28, hip[1] - 12], front = [sh[0] + 285, sh[1] + 45];
     const M = [lerpN(back[0], front[0], kh), lerpN(back[1], front[1], kh)];
-    return { hip, sh, ft1: [660, FL - 22], ft2: [270, FL - 22], M, k: kh };
+    return { hip, sh, ft1: [660 + 60 * c, FL - 22], ft2: [270 - 55 * c, FL - 22], M, k: kh }; // os pés abrem junto com o agachamento
   }
   return null;
 };

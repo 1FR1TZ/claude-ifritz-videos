@@ -807,4 +807,6 @@ atualizado, ataques da trilha) e ouvir as transições e o final.
   de frente passaram a girar os ossos em vez de encolher.
 - **19/12:** na carga do golpe de duas mãos as mãos ficavam atrás do quadril; o golpe real junta as mãos ao lado
   do corpo. Regra nova na família C: descrever a referência real da pose antes de desenhá-la e mandar a descrição
-  junto da prancha.
+  junto da prancha. Com a figura de referência enviada pelo usuário, a carga passou a ter base larga e baixa
+  (coxas quase na horizontal), tronco inclinado para a frente e mãos em concha ao lado do quadril de trás, com as
+  palmas uma de frente para a outra; os pés abrem junto com o agachamento.
