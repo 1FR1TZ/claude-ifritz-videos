@@ -39,11 +39,16 @@ const geo = (kind, t) => {
     const k = kr < 0 || kr > 1 ? kr : ease(kr), kh = Math.min(1, k);
     // referência (figura enviada pelo usuário em 19/12): base bem larga e baixa, coxas quase na horizontal, tronco
     // inclinado para a frente, mãos em concha AO LADO do quadril de trás, palmas uma de frente para a outra
-    const hip = [470 + 30 * k, FL - 395 + 115 * c - 20 * kh], lean = ((2 + 8 * c) * (1 - k) + 14 * k) * Math.PI / 180;
+    // base MUITO larga (perna de trás quase esticada, joelho da frente dobrado), quadril baixo, tronco curvado ~30° para
+    // a frente; mãos em concha ao lado do quadril, na altura da cintura, cotovelos para trás e para cima
+    // agachamento largo com os DOIS joelhos dobrados (perna de trás virada para fora, joelho para cima), quadril baixo,
+    // tronco curvado ~28° para a frente; mãos em concha (garras abertas, palmas frente a frente) ao lado da cintura,
+    // à vista, com os cotovelos para trás e para cima
+    const hip = [460 + 30 * k, FL - 395 + 150 * c - 20 * kh], lean = ((2 + 26 * c) * (1 - k) + 16 * k) * Math.PI / 180;
     const sh = [hip[0] + 250 * Math.sin(lean), hip[1] - 250 * Math.cos(lean)];
-    const back = [hip[0] - 28, hip[1] - 12], front = [sh[0] + 285, sh[1] + 45];
+    const back = [hip[0] + 62, hip[1] - 82], front = [sh[0] + 285, sh[1] + 45];
     const M = [lerpN(back[0], front[0], kh), lerpN(back[1], front[1], kh)];
-    return { hip, sh, ft1: [660 + 60 * c, FL - 22], ft2: [270 - 55 * c, FL - 22], M, k: kh }; // os pés abrem junto com o agachamento
+    return { hip, sh, ft1: [660 + 100 * c, FL - 22], ft2: [270 - 110 * c, FL - 22], M, k: kh, aberta: c > 0.3 }; // os pés abrem junto com o agachamento
   }
   return null;
 };
@@ -72,12 +77,17 @@ export const exFig = (tipo, t, o = {}) => {
       const jit = (k) => shake * 9 * Math.sin(t * 90 + k * 1.7);
       EXJ.segs = []; EXJ.kind = kind; EXJ.t = t;
       const legC = C.skirt ? (C.legCol ?? skin) : pants, LWk = C.skirt ? LW * 0.7 : LW;
-      const leg = (pts, far = false) => { EXJ.segs.push({ type: 'leg', far, pts: pts.map((q) => [...q]) }); p.line(pts, far ? dk(legC) : legC, LWk); if (stripe && !far) p.stroke(pts, 7, stripe); };
+      const leg = (pts, far = false, fora = false) => { EXJ.segs.push({ type: 'leg', far, fora, pts: pts.map((q) => [...q]) }); p.line(pts, far ? dk(legC) : legC, LWk); if (stripe && !far) p.stroke(pts, 7, stripe); };
       const foot = (a, far = false) => p.ell(a[0] + 22, a[1] + 4, 42 * (LW / 62), 20, far ? dk(shoe) : shoe, 8);
       const hand = (pts, far, kindH = 'mao') => { // mao (fechada), concha (em concha) ou palma (aberta para a frente)
-        const [x, y] = pts[2], sk = far ? dk(skin) : skin, s = AW / 42;
+        const [x, y] = pts[2], sk = far ? dk(skin) : skin, s = (AW / 42) * (kindH.startsWith('concha') ? 1.35 : 1);
         if (kindH === 'palma') { p.poly([[x - 14 * s, y + 26 * s], [x + 16 * s, y + 22 * s], [x + 20 * s, y - 34 * s], [x + 6 * s, y - 44 * s], [x - 8 * s, y - 40 * s], [x - 16 * s, y - 10 * s]], sk, 7); p.ell(x - 18 * s, y + 4 * s, 9 * s, 16 * s, sk, 6); }
-        else if (kindH === 'concha') { p.ell(x, y, 30 * s, 22 * s, sk, 7); p.arc(x + 4 * s, y - 4 * s, 20 * s, 12 * s, 200, 340, 5); }
+        else if (kindH === 'concha' || kindH === 'concha_cima' || kindH === 'concha_baixo') { // garra aberta em concha
+          const v = kindH === 'concha_baixo' ? -1 : 1; // cima: dedos curvam para baixo; baixo: para cima
+          for (let f = 0; f < 4; f++) { const fx = x + (14 - f * 9) * s, fy = y + v * 8 * s;
+            p.line([[fx, fy - v * 4 * s], [fx + 10 * s, fy + v * 14 * s], [fx + 4 * s, fy + v * 26 * s]], sk, 9 * s); }
+          p.ell(x - 4 * s, y, 26 * s, 19 * s, sk, 7);
+          p.line([[x - 22 * s, y + v * 6 * s], [x - 26 * s, y + v * 22 * s]], sk, 9 * s); }
         else p.ell(x + 4, y - 2, 26 * s, 20 * s, sk, 7);
       };
       const arm = (pts, far = false, kindH = 'mao') => { EXJ.segs.push({ type: 'arm', far, pts: pts.map((q) => [...q]) });
@@ -113,20 +123,22 @@ export const exFig = (tipo, t, o = {}) => {
         faceSide(p, c[0] - 0.12 * HR, c[1] + 0.05 * HR, 2 * HR, expr, o.blink ? 1 : 0, false, skin, C.moustache ?? null, false);
         g.restore();
       };
-      const twoLegs = (hip, ft2, ft1) => { // pé de trás (longe) e pé da frente (perto), joelhos para a frente
-        const kn2 = ik(hip, ft2, 210, 200, -1), kn1 = ik(hip, ft1, 210, 200, -1);
-        leg([hip, kn2, ft2], true); foot(ft2, true); leg([hip, kn1, ft1]); foot(ft1); };
+      const twoLegs = (hip, ft2, ft1, abre = false) => { // pé de trás (longe) e pé da frente (perto), joelhos para a frente;
+        // abre = base larga com a perna de trás virada para fora: de perfil, o joelho de trás sobe e aponta para trás
+        const kn2 = ik(hip, ft2, 210, 200, abre ? 1 : -1), kn1 = ik(hip, ft1, 210, 200, -1);
+        leg([hip, kn2, ft2], true, abre); foot(ft2, true); leg([hip, kn1, ft1]); foot(ft1); };
 
       if (kind === 'carga' || kind === 'disparo') {
         const G = geo(kind, t), { hip, sh, M } = G, aberta = kind === 'disparo' && G.k > 0.6;
-        twoLegs(hip, G.ft2, G.ft1);
-        const sh2 = [sh[0] - 14, sh[1] - 6], h1 = aberta ? [M[0], M[1] - 26] : [M[0] + 8, M[1] + 14], h2 = aberta ? [M[0] - 6, M[1] + 30] : [M[0] - 8, M[1] - 16];
+        twoLegs(hip, G.ft2, G.ft1, G.aberta);
+        const sh2 = [sh[0] - 14, sh[1] - 6], h1 = aberta ? [M[0], M[1] - 26] : [M[0] - 6, M[1] + 30], h2 = aberta ? [M[0] - 6, M[1] + 30] : [M[0] - 2, M[1] - 30];
         const el2 = ik(sh2, h2, 150, 150, 1); // cotovelo sempre para trás (ik com 1 nos braços, -1 nas pernas)
-        arm([sh2, el2, h2], true, aberta ? 'palma' : 'concha');
+        arm([sh2, el2, h2], true, aberta ? 'palma' : 'concha_cima');
         torso(hip, sh);
         const hc = headAt(hip, sh, 0.12); scarf(sh, hc); head(hc);
         const el1 = ik(sh, h1, 150, 150, 1);
-        arm([sh, [el1[0] + jit(2), el1[1]], h1], false, aberta ? 'palma' : 'concha');
+        arm([sh, [el1[0] + jit(2), el1[1]], h1], false, aberta ? 'palma' : 'concha_baixo');
+        if (!aberta) hand([sh2, el2, h2], true, 'concha_cima'); // as duas mãos à vista, uma sobre a outra, na frente da cintura
       } else if (kind === 'chute') { // t 0 = joelho erguido, 1 = perna esticada na altura do quadril
         const k = ease(Math.min(1, t)), hip = [430, FL - 410], sh = [hip[0] - 20, hip[1] - 248], ftS = [400, FL - 22];
         leg([hip, ik(hip, ftS, 210, 200, -1), ftS], true); foot(ftS, true);
@@ -209,7 +221,7 @@ export const exFig = (tipo, t, o = {}) => {
         scarf(sh, hc); head(hc, -Math.PI / 2);
         arm([sh, [sh[0] - 128, FL - 16], [sh[0] - 245, FL - 20]]);
       } else throw new Error(`pose desconhecida: "${tipo}" (existem: carga, disparo, soco, chute, defesa, salto, corrida, flexao, abdominal, agachamento, deitado)`);
-      if (o.energia && (kind === 'carga' || kind === 'disparo')) { const G = geo(kind, t), R = 75 * (o.energia.forca ?? 1), [ex, ey] = centroEnergia(kind, G, R);
+      if (o.energia && (kind === 'carga' || kind === 'disparo')) { const G = geo(kind, t), R = 75 * (o.energia.forca ?? 1) * (kind === 'carga' ? 0.55 : 1), [ex, ey] = centroEnergia(kind, G, R);
         drawEnergia(g, ex, ey, R, o.energia.s ?? 0, { suga: kind === 'carga', ...o.energia }); }
       g.restore();
     },

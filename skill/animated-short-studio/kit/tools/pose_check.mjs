@@ -41,7 +41,7 @@ for (const { kind, t, segs } of R) {
       // ELBOW: the tip points backward/down. cr < 0 is correct (clockwise side); cr > 0 = bending forward (hyperextended)
       if (s.type === 'arm' && bend > 8 && (kind === 'lie' ? cr < 0 : cr > 0)) flag(kind, t, `cotovelo do ${nome} dobrando para a frente (invertido)`);
       // facing +x: a knee bends forward (to +x of the hip->ankle line); lying on the back the knee points up
-      if (s.type === 'leg' && bend > 12 && kind !== 'lie' && cr < 0 && (c[1] > a[1])) flag(kind, t, `joelho ${s.far ? 'de trás' : 'da frente'} dobrando para trás`);
+      if (s.type === 'leg' && !s.fora && bend > 12 && kind !== 'lie' && cr < 0 && (c[1] > a[1]))  /* fora = perna virada para fora na base larga */ flag(kind, t, `joelho ${s.far ? 'de trás' : 'da frente'} dobrando para trás`);
       if (s.type === 'leg' && kind === 'lie' && m[1] > Math.min(a[1], c[1])) flag(kind, t, 'joelho deitado abaixo do quadril');
       // elbows bend backward (the forearm ends in front of the upper arm) when the hand is below the shoulder line
       if (s.type === 'arm' && kind === 'run' && c[0] < m[0] - 10) flag(kind, t, `antebraço ${s.far ? 'de trás' : 'da frente'} apontando para trás`);
