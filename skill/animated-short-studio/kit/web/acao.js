@@ -132,8 +132,7 @@ export const exFig = (tipo, t, o = {}) => {
         torso(hip, sh);
         const hc = headAt(hip, sh, 0.12); scarf(sh, hc); head(hc);
         const el1 = ik(sh, h1, 150, 150, 1);
-        arm([sh, [el1[0] + jit(2), el1[1]], h1], false, aberta ? 'palma' : 'concha_baixo');
-        if (!aberta) hand([sh2, el2, h2], true, 'concha_cima'); // as duas mãos à vista, uma sobre a outra, na frente da cintura
+        arm([sh, [el1[0] + jit(2), el1[1]], h1], false, aberta ? 'palma' : 'concha_baixo');  // só a mão da frente fica à vista; a de trás fica atrás do corpo (desenhada antes do tronco)
       } else if (kind === 'chute') { // t 0 = joelho erguido, 1 = perna esticada na altura do quadril
         const k = ease(Math.min(1, t)), hip = [430, FL - 410], sh = [hip[0] - 20, hip[1] - 248], ftS = [400, FL - 22];
         leg([hip, ik(hip, ftS, 210, 200, -1), ftS], true); foot(ftS, true);

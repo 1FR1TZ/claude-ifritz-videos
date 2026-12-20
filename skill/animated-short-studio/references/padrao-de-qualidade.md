@@ -486,6 +486,8 @@ lado da dobra escolhido pose a pose (sem regra fixa); conferência de anatomia q
   pose, e cada parte (pernas, tronco, mãos, cabeça) é conferida antes de mandar; mudar valores sem comparar não
   conta como correção.
 - **Mão de golpe:** mão em concha simples (`concha`); a mão em garra com dedos foi recusada em 20/12.
+- **Uma mão em primeiro plano:** de perfil, só a mão da frente aparece e é animada; a de trás fica atrás do corpo
+  (desenhada antes do tronco). Duas mãos sobrepostas no mesmo lugar parecem uma mão só, estranha (20/12).
 - **Referência antes da pose:** pose de golpe ou gesto conhecido começa pela descrição da referência real em
   palavras (onde as mãos começam, por onde passam, onde terminam, para onde o corpo gira), conferida em imagem da
   obra ou em descrição confiável, e essa descrição vai junto da prancha na Trava 2. Ex.: no golpe de energia de
