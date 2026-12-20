@@ -80,14 +80,9 @@ export const exFig = (tipo, t, o = {}) => {
       const leg = (pts, far = false, fora = false) => { EXJ.segs.push({ type: 'leg', far, fora, pts: pts.map((q) => [...q]) }); p.line(pts, far ? dk(legC) : legC, LWk); if (stripe && !far) p.stroke(pts, 7, stripe); };
       const foot = (a, far = false) => p.ell(a[0] + 22, a[1] + 4, 42 * (LW / 62), 20, far ? dk(shoe) : shoe, 8);
       const hand = (pts, far, kindH = 'mao') => { // mao (fechada), concha (em concha) ou palma (aberta para a frente)
-        const [x, y] = pts[2], sk = far ? dk(skin) : skin, s = (AW / 42) * (kindH.startsWith('concha') ? 1.35 : 1);
+        const [x, y] = pts[2], sk = far ? dk(skin) : skin, s = AW / 42;
         if (kindH === 'palma') { p.poly([[x - 14 * s, y + 26 * s], [x + 16 * s, y + 22 * s], [x + 20 * s, y - 34 * s], [x + 6 * s, y - 44 * s], [x - 8 * s, y - 40 * s], [x - 16 * s, y - 10 * s]], sk, 7); p.ell(x - 18 * s, y + 4 * s, 9 * s, 16 * s, sk, 6); }
-        else if (kindH === 'concha' || kindH === 'concha_cima' || kindH === 'concha_baixo') { // garra aberta em concha
-          const v = kindH === 'concha_baixo' ? -1 : 1; // cima: dedos curvam para baixo; baixo: para cima
-          for (let f = 0; f < 4; f++) { const fx = x + (14 - f * 9) * s, fy = y + v * 8 * s;
-            p.line([[fx, fy - v * 4 * s], [fx + 10 * s, fy + v * 14 * s], [fx + 4 * s, fy + v * 26 * s]], sk, 9 * s); }
-          p.ell(x - 4 * s, y, 26 * s, 19 * s, sk, 7);
-          p.line([[x - 22 * s, y + v * 6 * s], [x - 26 * s, y + v * 22 * s]], sk, 9 * s); }
+        else if (kindH.startsWith('concha')) { p.ell(x, y, 30 * s, 22 * s, sk, 7); p.arc(x + 4 * s, y - 4 * s, 20 * s, 12 * s, 200, 340, 5); } // mão em concha simples (a garra foi recusada em 20/12)
         else p.ell(x + 4, y - 2, 26 * s, 20 * s, sk, 7);
       };
       const arm = (pts, far = false, kindH = 'mao') => { EXJ.segs.push({ type: 'arm', far, pts: pts.map((q) => [...q]) });

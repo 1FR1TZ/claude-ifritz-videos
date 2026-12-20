@@ -482,6 +482,10 @@ lado da dobra escolhido pose a pose (sem regra fixa); conferência de anatomia q
 - **Pose real:** a pose é a da fala e da obra (mãos juntas ao lado do corpo, empurrar para a frente, as duas mãos).
   Se o motor não tiver a pose, ela é criada antes de montar as cenas (Parte 4); nunca se troca por uma pose
   parecida.
+- **Comparação lado a lado:** quando o usuário mandar uma referência, a folha leva a referência ao lado da nossa
+  pose, e cada parte (pernas, tronco, mãos, cabeça) é conferida antes de mandar; mudar valores sem comparar não
+  conta como correção.
+- **Mão de golpe:** mão em concha simples (`concha`); a mão em garra com dedos foi recusada em 20/12.
 - **Referência antes da pose:** pose de golpe ou gesto conhecido começa pela descrição da referência real em
   palavras (onde as mãos começam, por onde passam, onde terminam, para onde o corpo gira), conferida em imagem da
   obra ou em descrição confiável, e essa descrição vai junto da prancha na Trava 2. Ex.: no golpe de energia de
@@ -810,3 +814,8 @@ atualizado, ataques da trilha) e ouvir as transições e o final.
   junto da prancha. Com a figura de referência enviada pelo usuário, a carga passou a ter base larga e baixa
   (coxas quase na horizontal), tronco inclinado para a frente e mãos em concha ao lado do quadril de trás, com as
   palmas uma de frente para a outra; os pés abrem junto com o agachamento.
+- **20/12:** a primeira refação "pela referência" só mexeu em números e a pose continuou igual. Refeita olhando a
+  figura lado a lado: agachamento largo com os **dois** joelhos dobrados (perna de trás virada para fora), tronco à
+  frente e as duas mãos à vista ao lado da cintura, uma sobre a outra. A mão em garra com dedos ficou estranha e
+  foi recusada; vale a mão em concha simples. Aprovada a postura. Regra: corrigir pela referência = montar a folha
+  com a referência ao lado da nossa pose e conferir parte por parte (pernas, tronco, mãos, cabeça) antes de mandar.
