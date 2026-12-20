@@ -9,12 +9,8 @@ não pela aparência. As contradições entre documentos foram resolvidas pelo q
 mostram, e a conferência passou a ter travas de aprovação. O índice da Parte 6 mostra para onde foi cada grupo
 antigo.
 
-**Ferramentas de prevenção (18/12/2026, noite):** detector de riscos no roteiro, cena piloto, revisão
-pré-publicação com semáforo, teste de celular, registro de retrabalho, galeria do "não" e leitura da retenção
-(Parte 2 e Parte 5). Peças novas do motor: expressões e reações, corpos por papel, poses de ação de perfil,
-animação secundária, biblioteca de efeitos e de sons, quadro de impacto e catálogo de cenários (1.5, 1.7, 1.8 e
-Parte 4). As peças visuais novas foram mandadas ao usuário em folhas de aprovação; até a resposta, valem como
-"em aprovação".
+**Situação das peças novas (20/12):** a postura de carga e disparo está aprovada; efeitos (`fx.js`), sons
+(`sons.py`), expressões, reações e corpos novos seguem em aprovação.
 
 **Como usar**
 - **Antes de cada vídeo:** ler a Parte 1 (valores) e a Parte 2 (travas).
@@ -392,7 +388,7 @@ do celular no próprio `out/revisao.md`. Vermelho = corrigir antes de mandar; am
 ## Parte 3 — Mapa de erros recorrentes (famílias A a I)
 
 Exemplos em imagem do que não fazer, por família: `docs/galeria-do-nao/`. Quantas vezes cada família já gerou
-retrabalho: `python3 docs/retrabalho.py` (na revisão de 18/12: H 9, C 8, E 4, F 3, D 3, B 3).
+retrabalho: `python3 docs/retrabalho.py`.
 
 Cada família tem: **como aparece**, **causa raiz**, **regras** e **teste que pega**. Os números entre parênteses
 são os grupos antigos (Parte 6).
@@ -471,8 +467,8 @@ para caber no enquadramento.
 ### C. Mãos, braços e poses (antigos 16, 22, 35, 37, 38, 39, 45)
 **Como aparece**
 - Golpe de duas mãos feito com uma; braço fino que parece fio; mão de close feia ou desalinhada com a manga.
-- Joelho ou cotovelo invertido (o caso mais recente: cotovelos dobrando para a frente na carga do golpe e no braço
-  de perfil andando); braço que encolhe no meio do movimento; cabeça afundada no tronco.
+- Joelho ou cotovelo invertido; braço que encolhe no meio do movimento; cabeça afundada no tronco.
+- Pose diferente da referência (mãos no lugar errado, base estreita); duas mãos sobrepostas parecendo uma.
 - Braços cruzados e confusos numa ação a dois; apontar para a câmera; gestos forçados.
 
 **Causa raiz:** uma pose pronta reaproveitada no lugar da pose real da ação; juntas posicionadas à mão ou com o
@@ -511,8 +507,8 @@ lado da dobra escolhido pose a pose (sem regra fixa); conferência de anatomia q
 - **Braços:** de manga grossa (`sleeve`, `cuff`) em todo personagem de corpo inteiro.
 - **Close de mão:** usar os sprites de mão do usuário (palma arredondada, quatro dedos com comprimentos reais,
   polegar ao lado, contorno grosso), com o pulso no centro do punho da manga.
-- **Juntas:**
-  - comprimento fixo e cálculo de junta (`ik`): joelho para a frente, braço oposto à perna;
+- **Corpo:**
+  - braço oposto à perna na caminhada;
   - cabeça a uma distância de pescoço do tronco;
   - braço perto da cabeça (mãos atrás da nuca) funde com o pescoço: evitar;
   - cabelo como uma "touca" que segue o crânio;
@@ -529,8 +525,7 @@ lado da dobra escolhido pose a pose (sem regra fixa); conferência de anatomia q
   para a frente, cotovelo de frente apontando para dentro, joelho para trás, membro esticando ou encolhendo,
   cabeça afundada, pé fora do chão ou atravessando, mão dentro da cabeça e braço da frente cruzando o rosto.
   Todo boneco novo registra as juntas (`EXJ` no `acao.js`, `JOINTS` no `toonbase.js`) e entra no
-  `web/cardcheck.html`; se alguma pose não registrar juntas, a conferência **falha** (conferência vazia não passa
-  como "OK", como aconteceu em 18/12).
+  `web/cardcheck.html`; se alguma pose não registrar juntas, a conferência **falha**.
 - Prancha de poses de ação (`web/acoes.html` + `tools/cardshot.mjs`) e a pose-chave na folha de personagens
   (Trava 2), olhadas com as perguntas: "onde está a ponta de cada cotovelo e de cada joelho?" e "as mãos começam,
   passam e terminam onde a referência mostra?" antes de mandar.
@@ -806,18 +801,7 @@ atualizado, ataques da trilha) e ouvir as transições e o final.
     ação de perfil com energia nas mãos, animação secundária, quadro de impacto, efeitos de tela inteira;
   - bibliotecas de efeitos (`fx.js`) e de sons (`sons.py`), demo de golpe completo e catálogo de cenários;
   - checagem nova: braço da frente cruzando o rosto; regra de fotossensibilidade.
-- **18/12 (retorno do usuário):** cotovelos invertidos na carga do golpe de duas mãos e no braço de perfil andando
-  (balanço para trás). Regra fixa de anatomia das juntas na família C; `pose_check` passou a conferir o cotovelo
-  de perfil e de frente, o comprimento dos membros e os corpos do `toonbase.js`, e a falhar quando não vê nenhuma
-  junta (uma edição tinha comentado a linha que desenhava as poses e a conferência passava vazia). Braços para cima
-  de frente passaram a girar os ossos em vez de encolher.
-- **19/12:** na carga do golpe de duas mãos as mãos ficavam atrás do quadril; o golpe real junta as mãos ao lado
-  do corpo. Regra nova na família C: descrever a referência real da pose antes de desenhá-la e mandar a descrição
-  junto da prancha. Com a figura de referência enviada pelo usuário, a carga passou a ter base larga e baixa
-  (coxas quase na horizontal), tronco inclinado para a frente e mãos em concha ao lado do quadril de trás, com as
-  palmas uma de frente para a outra; os pés abrem junto com o agachamento.
-- **20/12:** a primeira refação "pela referência" só mexeu em números e a pose continuou igual. Refeita olhando a
-  figura lado a lado: agachamento largo com os **dois** joelhos dobrados (perna de trás virada para fora), tronco à
-  frente e as duas mãos à vista ao lado da cintura, uma sobre a outra. A mão em garra com dedos ficou estranha e
-  foi recusada; vale a mão em concha simples. Aprovada a postura. Regra: corrigir pela referência = montar a folha
-  com a referência ao lado da nossa pose e conferir parte por parte (pernas, tronco, mãos, cabeça) antes de mandar.
+- **18 a 20/12 (retorno do usuário, família C):** cotovelos invertidos → regra fixa de juntas e `pose_check` que
+  confere cotovelos e falha quando não vê poses; mãos da carga atrás do quadril → referência real antes da pose e
+  comparação lado a lado com a imagem do usuário; postura da carga refeita (agachamento largo, tronco à frente) e
+  aprovada; mão em garra recusada (vale a concha simples); só a mão da frente à vista.
